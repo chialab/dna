@@ -386,6 +386,93 @@ describe(
                 expect(children[1]).toBe(newChildren[1]);
             });
 
+            it('should unset the properties of a node passed by reference when it is no longer rendered', () => {
+                const node = document.createElement('button');
+                const listener = vi.fn();
+                DNA.render(
+                    <button
+                        ref={node}
+                        type="button"
+                        class="item"
+                        title="Item"
+                        onclick={listener}
+                    />,
+                    wrapper
+                );
+                expect(node.getAttribute('class')).toBe('item');
+                expect(node.getAttribute('title')).toBe('Item');
+
+                DNA.render(null, wrapper);
+                expect(node.parentNode).toBeNull();
+                expect(node.hasAttribute('class')).toBe(false);
+                expect(node.hasAttribute('title')).toBe(false);
+                node.click();
+                expect(listener).not.toHaveBeenCalled();
+            });
+
+            it('should keep the properties of a node passed by reference that moves to another parent', () => {
+                const node = document.createElement('div');
+                const template = (withHeader: boolean) => (
+                    <>
+                        {withHeader && <section />}
+                        <section>
+                            <div
+                                ref={node}
+                                title={withHeader ? 'Item' : undefined}
+                            />
+                        </section>
+                    </>
+                );
+                DNA.render(template(true), wrapper);
+                expect(node.getAttribute('title')).toBe('Item');
+
+                // the first section is the one that is kept, and the node moves into it
+                DNA.render(template(false), wrapper);
+                expect(wrapper.children).toHaveLength(1);
+                expect(node.parentNode).toBe(wrapper.children[0]);
+                expect(node.hasAttribute('title')).toBe(false);
+            });
+
+            it('should not leave the properties of a node passed by reference when a component is connected again', () => {
+                const Parent = DNA.define(
+                    'test-render-17',
+                    class extends DNA.Component {
+                        static get properties() {
+                            return {
+                                expanded: {
+                                    type: Boolean,
+                                },
+                            };
+                        }
+
+                        declare expanded: boolean;
+
+                        render() {
+                            return (
+                                <div class="wrapper">
+                                    {this.childNodesBySlot().map((node) => (
+                                        <div
+                                            ref={node as HTMLElement}
+                                            role={this.expanded ? undefined : 'tabpanel'}
+                                        />
+                                    ))}
+                                </div>
+                            );
+                        }
+                    }
+                );
+                const element = new Parent();
+                const child = DNA.render(<div>Item</div>, element) as HTMLElement;
+                wrapper.appendChild(element);
+                expect(child.getAttribute('role')).toBe('tabpanel');
+
+                // the component renders from scratch once connected again
+                wrapper.removeChild(element);
+                element.expanded = true;
+                wrapper.appendChild(element);
+                expect(child.hasAttribute('role')).toBe(false);
+            });
+
             it('should update nodes', () => {
                 DNA.render(
                     <ul class="list">

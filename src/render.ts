@@ -695,6 +695,12 @@ type RenderState = {
      * what lets a keyed node move from one parent to another.
      */
     contexts?: WeakMap<Node, Context>;
+    /**
+     * The contexts of the nodes passed in a template that the walk detached, so that one the
+     * template names again somewhere else in the same render is given back the context it had,
+     * together with what has been set on it, instead of a new one that knows nothing about it.
+     */
+    detachedRefs?: Map<Node, Context>;
 };
 
 /**
@@ -1170,6 +1176,46 @@ const markRelease = (context: Context | undefined) => {
 };
 
 /**
+ * Unset the properties that a render has set on a node it does not own.
+ * The node outlives the template that named it, and has to be left the way the template found it:
+ * an attribute, a property or a listener that stayed behind would not even be removed by a later
+ * render that names the node again, since that render would start from a context that has never
+ * set them.
+ * @param context The context of the node.
+ */
+const unsetProperties = (context: Context) => {
+    const properties = context.properties;
+    if (!properties) {
+        return;
+    }
+    context.properties = undefined;
+
+    const node = context.node;
+    let ctr: ComponentConstructor | undefined;
+    if (isComponent(node)) {
+        ctr = (node as ComponentInstance).constructor as ComponentConstructor;
+        node.collectUpdatesStart();
+    }
+    try {
+        for (const propertyKey in properties) {
+            if (!shouldIgnoreProperty(node, propertyKey)) {
+                setProperty(
+                    node,
+                    propertyKey as keyof Node,
+                    undefined,
+                    properties[propertyKey] as Node[keyof Node],
+                    ctr
+                );
+            }
+        }
+    } finally {
+        if (ctr) {
+            (node as ComponentInstance).collectUpdatesEnd();
+        }
+    }
+};
+
+/**
  * Release the resources held by a context and its subtree: hooks and effects.
  * The content of a node the renderer does not own is emptied, because the renderer is the one
  * that put it there; a node the renderer created keeps its own content instead, since the
@@ -1191,12 +1237,17 @@ const releaseContext = (context: Context, rootContext: Context) => {
     // emptying them is enough
     context.cleanup();
 
+    const owned = context.kind === ContextKind.REF;
+    if (owned) {
+        // the properties go the same way as the content: the renderer is the one that set them
+        unsetProperties(context);
+    }
+
     const children = context.children;
     if (!children) {
         return;
     }
 
-    const owned = context.kind === ContextKind.REF;
     for (const child of children) {
         if (owned && child.node.parentNode === context.node) {
             context.node.removeChild(child.node);
@@ -1242,6 +1293,7 @@ const releaseDetachedContexts = (rootContext: Context) => {
             }
         }
         currentRender.detached = undefined;
+        currentRender.detachedRefs = undefined;
     } finally {
         currentRender.releasing = false;
     }
@@ -1289,6 +1341,11 @@ const detachNode = (parentContext: Context, childContext: Context, rootContext: 
         // the entry is what tells a context re-inserted later in this same render from one
         // that is gone: only the contexts that have one are asked to drop it
         currentRender.contexts?.delete(childNode);
+    }
+    if (childContext.kind === ContextKind.REF) {
+        // the node may be named again by the template before the render settles
+        currentRender.detachedRefs ??= new Map();
+        currentRender.detachedRefs.set(childNode, childContext);
     }
     // the render state belongs to the root of the tree being walked, and a context is only
     // ever detached while that tree is being rendered
@@ -1627,6 +1684,27 @@ const fitsTemplate = (candidate: Context, type: string, is: string | undefined) 
     candidate.kind === ContextKind.VNODE && candidate.type === type && candidate.properties?.is === is;
 
 /**
+ * Find the context a node passed in a template had in another position of the same tree.
+ * The node moves to where the template names it now, and its context moves with it: a new one
+ * would not know what the previous one set on the node, and could not unset it.
+ * @param node The node passed in the template.
+ * @param rootContext The render root context.
+ * @returns The context of the node, if it had one.
+ */
+const findRefContext = (node: Node, rootContext: Context) => {
+    // still in place under the parent it was rendered into
+    let context = currentRender.contexts?.get(node);
+    if (!context) {
+        // or dropped by this same render, which has not released it yet
+        context = currentRender.detachedRefs?.get(node);
+        if (context) {
+            currentRender.detachedRefs?.delete(node);
+        }
+    }
+    return context?.kind === ContextKind.REF && context.root === rootContext ? context : undefined;
+};
+
+/**
  * Render a a template into the root.
  * @param context The render context of the root.
  * @param rootContext The render root context.
@@ -1849,7 +1927,10 @@ const renderTemplate = (
                 // the template carries a node instance: it keeps the context it was given the
                 // first time, so that what has been rendered into it is not rendered again
                 const node = template.type;
-                templateContext = refs?.get(node) || new Context(ContextKind.REF, null, node, false, rootContext);
+                templateContext =
+                    refs?.get(node) ||
+                    findRefContext(node, rootContext) ||
+                    new Context(ContextKind.REF, null, node, false, rootContext);
                 fragment.refs = (fragment.refs || new Map()).set(node, templateContext);
                 if (
                     // whether the render is a shadow one is a flag of the context, and is read
