@@ -686,13 +686,6 @@ type RenderState = {
      */
     releasing: boolean;
     /**
-     * The last context of the root that rendered each node passed by reference.
-     * A node that leaves the template keeps what the template wrote on it, and a context created
-     * for it later starts from those properties: what the template no longer declares is still
-     * removed, without anything being written on the node in between.
-     */
-    refContexts?: WeakMap<Node, Context>;
-    /**
      * The contexts the walk detached. A keyed node is removed from its parent before being
      * re-inserted somewhere else, so a context is known to be gone only once the render settled.
      */
@@ -1856,19 +1849,18 @@ const renderTemplate = (
                 // the template carries a node instance: it keeps the context it was given the
                 // first time, so that what has been rendered into it is not rendered again
                 const node = template.type;
-                templateContext = refs?.get(node);
-                if (!templateContext) {
-                    templateContext = new Context(ContextKind.REF, null, node, false, rootContext);
-                    // the node may have been named before by this root, in another position or before a
-                    // reset: the new context starts from what was written on it then
-                    const previous = currentRender.refContexts?.get(node);
-                    if (previous) {
-                        templateContext.properties = previous.properties;
-                    }
-                }
-                currentRender.refContexts ??= new WeakMap();
-                currentRender.refContexts.set(node, templateContext);
+                // the root keeps the contexts of all the nodes it has been passed, wherever they
+                // were rendered: a node that moves to another parent, or that is named again inside
+                // an element created anew, takes its context along, and with it what has been written
+                // on it, so that what the template no longer declares is still removed
+                templateContext =
+                    refs?.get(node) ||
+                    rootContext.refs?.get(node) ||
+                    new Context(ContextKind.REF, null, node, false, rootContext);
                 fragment.refs = (fragment.refs || new Map()).set(node, templateContext);
+                if (fragment !== rootContext) {
+                    rootContext.refs = (rootContext.refs || new Map()).set(node, templateContext);
+                }
                 if (
                     // whether the render is a shadow one is a flag of the context, and is read
                     // before asking the node what it is: a render that is not one — every render
