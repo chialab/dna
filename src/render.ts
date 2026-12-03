@@ -1198,16 +1198,12 @@ const releaseContext = (context: Context, rootContext: Context) => {
     // emptying them is enough
     context.cleanup();
 
-    const owned = context.kind === ContextKind.REF;
-    if (owned) {
-        releaseListeners(context);
-    }
-
     const children = context.children;
     if (!children) {
         return;
     }
 
+    const owned = context.kind === ContextKind.REF;
     for (const child of children) {
         if (owned && child.node.parentNode === context.node) {
             context.node.removeChild(child.node);
@@ -1222,53 +1218,6 @@ const releaseContext = (context: Context, rootContext: Context) => {
     }
     if (owned) {
         context.children = [];
-    }
-};
-
-/**
- * Remove the listeners and the event handlers (`onclick`) that a render added to a node passed by
- * reference when the node leaves the template. The other properties stay on the node, since writing
- * them again is not free and has side effects: a converter or a setter would receive `undefined`.
- * A listener, instead, would keep calling a handler of a template that no longer renders the node.
- * The context is the one the next render of the node starts from, so the listeners are taken out of
- * its properties, in order to be added again.
- * @param context The context of the node.
- */
-const releaseListeners = (context: Context) => {
-    const properties = context.properties;
-    const node = context.node;
-    // a context that has been replaced by another one for the same node — the node moved — leaves
-    // the listeners to the new one
-    if (!properties || currentRender.refContexts?.get(node) !== context) {
-        return;
-    }
-    let kept: typeof properties | undefined;
-    for (const propertyKey in properties) {
-        if (propertyKey[0] !== 'o' || propertyKey[1] !== 'n') {
-            continue;
-        }
-        const listener = properties[propertyKey];
-        const eventName = eventNameOf(node, propertyKey);
-        if (eventName !== null) {
-            if (listener) {
-                (node as HTMLElement).removeEventListener(eventName, listener as EventListener);
-            }
-        } else if (
-            // an event handler property of the node, such as `onclick`, that still holds the
-            // handler of the template
-            typeof listener === 'function' &&
-            propertyKey === propertyKey.toLowerCase() &&
-            (node as unknown as Record<string, unknown>)[propertyKey] === listener
-        ) {
-            (node as unknown as Record<string, unknown>)[propertyKey] = null;
-        } else {
-            continue;
-        }
-        kept ??= { ...properties };
-        delete kept[propertyKey];
-    }
-    if (kept) {
-        context.properties = kept;
     }
 };
 
