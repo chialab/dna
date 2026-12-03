@@ -1984,14 +1984,17 @@ const renderTemplate = (
                 // first time, so that what has been rendered into it is not rendered again
                 const node = template.type;
                 templateContext = refs?.get(node) || findRefContext(node, rootContext);
-                if (!templateContext) {
-                    templateContext = new Context(ContextKind.REF, null, node, false, rootContext);
-                    const retained = currentRender.retained?.get(node);
-                    if (retained) {
-                        // a reset dropped the node with what it had rendered on it
-                        currentRender.retained?.delete(node);
+                const retained = currentRender.retained?.get(node);
+                if (retained) {
+                    // a reset dropped the node with what it had rendered on it: the node is named
+                    // again, so the properties are not unset, and are where the render starts from
+                    currentRender.retained?.delete(node);
+                    if (!templateContext) {
+                        templateContext = new Context(ContextKind.REF, null, node, false, rootContext);
                         templateContext.properties = retained.properties;
                     }
+                } else if (!templateContext) {
+                    templateContext = new Context(ContextKind.REF, null, node, false, rootContext);
                 }
                 fragment.refs = (fragment.refs || new Map()).set(node, templateContext);
                 if (

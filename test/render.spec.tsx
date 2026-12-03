@@ -545,6 +545,44 @@ describe(
                 expect(child.size).toBe(4);
             });
 
+            it('should keep the properties of a node passed by reference at the root of a component that is connected again', () => {
+                const Parent = DNA.define(
+                    'test-render-20',
+                    class extends DNA.Component {
+                        static get properties() {
+                            return {
+                                expanded: {
+                                    type: Boolean,
+                                },
+                            };
+                        }
+
+                        declare expanded: boolean;
+
+                        render() {
+                            return this.childNodesBySlot().map((node) => (
+                                <div
+                                    ref={node as HTMLElement}
+                                    title="Item"
+                                    role={this.expanded ? undefined : 'tabpanel'}
+                                />
+                            ));
+                        }
+                    }
+                );
+                const element = new Parent();
+                const child = DNA.render(<div>Item</div>, element) as HTMLElement;
+                wrapper.appendChild(element);
+                expect(child.getAttribute('title')).toBe('Item');
+                expect(child.getAttribute('role')).toBe('tabpanel');
+
+                wrapper.removeChild(element);
+                element.expanded = true;
+                wrapper.appendChild(element);
+                expect(child.getAttribute('title')).toBe('Item');
+                expect(child.hasAttribute('role')).toBe(false);
+            });
+
             it('should unset the properties of a node passed by reference that a component does not render once connected again', () => {
                 const Parent = DNA.define(
                     'test-render-19',
