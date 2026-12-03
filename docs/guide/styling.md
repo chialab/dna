@@ -18,7 +18,7 @@ import { Component, customElement } from '@chialab/dna';
 
 @customElement('x-card')
 class Card extends Component {
-    static globalStyles = `
+	static globalStyles = `
         x-card {
             display: block;
         }
@@ -36,7 +36,7 @@ import styles from './x-card.css' with { type: 'css' };
 
 @customElement('x-card')
 class Card extends Component {
-    static globalStyles = styles;
+	static globalStyles = styles;
 }
 ```
 
@@ -97,7 +97,7 @@ DNA uses the component definition name to prefix all CSS rules with an unique se
 
 ```css
 h1 {
-    color: cadetblue;
+	color: cadetblue;
 }
 ```
 
@@ -105,7 +105,7 @@ is transformed into
 
 ```css
 [:scope='x-card'] h1 {
-    color: cadetblue;
+	color: cadetblue;
 }
 ```
 
@@ -115,8 +115,8 @@ If you need to style the component root itself, you can use the `:host` selector
 
 ```css
 :host {
-    color: #333;
-    font-family: sans-serif;
+	color: #333;
+	font-family: sans-serif;
 }
 ```
 
@@ -124,11 +124,11 @@ You can also define styles for component states with `:host(*selector*)` rule:
 
 ```css
 :host(:hover) {
-    background-color: #e5e5e5;
+	background-color: #e5e5e5;
 }
 
 :host(:hover) span {
-    color: red;
+	color: red;
 }
 ```
 
@@ -141,16 +141,16 @@ Every component node has the `is` attribute populated with the defined name of t
 ```css
 /* CUSTOM ELEMENT */
 x-card {
-    h1 {
-        color: cadetblue;
-    }
+	h1 {
+		color: cadetblue;
+	}
 }
 
 /* BUILT IN ELEMENT */
 [is='x-card'] {
-    h1 {
-        color: cadetblue;
-    }
+	h1 {
+		color: cadetblue;
+	}
 }
 ```
 
@@ -161,12 +161,12 @@ Some bundlers import CSS files in JavaScript and auto-append `<link>` tags. In t
 ```css
 /* CUSTOM ELEMENT */
 x-card .title {
-    color: cadetblue;
+	color: cadetblue;
 }
 
 /* BUILT IN ELEMENT */
 [is='x-card'] .title {
-    color: cadetblue;
+	color: cadetblue;
 }
 ```
 
@@ -187,20 +187,20 @@ import { Component, customElement, property } from '@chialab/dna';
 import { title } from './x-card.css';
 
 @customElement('x-card', {
-    extends: 'div',
+	extends: 'div',
 })
 class Card extends Component {
-    @property() title: string = '';
+	@property() title: string = '';
 
-    render() {
-        return <h1 class={title}></h1>;
-    }
+	render() {
+		return <h1 class={title}></h1>;
+	}
 }
 ```
 
 ```css [x-card.css]
 .title {
-    color: cadetblue;
+	color: cadetblue;
 }
 ```
 

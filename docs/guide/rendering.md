@@ -9,9 +9,9 @@ import { Component, customElement, h } from '@chialab/dna';
 
 @customElement('hello-world')
 class HelloWorld extends Component {
-    render() {
-        return <h1>Hello world!</h1>;
-    }
+	render() {
+		return <h1>Hello world!</h1>;
+	}
 }
 ```
 
@@ -20,9 +20,9 @@ import { Component, customElement, html } from '@chialab/dna';
 
 @customElement('hello-world')
 class HelloWorld extends Component {
-    render() {
-        return html`<h1>Hello world!</h1>`;
-    }
+	render() {
+		return html`<h1>Hello world!</h1>`;
+	}
 }
 ```
 
@@ -50,8 +50,8 @@ When interpolating an expression, the following rules (based on the type of the 
 
 ```tsx [jsx]
 <span>
-    {this.firstName} {this.lastName}
-</span>
+	{this.firstName} {this.lastName}
+</span>;
 ```
 
 ```ts [html]
@@ -70,10 +70,10 @@ h('span', null, this.firstName, ' ', this.lastName);
 
 ```tsx [jsx]
 <input
-    name={this.name}
-    disabled={this.disabled}
-    required
-/>
+	name={this.name}
+	disabled={this.disabled}
+	required
+/>;
 ```
 
 ```ts [html]
@@ -97,12 +97,12 @@ When using loops it is necessary to keep in mind the [expressions](#expressions)
 
 ```tsx [jsx]
 <ul>
-    {this.items.map((item, index) => (
-        <li>
-            {index}. {item}
-        </li>
-    ))}
-</ul>
+	{this.items.map((item, index) => (
+		<li>
+			{index}. {item}
+		</li>
+	))}
+</ul>;
 ```
 
 ```ts [html]
@@ -113,9 +113,9 @@ html`<ul>
 
 ```ts [vdom]
 h(
-    'ul',
-    null,
-    this.items.map((item, index) => h('li', null, index, '. ', item))
+	'ul',
+	null,
+	this.items.map((item, index) => h('li', null, index, '. ', item))
 );
 ```
 
@@ -129,10 +129,10 @@ You can create conditional expressions based on a boolean value using ternary op
 
 ```tsx [jsx]
 <>
-    {this.avatar && <img src={this.avatar} />}
-    <h1>{this.title || 'Untitled'}</h1>
-    {this.members.length ? `${this.members.length} members` : 'No members'}
-</>
+	{this.avatar && <img src={this.avatar} />}
+	<h1>{this.title || 'Untitled'}</h1>
+	{this.members.length ? `${this.members.length} members` : 'No members'}
+</>;
 ```
 
 ```ts [html]
@@ -145,11 +145,11 @@ html`
 
 ```ts [vdom]
 h(
-    Fragment,
-    null,
-    this.avatar && h('img', { src: this.avatar }),
-    h('h1', null, this.title || 'Untitled'),
-    this.members.length ? `${this.members.length} members` : 'No members'
+	Fragment,
+	null,
+	this.avatar && h('img', { src: this.avatar }),
+	h('h1', null, this.title || 'Untitled'),
+	this.members.length ? `${this.members.length} members` : 'No members'
 );
 ```
 
@@ -163,12 +163,12 @@ DNA exposes two directives to handle promises: the `$await` directive can be use
 import { $await, $until } from '@chialab/dna';
 
 const json = fetch('/data.json')
-    .then(() => response.json())
-    .then((data) => data.map(({ name }) => html`<li>${name}</li>`));
+	.then(() => response.json())
+	.then((data) => data.map(({ name }) => html`<li>${name}</li>`));
 
 <>
-    {$until(json, 'Loading...')}
-    {$await(json.then((data) => <ul>{data}</ul>).catch((error) => <div>Error: {error}</div>))}
+	{$until(json, 'Loading...')}
+	{$await(json.then((data) => <ul>{data}</ul>).catch((error) => <div>Error: {error}</div>))}
 </>;
 ```
 
@@ -212,37 +212,37 @@ const increment = () => setCount((current) => current + 1);
 
 ```tsx [jsx]
 function Row({ children, id }, { useState }) {
-    const [selected, setSelected] = useState(false);
-    const toggle = () => setSelected(!selected);
+	const [selected, setSelected] = useState(false);
+	const toggle = () => setSelected(!selected);
 
-    return (
-        <tr
-            id={id}
-            class={selected}
-            onclick={toggle}>
-            {...children}
-        </tr>
-    );
+	return (
+		<tr
+			id={id}
+			class={selected}
+			onclick={toggle}>
+			{...children}
+		</tr>
+	);
 }
 
 <table>
-    <tbody>
-        {items.map((item) => (
-            <Row {...item}>
-                <td>{item.id}</td>
-                <td>{item.label}</td>
-            </Row>
-        ))}
-    </tbody>
+	<tbody>
+		{items.map((item) => (
+			<Row {...item}>
+				<td>{item.id}</td>
+				<td>{item.label}</td>
+			</Row>
+		))}
+	</tbody>
 </table>;
 ```
 
 ```ts [html]
 function Row({ children, id }, { useState }) {
-    const [selected, setSelected] = useState(false);
-    const toggle = () => setSelected(!selected);
+	const [selected, setSelected] = useState(false);
+	const toggle = () => setSelected(!selected);
 
-    return html`<tr
+	return html`<tr
         id=${id}
         class="${{ selected }}"
         onclick=${toggle}
@@ -253,40 +253,40 @@ function Row({ children, id }, { useState }) {
 html`<table>
     <tbody>
         ${items.map(
-            (item) =>
-                html`<${Row} ...${item}>
+					(item) =>
+						html`<${Row} ...${item}>
                     <td>${item.id}</td>
                     <td>${item.label}</td>
                 </${Row}>`
-        )}
+				)}
     </tbody>
 </table>`;
 ```
 
 ```ts [vdom]
 function Row({ children, id }, { useState }) {
-    const [selected, setSelected] = useState(false);
-    const toggle = () => setSelected(!selected);
+	const [selected, setSelected] = useState(false);
+	const toggle = () => setSelected(!selected);
 
-    return h(
-        'tr',
-        {
-            id,
-            class: { selected },
-            onclick: toggle,
-        },
-        children
-    );
+	return h(
+		'tr',
+		{
+			id,
+			class: { selected },
+			onclick: toggle,
+		},
+		children
+	);
 }
 
 h(
-    'table',
-    null,
-    h(
-        'tbody',
-        null,
-        items.map((item) => h(Row, item, h('td', null, item.id), h('td', null, item.label)))
-    )
+	'table',
+	null,
+	h(
+		'tbody',
+		null,
+		items.map((item) => h(Row, item, h('td', null, item.id), h('td', null, item.label)))
+	)
 );
 ```
 
@@ -298,14 +298,14 @@ The `useRef` hook returns a mutable object with a `current` property, preserved 
 
 ```ts
 function Timer({}, { useRef, useEffect }) {
-    const timer = useRef<number>();
+	const timer = useRef<number>();
 
-    useEffect(() => {
-        timer.current = setInterval(tick, 1000);
-        return () => clearInterval(timer.current);
-    }, []);
+	useEffect(() => {
+		timer.current = setInterval(tick, 1000);
+		return () => clearInterval(timer.current);
+	}, []);
 
-    return html`<button onclick=${() => clearInterval(timer.current)}>Stop</button>`;
+	return html`<button onclick=${() => clearInterval(timer.current)}>Stop</button>`;
 }
 ```
 
@@ -323,18 +323,18 @@ The `useMemo` hook is a function that returns a memoized value. The first argume
 
 ```tsx [jsx]
 function Rows({ items, filter }, { useMemo }) {
-    const rows = useMemo(() => items.filter((item) => item.title.includes(filter)), [filter]);
+	const rows = useMemo(() => items.filter((item) => item.title.includes(filter)), [filter]);
 
-    return rows.map(({ id }) => <Row id={id} />);
+	return rows.map(({ id }) => <Row id={id} />);
 }
 
 <table>
-    <tbody>
-        <Rows
-            items={items}
-            filter={filter}
-        />
-    </tbody>
+	<tbody>
+		<Rows
+			items={items}
+			filter={filter}
+		/>
+	</tbody>
 </table>;
 ```
 
@@ -374,9 +374,9 @@ The `useCallback` hook returns a memoized function: the same reference is return
 
 ```ts
 function Search({ onSearch }, { useCallback }) {
-    const onInput = useCallback((event) => onSearch(event.target.value), [onSearch]);
+	const onInput = useCallback((event) => onSearch(event.target.value), [onSearch]);
 
-    return html`<input type="search" oninput=${onInput} />`;
+	return html`<input type="search" oninput=${onInput} />`;
 }
 ```
 
@@ -396,40 +396,40 @@ It can also return a cleanup function that will be called before the effect is r
 
 ```tsx [jsx]
 function Timer({ interval }, { useState, useEffect }) {
-    const [time, setTime] = useState(0);
+	const [time, setTime] = useState(0);
 
-    useEffect(() => {
-        const id = setInterval(() => setTime((t) => t + 1), interval);
-        return () => clearInterval(id);
-    }, [interval]);
+	useEffect(() => {
+		const id = setInterval(() => setTime((t) => t + 1), interval);
+		return () => clearInterval(id);
+	}, [interval]);
 
-    return <span>{time} seconds</span>;
+	return <span>{time} seconds</span>;
 }
 ```
 
 ```ts [html]
 function Timer({ interval }, { useState, useEffect }) {
-    const [time, setTime] = useState(0);
+	const [time, setTime] = useState(0);
 
-    useEffect(() => {
-        const id = setInterval(() => setTime((t) => t + 1), interval);
-        return () => clearInterval(id);
-    }, [interval]);
+	useEffect(() => {
+		const id = setInterval(() => setTime((t) => t + 1), interval);
+		return () => clearInterval(id);
+	}, [interval]);
 
-    return html`<span>${time} seconds</span>`;
+	return html`<span>${time} seconds</span>`;
 }
 ```
 
 ```ts [vdom]
 function Timer({ interval }, { useState, useEffect }) {
-    const [time, setTime] = useState(0);
+	const [time, setTime] = useState(0);
 
-    useEffect(() => {
-        const id = setInterval(() => setTime((t) => t + 1), interval);
-        return () => clearInterval(id);
-    }, [interval]);
+	useEffect(() => {
+		const id = setInterval(() => setTime((t) => t + 1), interval);
+		return () => clearInterval(id);
+	}, [interval]);
 
-    return h('span', null, time, ' seconds');
+	return h('span', null, time, ' seconds');
 }
 ```
 
@@ -443,37 +443,37 @@ The `useElement` hook accepts the same arguments of `document.createElement` and
 
 ```tsx [jsx]
 function Chart({ data }, { useElement, useEffect }) {
-    const canvas = useElement('canvas');
+	const canvas = useElement('canvas');
 
-    useEffect(() => {
-        draw(canvas.getContext('2d'), data);
-    }, [data]);
+	useEffect(() => {
+		draw(canvas.getContext('2d'), data);
+	}, [data]);
 
-    return canvas;
+	return canvas;
 }
 ```
 
 ```ts [html]
 function Chart({ data }, { useElement, useEffect }) {
-    const canvas = useElement('canvas');
+	const canvas = useElement('canvas');
 
-    useEffect(() => {
-        draw(canvas.getContext('2d'), data);
-    }, [data]);
+	useEffect(() => {
+		draw(canvas.getContext('2d'), data);
+	}, [data]);
 
-    return html`${canvas}`;
+	return html`${canvas}`;
 }
 ```
 
 ```ts [vdom]
 function Chart({ data }, { useElement, useEffect }) {
-    const canvas = useElement('canvas');
+	const canvas = useElement('canvas');
 
-    useEffect(() => {
-        draw(canvas.getContext('2d'), data);
-    }, [data]);
+	useEffect(() => {
+		draw(canvas.getContext('2d'), data);
+	}, [data]);
 
-    return canvas;
+	return canvas;
 }
 ```
 
@@ -487,24 +487,30 @@ The `useId` hook is a function that returns a unique ID for the component instan
 
 ```tsx [jsx]
 function MenuButton({}, { useId }) {
-    const menuId = useId('menu');
-    return <>
-        <button aria-controls={menuId} aria-haspopup="menu">
-            Menu
-        </button>
-        <ul id={menuId} role="menu">
-            <li role="menuitem">Item 1</li>
-            <li role="menuitem">Item 2</li>
-            <li role="menuitem">Item 3</li>
-        </ul>
-    </>;
+	const menuId = useId('menu');
+	return (
+		<>
+			<button
+				aria-controls={menuId}
+				aria-haspopup="menu">
+				Menu
+			</button>
+			<ul
+				id={menuId}
+				role="menu">
+				<li role="menuitem">Item 1</li>
+				<li role="menuitem">Item 2</li>
+				<li role="menuitem">Item 3</li>
+			</ul>
+		</>
+	);
 }
 ```
 
 ```ts [html]
 function MenuButton({}, { useId }) {
-    const menuId = useId('menu');
-    return html`<>
+	const menuId = useId('menu');
+	return html`<>
         <button aria-controls=${menuId} aria-haspopup="menu">
             Menu
         </button>
@@ -519,15 +525,19 @@ function MenuButton({}, { useId }) {
 
 ```ts [vdom]
 function MenuButton({}, { useId }) {
-    const menuId = useId('menu');
-    return h(Fragment, null,
-        h('button', { 'aria-controls': menuId, 'aria-haspopup': 'menu' }, 'Menu'),
-        h('ul', { id: menuId, role: 'menu' },
-            h('li', { role: 'menuitem' }, 'Item 1'),
-            h('li', { role: 'menuitem' }, 'Item 2'),
-            h('li', { role: 'menuitem' }, 'Item 3'),
-        )
-    );
+	const menuId = useId('menu');
+	return h(
+		Fragment,
+		null,
+		h('button', { 'aria-controls': menuId, 'aria-haspopup': 'menu' }, 'Menu'),
+		h(
+			'ul',
+			{ id: menuId, role: 'menu' },
+			h('li', { role: 'menuitem' }, 'Item 1'),
+			h('li', { role: 'menuitem' }, 'Item 2'),
+			h('li', { role: 'menuitem' }, 'Item 3')
+		)
+	);
 }
 ```
 
@@ -573,24 +583,24 @@ import { Component, customElement, listen } from '@chialab/dna';
 
 @customElement('x-form')
 class Form extends Component {
-    input = this.onwenrDocument.createElement('input');
+	input = this.onwenrDocument.createElement('input');
 
-    render() {
-        return (
-            <form>
-                <input
-                    ref={this.input}
-                    name="firstName"
-                    placeholder="Alan"
-                />
-            </form>
-        );
-    }
+	render() {
+		return (
+			<form>
+				<input
+					ref={this.input}
+					name="firstName"
+					placeholder="Alan"
+				/>
+			</form>
+		);
+	}
 
-    @listen('change', this.input)
-    private onChange() {
-        console.log(this.input.value);
-    }
+	@listen('change', this.input)
+	private onChange() {
+		console.log(this.input.value);
+	}
 }
 ```
 
@@ -604,22 +614,22 @@ For example, we may declare a custom `<dialog is="x-dialog">` tag with some layo
 import { customElement, HTML, property } from '@chialab/dna';
 
 @customElement('x-dialog', {
-    extends: 'dialog',
+	extends: 'dialog',
 })
 class Dialog extends HTML.Dialog {
-    @property() title: string = '';
-    @property() content: string = '';
+	@property() title: string = '';
+	@property() content: string = '';
 
-    render() {
-        return (
-            <div class="layout-container">
-                <div class="layout-header">
-                    <h1>{this.title}</h1>
-                </div>
-                <div class="layout-content">{this.content}</div>
-            </div>
-        );
-    }
+	render() {
+		return (
+			<div class="layout-container">
+				<div class="layout-header">
+					<h1>{this.title}</h1>
+				</div>
+				<div class="layout-content">{this.content}</div>
+			</div>
+		);
+	}
 }
 ```
 
@@ -725,19 +735,19 @@ DNA optimizes rendering re-using elements when possible, comparing the tag name 
 
 ```tsx
 <select>
-    {this.items.map((item) => (
-        <option
-            key={item}
-            value={item}>
-            {item}
-        </option>
-    ))}
-    <option
-        key="last"
-        value="other">
-        Other
-    </option>
-</select>
+	{this.items.map((item) => (
+		<option
+			key={item}
+			value={item}>
+			{item}
+		</option>
+	))}
+	<option
+		key="last"
+		value="other">
+		Other
+	</option>
+</select>;
 ```
 
 In this example, once the last `<option>` element has been created, it never changes its DOM reference, since previous `<option>` generations always re-create the element instead of re-using the keyed one.
@@ -751,17 +761,23 @@ import { Component, customElement, property } from '@chialab/dna';
 
 @customElement('x-menu-button')
 class MenuButton extends Component {
-    render() {
-        return <>
-            <button aria-controls={this.getUniqueId('menu')} aria-haspopup="menu">
-                Menu
-            </button>
-            <ul id={this.getUniqueId('menu')} role="menu">
-                <li role="menuitem">Item 1</li>
-                <li role="menuitem">Item 2</li>
-                <li role="menuitem">Item 3</li>
-            </ul>
-        </>;
-    }
+	render() {
+		return (
+			<>
+				<button
+					aria-controls={this.getUniqueId('menu')}
+					aria-haspopup="menu">
+					Menu
+				</button>
+				<ul
+					id={this.getUniqueId('menu')}
+					role="menu">
+					<li role="menuitem">Item 1</li>
+					<li role="menuitem">Item 2</li>
+					<li role="menuitem">Item 3</li>
+				</ul>
+			</>
+		);
+	}
 }
 ```

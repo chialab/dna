@@ -55,26 +55,26 @@ import { Component, customElement, listen, property } from '@chialab/dna';
 
 @customElement('hello-world')
 class HelloWorld extends Component {
-    // define an observed property
-    @property() name: string = '';
+	// define an observed property
+	@property() name: string = '';
 
-    render() {
-        return (
-            <>
-                <input
-                    name="firstName"
-                    value={this.name}
-                />
-                <h1>Hello {this.name || 'World'}!</h1>
-            </>
-        );
-    }
+	render() {
+		return (
+			<>
+				<input
+					name="firstName"
+					value={this.name}
+				/>
+				<h1>Hello {this.name || 'World'}!</h1>
+			</>
+		);
+	}
 
-    // delegate an event
-    @listen('change', 'input[name="firstName"]')
-    private onChange(event: Event, target: HTMLInputElement) {
-        this.name = target.value;
-    }
+	// delegate an event
+	@listen('change', 'input[name="firstName"]')
+	private onChange(event: Event, target: HTMLInputElement) {
+		this.name = target.value;
+	}
 }
 ```
 

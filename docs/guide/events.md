@@ -13,18 +13,18 @@ You can declare event listeners on a component using the `listen` decorator or t
 import { customElement, HTML, listen } from '@chialab/dna';
 
 @customElement('x-button', {
-    extends: 'button',
+	extends: 'button',
 })
 class Button extends HTML.Button {
-    @listen('click')
-    onClick(event) {
-        event.preventDefault();
-    }
+	@listen('click')
+	onClick(event) {
+		event.preventDefault();
+	}
 
-    @listen('input', '[name="age"]')
-    onInputAge(event, target) {
-        console.log(target.value);
-    }
+	@listen('input', '[name="age"]')
+	onInputAge(event, target) {
+		console.log(target.value);
+	}
 }
 ```
 
@@ -32,22 +32,22 @@ class Button extends HTML.Button {
 import { define, HTML } from '@chialab/dna';
 
 const Button = define(
-    'x-button',
-    class Button extends HTML.Button {
-        static get listeners() {
-            return {
-                'click': function (event) {
-                    event.preventDefault();
-                },
-                'input [name="age"]': function (event, target) {
-                    console.log(target.value);
-                },
-            };
-        }
-    },
-    {
-        extends: 'button',
-    }
+	'x-button',
+	class Button extends HTML.Button {
+		static get listeners() {
+			return {
+				'click': function (event) {
+					event.preventDefault();
+				},
+				'input [name="age"]': function (event, target) {
+					console.log(target.value);
+				},
+			};
+		}
+	},
+	{
+		extends: 'button',
+	}
 );
 ```
 
@@ -62,10 +62,10 @@ import { Component, customElement, listen } from '@chialab/dna';
 
 @customElement('x-tracker')
 class Tracker extends Component {
-    @listen('touchmove', { passive: true })
-    onTouchMove() {
-        // ...
-    }
+	@listen('touchmove', { passive: true })
+	onTouchMove() {
+		// ...
+	}
 }
 ```
 
@@ -73,19 +73,19 @@ class Tracker extends Component {
 import { Component, define } from '@chialab/dna';
 
 const Tracker = define(
-    'x-tracker',
-    class Tracker extends Component {
-        static get listeners() {
-            return {
-                touchmove: {
-                    callback(event) {
-                        // ...
-                    },
-                    passive: true,
-                },
-            };
-        }
-    }
+	'x-tracker',
+	class Tracker extends Component {
+		static get listeners() {
+			return {
+				touchmove: {
+					callback(event) {
+						// ...
+					},
+					passive: true,
+				},
+			};
+		}
+	}
 );
 ```
 
@@ -99,19 +99,19 @@ Listeners can be added via a template attribute named as the event with the `on`
 import { Component, customElement } from '@chialab/dna';
 
 @customElement('x-header', {
-    extends: 'header',
+	extends: 'header',
 })
 class Header extends Component {
-    render() {
-        return (
-            <>
-                <h2>{this.title}</h2>
-                <nav on:close={this.onNavClick}>
-                    <button onclick={(event) => event.target.dispatchEvent(new CustomEvent('close'))}>Close</button>
-                </nav>
-            </>
-        );
-    }
+	render() {
+		return (
+			<>
+				<h2>{this.title}</h2>
+				<nav on:close={this.onNavClick}>
+					<button onclick={(event) => event.target.dispatchEvent(new CustomEvent('close'))}>Close</button>
+				</nav>
+			</>
+		);
+	}
 }
 ```
 
@@ -127,13 +127,13 @@ Using the `listen` decorator or the `listeners` static getter, you can specify t
 import { customElement, HTML, listen } from '@chialab/dna';
 
 @customElement('x-dialog', {
-    extends: 'dialog',
+	extends: 'dialog',
 })
 class Dialog extends HTML.Dialog {
-    @listen('click', 'nav button', { passive: false })
-    onClick(event, target) {
-        // ...
-    }
+	@listen('click', 'nav button', { passive: false })
+	onClick(event, target) {
+		// ...
+	}
 }
 ```
 
@@ -141,22 +141,22 @@ class Dialog extends HTML.Dialog {
 import { define, HTML } from '@chialab/dna';
 
 const Dialog = define(
-    'x-dialog',
-    class Dialog extends HTML.Dialog {
-        static get listeners() {
-            return {
-                'click nav button': {
-                    callback(event, target) {
-                        // ...
-                    },
-                    passive: false,
-                },
-            };
-        }
-    },
-    {
-        extends: 'dialog',
-    }
+	'x-dialog',
+	class Dialog extends HTML.Dialog {
+		static get listeners() {
+			return {
+				'click nav button': {
+					callback(event, target) {
+						// ...
+					},
+					passive: false,
+				},
+			};
+		}
+	},
+	{
+		extends: 'dialog',
+	}
 );
 ```
 
@@ -226,18 +226,18 @@ import { Component, customElement, listen } from '@chialab/dna';
 
 @customElement('x-paginator')
 class Paginator extends Component {
-    @listen('click', 'button.next')
-    async onClick() {
-        this.data = await this.dispatchAsyncEvent('fetch');
-    }
+	@listen('click', 'button.next')
+	async onClick() {
+		this.data = await this.dispatchAsyncEvent('fetch');
+	}
 }
 
 const paginator = new Paginator();
 paginator.addEventListener('fetch', (event) => {
-    event.respondWith(async () => {
-        const response = await fetch('/posts');
-        return await response.json();
-    });
+	event.respondWith(async () => {
+		const response = await fetch('/posts');
+		return await response.json();
+	});
 });
 ```
 
@@ -255,14 +255,14 @@ import { Component, customElement, fires, type EventHandler } from '@chialab/dna
 
 @customElement('x-paginator')
 class Paginator extends Component {
-    protected current = 1;
+	protected current = 1;
 
-    @fires()
-    onnext: EventHandler<CustomEvent<number>>;
+	@fires()
+	onnext: EventHandler<CustomEvent<number>>;
 
-    next() {
-        this.dispatchEvent('next', this.current++);
-    }
+	next() {
+		this.dispatchEvent('next', this.current++);
+	}
 }
 ```
 
@@ -281,11 +281,11 @@ import { Component, customElement, fires, type EventHandler, type EventType } fr
 
 @customElement('x-paginator')
 class Paginator extends Component {
-    @fires()
-    onnext: EventHandler<CustomEvent<number>>;
+	@fires()
+	onnext: EventHandler<CustomEvent<number>>;
 }
 
 document.addEventListener('next', (event: EventType<Paginator, 'next'>) => {
-    console.log(event.detail); // Type is inferred as CustomEvent<number>
+	console.log(event.detail); // Type is inferred as CustomEvent<number>
 });
 ```

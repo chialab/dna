@@ -12,18 +12,18 @@ import './MyToc';
 
 @customElement('my-article')
 export class MyArticle extends Component {
-    toc = new MyToc();
+	toc = new MyToc();
 
-    initialize() {
-        super.initialize();
-        this.toc.observe('active', (oldValue, newValue) => {
-            this.scrollToSelector(newValue);
-        });
-    }
+	initialize() {
+		super.initialize();
+		this.toc.observe('active', (oldValue, newValue) => {
+			this.scrollToSelector(newValue);
+		});
+	}
 
-    scrollToSelector(selector: string) {
-        // ...
-    }
+	scrollToSelector(selector: string) {
+		// ...
+	}
 }
 ```
 
@@ -38,12 +38,12 @@ import { Component, customElement } from '@chialab/dna';
 
 @customElement('my-article')
 export class MyArticle extends Component {
-    parentSection: HTMLElement | null = null;
+	parentSection: HTMLElement | null = null;
 
-    connectedCallback() {
-        super.connectedCallback();
-        this.parentSection = this.closest('section');
-    }
+	connectedCallback() {
+		super.connectedCallback();
+		this.parentSection = this.closest('section');
+	}
 }
 ```
 
@@ -58,12 +58,12 @@ import { Component, customElement } from '@chialab/dna';
 
 @customElement('my-article')
 export class MyArticle extends Component {
-    parentSection: HTMLElement | null = null;
+	parentSection: HTMLElement | null = null;
 
-    disconnectedCallback() {
-        super.disconnectedCallback();
-        this.parentSection = null;
-    }
+	disconnectedCallback() {
+		super.disconnectedCallback();
+		this.parentSection = null;
+	}
 }
 ```
 
@@ -80,23 +80,23 @@ import { Component, customElement } from '@chialab/dna';
 
 @customElement('my-article')
 export class MyArticle extends Component {
-    static get observedAttributes() {
-        return ['tabindex', ...super.observedAttributes];
-    }
+	static get observedAttributes() {
+		return ['tabindex', ...super.observedAttributes];
+	}
 
-    attributeChangedCallback(attributeName: string, oldValue: string | null, newValue: string | null) {
-        switch (attributeName) {
-            case 'tabindex':
-                if (oldValue === '-1') {
-                    this.style.opacity = '0.5';
-                } else {
-                    this.style.opacity = '1';
-                }
-                break;
-            default:
-                super.attributeChangedCallback(attributeName, oldValue, newValue);
-        }
-    }
+	attributeChangedCallback(attributeName: string, oldValue: string | null, newValue: string | null) {
+		switch (attributeName) {
+			case 'tabindex':
+				if (oldValue === '-1') {
+					this.style.opacity = '0.5';
+				} else {
+					this.style.opacity = '1';
+				}
+				break;
+			default:
+				super.attributeChangedCallback(attributeName, oldValue, newValue);
+		}
+	}
 }
 ```
 
@@ -123,15 +123,15 @@ import { Component, customElement } from '@chialab/dna';
 
 @customElement('my-article')
 export class MyArticle extends Component {
-    render() {
-        return (
-            <article>
-                <h1>{this.title}</h1>
-                <slot></slot>
-                <time>{this.lastUpdate}</time>
-            </article>
-        );
-    }
+	render() {
+		return (
+			<article>
+				<h1>{this.title}</h1>
+				<slot></slot>
+				<time>{this.lastUpdate}</time>
+			</article>
+		);
+	}
 }
 ```
 
@@ -144,10 +144,10 @@ import { Component, customElement } from '@chialab/dna';
 
 @customElement('my-article')
 export class MyArticle extends Component {
-    updatedCallback() {
-        super.updatedCallback();
-        this.landmarks = this.querySelectorAll('h1, h2, h3, h4, h5, h6');
-    }
+	updatedCallback() {
+		super.updatedCallback();
+		this.landmarks = this.querySelectorAll('h1, h2, h3, h4, h5, h6');
+	}
 }
 ```
 
@@ -160,15 +160,15 @@ import { Component, customElement, property } from '@chialab/dna';
 
 @customElement('my-article')
 export class MyArticle extends Component {
-    @property({ type: Date })
-    lastUpdate = new Date();
+	@property({ type: Date })
+	lastUpdate = new Date();
 
-    shouldUpdate(property, oldValue, newValue) {
-        if (property === 'lastUpdate') {
-            return newValue.valueOf() !== oldValue.valueOf();
-        }
-        return super.shouldUpdate(property, oldValue, newValue);
-    }
+	shouldUpdate(property, oldValue, newValue) {
+		if (property === 'lastUpdate') {
+			return newValue.valueOf() !== oldValue.valueOf();
+		}
+		return super.shouldUpdate(property, oldValue, newValue);
+	}
 }
 ```
 
@@ -181,11 +181,11 @@ import { Component, customElement, listen } from '@chialab/dna';
 
 @customElement('my-article')
 export class MyArticle extends Component {
-    @listen('click', 'button')
-    showMore() {
-        this.parentSection.style.overflow = 'visible';
-        this.requestUpdate();
-    }
+	@listen('click', 'button')
+	showMore() {
+		this.parentSection.style.overflow = 'visible';
+		this.requestUpdate();
+	}
 }
 ```
 

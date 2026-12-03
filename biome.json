@@ -11,7 +11,8 @@
       "!public/**/*",
       "!coverage/**/*",
       "!test/**/*.svelte",
-      "!test/**/*.vue"
+      "!test/**/*.vue",
+      "!docs/index.md"
     ],
     "maxSize": 2097152
   },

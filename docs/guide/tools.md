@@ -13,7 +13,7 @@ For example:
 import dnaPlugins from '@chialab/manifest-analyzer-dna-plugin';
 
 export default {
-    plugins: [...dnaPlugins()],
+	plugins: [...dnaPlugins()],
 };
 ```
 
@@ -25,27 +25,27 @@ import { Component, customElement, property, fires, type EventHandler } from '@c
  */
 @customElement('x-map')
 class MapboxMap extends Component {
-    /**
-     * The latitude value for the map center.
-     */
-    @property() latitude: number;
+	/**
+	 * The latitude value for the map center.
+	 */
+	@property() latitude: number;
 
-    /**
-     * The longitude value for the map center.
-     */
-    @property() longitude: number;
+	/**
+	 * The longitude value for the map center.
+	 */
+	@property() longitude: number;
 
-    /**
-     * The map zoom level changed.
-     */
-    @fires()
-    onzoom: EventHandler<CustomEvent<number>>;
+	/**
+	 * The map zoom level changed.
+	 */
+	@fires()
+	onzoom: EventHandler<CustomEvent<number>>;
 
-    /**
-     * The map center point changed.
-     */
-    @fires()
-    onmove: EventHandler<CustomEvent<{ latitude: number; longitude: number }>>
+	/**
+	 * The map center point changed.
+	 */
+	@fires()
+	onmove: EventHandler<CustomEvent<{ latitude: number; longitude: number }>>;
 }
 ```
 
@@ -106,13 +106,13 @@ And load it in the **main.js** config file:
 
 ```ts [.storybook/main.js]
 export default {
-    framework: {
-        name: '@chialab/storybook-dna-vite',
-        options: {},
-    },
-    docs: {
-        autodocs: 'tag',
-    },
+	framework: {
+		name: '@chialab/storybook-dna-vite',
+		options: {},
+	},
+	docs: {
+		autodocs: 'tag',
+	},
 };
 ```
 

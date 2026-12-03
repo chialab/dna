@@ -15,7 +15,7 @@ import { Component, customElement, property } from '@chialab/dna';
 
 @customElement('x-card')
 class Card extends Component {
-    @property() age: number;
+	@property() age: number;
 }
 ```
 
@@ -23,14 +23,14 @@ class Card extends Component {
 import { Component, define } from '@chialab/dna';
 
 const Card = define(
-    'x-card',
-    class Card extends Component {
-        static get properties() {
-            return {
-                age: Number,
-            };
-        }
-    }
+	'x-card',
+	class Card extends Component {
+		static get properties() {
+			return {
+				age: Number,
+			};
+		}
+	}
 );
 ```
 
@@ -53,7 +53,7 @@ import { Component, customElement, state } from '@chialab/dna';
 
 @customElement('x-card')
 class Card extends Component {
-    @state() collapsed: boolean;
+	@state() collapsed: boolean;
 }
 ```
 
@@ -61,17 +61,17 @@ class Card extends Component {
 import { Component, define } from '@chialab/dna';
 
 const Card = define(
-    'x-card',
-    class Card extends Component {
-        static get properties() {
-            return {
-                collapsed: {
-                    type: Boolean,
-                    state: true,
-                },
-            };
-        }
-    }
+	'x-card',
+	class Card extends Component {
+		static get properties() {
+			return {
+				collapsed: {
+					type: Boolean,
+					state: true,
+				},
+			};
+		}
+	}
 );
 ```
 
@@ -86,13 +86,13 @@ import { Component, customElement, property } from '@chialab/dna';
 
 @customElement('x-card')
 class Card extends Component {
-    @property({
-        type: Number,
-        validate(value) {
-            return !isNaN(value) && value >= 0;
-        },
-    })
-    age: number = null;
+	@property({
+		type: Number,
+		validate(value) {
+			return !isNaN(value) && value >= 0;
+		},
+	})
+	age: number = null;
 }
 ```
 
@@ -106,19 +106,19 @@ You can also customize the default converters between attributes and properties 
 import { Component, customElement, property } from '@chialab/dna';
 
 class Card extends Component {
-    @property({
-        type: Date,
-        attribute: 'birthdate',
-        fromAttribute(value) {
-            // attribute has been set as timestamp
-            return new Date(parseInt(value));
-        },
-        toAttribute(value) {
-            // set attribute as timestamp
-            return value.getTime().toString();
-        },
-    })
-    age: number = null;
+	@property({
+		type: Date,
+		attribute: 'birthdate',
+		fromAttribute(value) {
+			// attribute has been set as timestamp
+			return new Date(parseInt(value));
+		},
+		toAttribute(value) {
+			// set attribute as timestamp
+			return value.getTime().toString();
+		},
+	})
+	age: number = null;
 }
 ```
 
@@ -171,10 +171,10 @@ import { Component, customElement, state } from '@chialab/dna';
 
 @customElement('x-toggle')
 class Toggle extends Component {
-    @state({
-        update: false,
-    })
-    active: boolean;
+	@state({
+		update: false,
+	})
+	active: boolean;
 }
 ```
 
@@ -190,17 +190,17 @@ import { Component, customElement, property } from '@chialab/dna';
 
 @customElement('x-card')
 class Card extends Component {
-    @property()
-    get phone(): string {
-        return this.getInnerPropertyValue('phone');
-    }
-    set phone(value) {
-        if (!value.startsWith('+') && !value.startsWith('00')) {
-            value = `+44 ${value}`;
-        }
+	@property()
+	get phone(): string {
+		return this.getInnerPropertyValue('phone');
+	}
+	set phone(value) {
+		if (!value.startsWith('+') && !value.startsWith('00')) {
+			value = `+44 ${value}`;
+		}
 
-        this.setInnerPropertyValue('phone', value);
-    }
+		this.setInnerPropertyValue('phone', value);
+	}
 }
 ```
 
@@ -217,25 +217,25 @@ The **setter** function is invoked _before_ property validation and observers an
 import { Component, define } from '@chialab/dna';
 
 const Card = define(
-    'x-card',
-    class Card extends Component {
-        static get properties() {
-            return {
-                phone: {
-                    type: String,
-                    getter(innerValue) {
-                        return innerValue;
-                    },
-                    setter(value) {
-                        if (!value.startsWith('+') && !value.startsWith('00')) {
-                            value = `+44 ${value}`;
-                        }
-                        return value;
-                    },
-                },
-            };
-        }
-    }
+	'x-card',
+	class Card extends Component {
+		static get properties() {
+			return {
+				phone: {
+					type: String,
+					getter(innerValue) {
+						return innerValue;
+					},
+					setter(value) {
+						if (!value.startsWith('+') && !value.startsWith('00')) {
+							value = `+44 ${value}`;
+						}
+						return value;
+					},
+				},
+			};
+		}
+	}
 );
 ```
 
@@ -250,12 +250,12 @@ import { Component, customElement, property } from '@chialab/dna';
 
 @customElement('x-card')
 class Card extends Component {
-    @property({ type: Number }) age: number;
+	@property({ type: Number }) age: number;
 }
 
 const element = new Card();
 const logChanges = (newValue, previousValue) => {
-    console.log('age changed from', previousValue, 'to', newValue);
+	console.log('age changed from', previousValue, 'to', newValue);
 };
 
 // add an observer listener
@@ -273,12 +273,12 @@ import { Component, customElement, observe, property } from '@chialab/dna';
 
 @customElement('x-card')
 class Card extends Component {
-    @property({ type: Number }) age: number;
+	@property({ type: Number }) age: number;
 
-    @observe('age')
-    private ageChanged(oldValue: number, newValue: number) {
-        console.log(`Happy birthday! You are now ${newValue}`);
-    }
+	@observe('age')
+	private ageChanged(oldValue: number, newValue: number) {
+		console.log(`Happy birthday! You are now ${newValue}`);
+	}
 }
 ```
 
@@ -289,13 +289,13 @@ import { Component, customElement, property } from '@chialab/dna';
 
 @customElement('x-card')
 class Card extends Component {
-    @property({
-        type: Number,
-        observe(oldValue, newValue) {
-            console.log(`Happy birthday! You are now ${newValue}`);
-        },
-    })
-    age: number;
+	@property({
+		type: Number,
+		observe(oldValue, newValue) {
+			console.log(`Happy birthday! You are now ${newValue}`);
+		},
+	})
+	age: number;
 }
 ```
 
@@ -306,16 +306,16 @@ import { Component, customElement, observe, property } from '@chialab/dna';
 
 @customElement('x-card')
 class Card extends Component {
-    @property({ type: String }) firstName: string;
-    @property({ type: String }) lastName: string;
-    @property({ type: Date }) birthdate: Date;
+	@property({ type: String }) firstName: string;
+	@property({ type: String }) lastName: string;
+	@property({ type: Date }) birthdate: Date;
 
-    @observe('firstName')
-    @observe('lastName')
-    @observe('birthdate')
-    private validateData() {
-        // ...
-    }
+	@observe('firstName')
+	@observe('lastName')
+	@observe('birthdate')
+	private validateData() {
+		// ...
+	}
 }
 ```
 
@@ -395,15 +395,15 @@ import { Component, customElement, property } from '@chialab/dna';
 
 @customElement('x-card')
 class Card extends Component {
-    @property({ type: String, attribute: 'name' }) firstName: string;
-    @property({ type: Number }) age: number;
-    @property({ type: Boolean }) married: boolean = false;
+	@property({ type: String, attribute: 'name' }) firstName: string;
+	@property({ type: Number }) age: number;
+	@property({ type: Boolean }) married: boolean = false;
 }
 
 const card = new Card().assign({
-    firstName: 'Alan',
-    age: 24,
-    married: true,
+	firstName: 'Alan',
+	age: 24,
+	married: true,
 });
 ```
 

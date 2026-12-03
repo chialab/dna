@@ -52,10 +52,10 @@ Add this to your `tsconfig.json` to support correct transpilation of class prope
 
 ```json [tsconfig.json]
 {
-    "compilerOptions": {
-        "jsx": "react-jsx",
-        "jsxImportSource": "@chialab/dna"
-    }
+	"compilerOptions": {
+		"jsx": "react-jsx",
+		"jsxImportSource": "@chialab/dna"
+	}
 }
 ```
 
@@ -67,15 +67,15 @@ Add this to your `tsconfig.json` to support correct transpilation of class prope
 
 ```json [babel.config.json]
 {
-    "plugins": [
-        [
-            "@babel/plugin-transform-react-jsx",
-            {
-                "runtime": "automatic",
-                "importSource": "@chialab/dna"
-            }
-        ]
-    ]
+	"plugins": [
+		[
+			"@babel/plugin-transform-react-jsx",
+			{
+				"runtime": "automatic",
+				"importSource": "@chialab/dna"
+			}
+		]
+	]
 }
 ```
 
@@ -95,19 +95,19 @@ import { Component, customElement, property } from '@chialab/dna';
 
 @customElement('hello-world')
 class HelloWorld extends Component {
-    @property() name: string = '';
+	@property() name: string = '';
 
-    render() {
-        return <h1>Hello {this.name || 'world'}!</h1>;
-    }
+	render() {
+		return <h1>Hello {this.name || 'world'}!</h1>;
+	}
 }
 
 declare module '@chialab/dna' {
-    namespace JSX {
-        interface CustomElements {
-            'hello-world': HelloWorld;
-        }
-    }
+	namespace JSX {
+		interface CustomElements {
+			'hello-world': HelloWorld;
+		}
+	}
 }
 ```
 
@@ -115,21 +115,21 @@ declare module '@chialab/dna' {
 import { Component, define, html } from '@chialab/dna';
 
 const HelloWorld = define(
-    'hello-world',
-    class HelloWorld extends Component {
-        static get properties() {
-            return {
-                name: {
-                    type: String,
-                    defaultValue: '',
-                },
-            };
-        }
+	'hello-world',
+	class HelloWorld extends Component {
+		static get properties() {
+			return {
+				name: {
+					type: String,
+					defaultValue: '',
+				},
+			};
+		}
 
-        render() {
-            return html`<h1>Hello ${this.name || 'world'}!</h1>`;
-        }
-    }
+		render() {
+			return html`<h1>Hello ${this.name || 'world'}!</h1>`;
+		}
+	}
 );
 ```
 
@@ -152,24 +152,24 @@ This is very useful when you want to extend a HTML tag, preserving its semantic 
 import { customElement, HTML, property } from '@chialab/dna';
 
 @customElement('alert-dialog', {
-    extends: 'dialog',
+	extends: 'dialog',
 })
 class AlertDialog extends HTML.Dialog {
-    @property() title: string = '';
+	@property() title: string = '';
 
-    render() {
-        return <h1>{this.title}</h1>;
-    }
+	render() {
+		return <h1>{this.title}</h1>;
+	}
 }
 
 declare module '@chialab/dna' {
-    namespace JSX {
-        interface CustomElements {
-            'alert-dialog': AlertDialog & {
-                extends: 'dialog';
-            };
-        }
-    }
+	namespace JSX {
+		interface CustomElements {
+			'alert-dialog': AlertDialog & {
+				extends: 'dialog';
+			};
+		}
+	}
 }
 ```
 
@@ -177,24 +177,24 @@ declare module '@chialab/dna' {
 import { define, HTML, html } from '@chialab/dna';
 
 const AlertDialog = define(
-    'alert-dialog',
-    class AlertDialog extends HTML.Dialog {
-        static get properties() {
-            return {
-                title: {
-                    type: String,
-                    defaultValue: '',
-                },
-            };
-        }
+	'alert-dialog',
+	class AlertDialog extends HTML.Dialog {
+		static get properties() {
+			return {
+				title: {
+					type: String,
+					defaultValue: '',
+				},
+			};
+		}
 
-        render() {
-            return html`<h1>${this.title}</h1>`;
-        }
-    },
-    {
-        extends: 'dialog',
-    }
+		render() {
+			return html`<h1>${this.title}</h1>`;
+		}
+	},
+	{
+		extends: 'dialog',
+	}
 );
 ```
 
@@ -235,11 +235,11 @@ import './Card';
 import './Article';
 
 render(
-    <>
-        <x-card />
-        <article is="x-article" />
-    </>,
-    document.body
+	<>
+		<x-card />
+		<article is="x-article" />
+	</>,
+	document.body
 );
 ```
 
@@ -248,7 +248,7 @@ import { Component, customElement } from '@chialab/dna';
 
 @customElement('x-card')
 class Card extends Component {
-    // ...
+	// ...
 }
 ```
 
@@ -256,10 +256,10 @@ class Card extends Component {
 import { Component, customElement } from '@chialab/dna';
 
 @customElement('x-article', {
-    extends: 'article',
+	extends: 'article',
 })
 class Article extends Component {
-    // ...
+	// ...
 }
 ```
 

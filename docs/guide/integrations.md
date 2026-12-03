@@ -4,21 +4,20 @@
 
 DNA composition is tested across different frameworks.
 
-| Framework       | Version | Update a property | Slot text | Slot elements | Named slots | Builtin elements |
-| --------------- | :-----: | :---------------: | :-------: | :-----------: | :---------: | :--------------: |
-| Angular         |   20    |       ✅         |    ✅     |      ✅       |      ✅      |         ⚠️¹      |
-| Lit             |    3    |       ✅         |    ✅     |      ✅       |      ✅      |         ✅       |
-| Preact          |   10⁴   |       ✅         |    ✅     |      ✅       |      ✅      |         ✅       |
-| React           |   19    |       ✅         |    ✅     |      ✅       |      ✅      |         ⚠️²      |
-| Svelte          |    5    |       ✅         |    ✅     |      ✅       |      ✅      |         ✅³      |
-| uhtml           |    4    |       ✅         |    ✅     |      ✅       |      ✅      |         ✅       |
-| Vue             |    3    |       ✅         |    ✅     |      ✅       |      ✅      |         ✅       |
+| Framework | Version | Update a property | Slot text | Slot elements | Named slots | Builtin elements |
+| --------- | :-----: | :---------------: | :-------: | :-----------: | :---------: | :--------------: |
+| Angular   |   20    |        ✅         |    ✅     |      ✅       |     ✅      |       ⚠️¹        |
+| Lit       |    3    |        ✅         |    ✅     |      ✅       |     ✅      |        ✅        |
+| Preact    |   10⁴   |        ✅         |    ✅     |      ✅       |     ✅      |        ✅        |
+| React     |   19    |        ✅         |    ✅     |      ✅       |     ✅      |       ⚠️²        |
+| Svelte    |    5    |        ✅         |    ✅     |      ✅       |     ✅      |       ✅³        |
+| uhtml     |    4    |        ✅         |    ✅     |      ✅       |     ✅      |        ✅        |
+| Vue       |    3    |        ✅         |    ✅     |      ✅       |     ✅      |        ✅        |
 
-
-* ¹ does not create and handle builtin custom elements. [[issue](https://github.com/angular/angular/issues/63174)]
-* ² does not correctly update properties for builtin custom elements. [[issue](https://github.com/facebook/react/issues/32135)]
-* ³ full support since v5.38.5
-* ⁴ full typings support from v11
+- ¹ does not create and handle builtin custom elements. [[issue](https://github.com/angular/angular/issues/63174)]
+- ² does not correctly update properties for builtin custom elements. [[issue](https://github.com/facebook/react/issues/32135)]
+- ³ full support since v5.38.5
+- ⁴ full typings support from v11
 
 #### JSX
 
@@ -39,8 +38,8 @@ import '@chialab/dna/svelte';
 
 declare global {
 	namespace App {
-        // ...
-    }
+		// ...
+	}
 }
 ```
 
@@ -83,18 +82,18 @@ import Pickr from '@simonwep/pickr';
 
 @customElement('color-picker')
 class ColorPicker extends Component {
-    private pickr: Pickr;
+	private pickr: Pickr;
 
-    connectedCallback() {
-        super.connectedCallback();
-        this.pickr = new Pickr({
-            el: this,
-        });
-    }
+	connectedCallback() {
+		super.connectedCallback();
+		this.pickr = new Pickr({
+			el: this,
+		});
+	}
 
-    disconnectedCallback() {
-        this.pickr.destroyAndRemove();
-        super.disconnectedCallback();
-    }
+	disconnectedCallback() {
+		this.pickr.destroyAndRemove();
+		super.disconnectedCallback();
+	}
 }
 ```

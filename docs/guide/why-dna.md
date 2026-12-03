@@ -9,14 +9,14 @@ import { customElement, HTML, listen } from '@chialab/dna';
 
 @customElement('x-input')
 class XInput extends HTML.Input {
-    @listen('change')
-    customValidationOnChange() {
-        if (this.value === 'DNA') {
-            this.setCustomValidity('Great!');
-        } else {
-            this.setCustomValidity('');
-        }
-    }
+	@listen('change')
+	customValidationOnChange() {
+		if (this.value === 'DNA') {
+			this.setCustomValidity('Great!');
+		} else {
+			this.setCustomValidity('');
+		}
+	}
 }
 ```
 
@@ -67,19 +67,24 @@ With DNA you can extend the native button element, preserving all its semantics 
 import { customElement, HTML, property } from '@chialab/dna';
 
 @customElement('x-button', {
-    extends: 'button',
+	extends: 'button',
 })
 class XButton extends HTML.Button {
-    @property() icon?: string;
+	@property() icon?: string;
 
-    render() {
-        return (
-            <>
-                {this.icon && <img src={this.icon} alt="" />}
-                <slot />
-            </>
-        );
-    }
+	render() {
+		return (
+			<>
+				{this.icon && (
+					<img
+						src={this.icon}
+						alt=""
+					/>
+				)}
+				<slot />
+			</>
+		);
+	}
 }
 ```
 

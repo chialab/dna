@@ -14,9 +14,9 @@ Your project comes pre-configured with Vitest 4 for browser testing. The relevan
 
 ```json [package.json]
 {
-  "scripts": {
-    "test": "vitest run --config vitest.browser.ts"
-  }
+	"scripts": {
+		"test": "vitest run --config vitest.browser.ts"
+	}
 }
 ```
 
@@ -26,21 +26,17 @@ import { defineConfig, mergeConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 
 export default mergeConfig(
-    viteConfig,
-    defineConfig({
-        test: {
-            browser: {
-                enabled: true,
-                provider: playwright(),
-                headless: true,
-                instances: [
-                    { browser: 'chromium' },
-                    { browser: 'webkit' },
-                    { browser: 'firefox' }
-                ]
-            }
-        }
-    })
+	viteConfig,
+	defineConfig({
+		test: {
+			browser: {
+				enabled: true,
+				provider: playwright(),
+				headless: true,
+				instances: [{ browser: 'chromium' }, { browser: 'webkit' }, { browser: 'firefox' }],
+			},
+		},
+	})
 );
 ```
 
@@ -60,23 +56,23 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { Button } from './x-button';
 
 describe('Button Component', () => {
-    let container: HTMLElement;
+	let container: HTMLElement;
 
-    beforeEach(() => {
-        container = document.createElement('div');
-        document.body.appendChild(container);
-    });
+	beforeEach(() => {
+		container = document.createElement('div');
+		document.body.appendChild(container);
+	});
 
-    afterEach(() => {
-        container.remove();
-    });
+	afterEach(() => {
+		container.remove();
+	});
 
-    it('should render the button', () => {
-        const button = new Button();
-        container.appendChild(button);
+	it('should render the button', () => {
+		const button = new Button();
+		container.appendChild(button);
 
-        expect(button.textContent).toBe('Click me');
-    });
+		expect(button.textContent).toBe('Click me');
+	});
 });
 ```
 
@@ -84,12 +80,12 @@ describe('Button Component', () => {
 import { customElement, HTML } from '@chialab/dna';
 
 @customElement('x-button', {
-    extends: 'button',
+	extends: 'button',
 })
 export class Button extends HTML.Button {
-    render() {
-        return 'Click me';
-    }
+	render() {
+		return 'Click me';
+	}
 }
 ```
 
@@ -103,20 +99,20 @@ Test that properties are correctly synced with attributes and trigger re-renders
 
 ```tsx [x-counter.spec.tsx]
 it('should update when property changes', async () => {
-    const observer = vi.fn();
-    const counter = new Counter();
-    counter.observe('count', observer);
-    container.appendChild(counter);
+	const observer = vi.fn();
+	const counter = new Counter();
+	counter.observe('count', observer);
+	container.appendChild(counter);
 
-    expect(counter.textContent).toBe('0');
-    expect(counter.count).toBe(0);
-    expect(observer).not.toHaveBeenCalled();
+	expect(counter.textContent).toBe('0');
+	expect(counter.count).toBe(0);
+	expect(observer).not.toHaveBeenCalled();
 
-    counter.count = 5;
+	counter.count = 5;
 
-    expect(counter.textContent).toBe('5');
-    expect(counter.count).toBe(5);
-    expect(observer).toHaveBeenCalledWith(0, 5);
+	expect(counter.textContent).toBe('5');
+	expect(counter.count).toBe(5);
+	expect(observer).toHaveBeenCalledWith(0, 5);
 });
 ```
 
@@ -125,11 +121,11 @@ import { customElement, Component, property } from '@chialab/dna';
 
 @customElement('x-counter')
 export class Counter extends Component {
-  @property() count = 0;
+	@property() count = 0;
 
-  render() {
-    return this.count;
-  }
+	render() {
+		return this.count;
+	}
 }
 ```
 
@@ -148,18 +144,18 @@ import { describe, beforeAll, beforeEach, afterEach, test, expect } from 'vitest
 import { userEvent } from 'vitest/browser';
 
 describe('User Interactions', () => {
-  let container: HTMLElement;
+	let container: HTMLElement;
 
-    beforeEach(() => {
-        container = document.createElement('div');
-        document.body.appendChild(container);
-    });
+	beforeEach(() => {
+		container = document.createElement('div');
+		document.body.appendChild(container);
+	});
 
-    afterEach(() => {
-        container.remove();
-    });
+	afterEach(() => {
+		container.remove();
+	});
 
-    // Your tests here
+	// Your tests here
 });
 ```
 
@@ -171,12 +167,12 @@ Test toggle click interactions:
 
 ```tsx [x-toggle.spec.tsx]
 it('should handle click events', async () => {
-    const toggle = new Button();
-    container.appendChild(toggle);
+	const toggle = new Button();
+	container.appendChild(toggle);
 
-    await userEvent.click(toggle);
+	await userEvent.click(toggle);
 
-    expect(toggle.on).toBeTruthy();
+	expect(toggle.on).toBeTruthy();
 });
 ```
 
@@ -185,16 +181,16 @@ import { customElement, HTML, property, listen } from '@chialab/dna';
 
 @customElement('x-toggle')
 export class Button extends HTML.Button {
-    @property({ type: Boolean }) on = false;
+	@property({ type: Boolean }) on = false;
 
-    @listen('click')
-    toggle() {
-        this.on = !this.on;
-    }
+	@listen('click')
+	toggle() {
+		this.on = !this.on;
+	}
 
-    render() {
-        return this.on ? 'ON' : 'OFF';
-    }
+	render() {
+		return this.on ? 'ON' : 'OFF';
+	}
 }
 ```
 
@@ -208,14 +204,14 @@ Verify that components dispatch and handle custom events:
 
 ```tsx [x-input-field.spec.tsx]
 it('should dispatch custom events', async () => {
-  const field = new InputField();
-  container.appendChild(field);
+	const field = new InputField();
+	container.appendChild(field);
 
-  const callback = vi.fn();
-  field.addEventListener('change', callback);
-  await userEvent.type(input, 'hello');
+	const callback = vi.fn();
+	field.addEventListener('change', callback);
+	await userEvent.type(input, 'hello');
 
-  expect(callback).toHaveBeenCalled();
+	expect(callback).toHaveBeenCalled();
 });
 ```
 
@@ -224,9 +220,14 @@ import { customElement, Component, property, listen } from '@chialab/dna';
 
 @customElement('x-input-field')
 export class InputField extends Component {
-    render() {
-        return <input type="text" class="text-field" />;
-    }
+	render() {
+		return (
+			<input
+				type="text"
+				class="text-field"
+			/>
+		);
+	}
 }
 ```
 
@@ -240,12 +241,12 @@ Always clean up the DOM between tests:
 
 ```tsx
 beforeEach(() => {
-    container = document.createElement('div');
-    document.body.appendChild(container);
+	container = document.createElement('div');
+	document.body.appendChild(container);
 });
 
 afterEach(() => {
-    container.remove();
+	container.remove();
 });
 ```
 
@@ -255,10 +256,10 @@ Ensure your components are accessible using the [aXe plugin for Vitest](https://
 
 ```tsx
 it('should not have accessibility violations', async () => {
-    const button = new Button();
-    container.appendChild(button);
+	const button = new Button();
+	container.appendChild(button);
 
-    expect(await axe(button)).toHaveNoViolations();
+	expect(await axe(button)).toHaveNoViolations();
 });
 ```
 
