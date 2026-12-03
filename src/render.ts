@@ -1686,10 +1686,8 @@ const findRefContext = (node: Node, rootContext: Context) => {
         // or dropped by this same render, which has not released it yet: it is released only if it is
         // not attached again, so it is left in the list. The list is walked only when a node passed in
         // a template has no context anywhere else, and only holds what this render dropped
-        const detached = currentRender.detached;
-        if (detached) {
-            for (let i = detached.length - 1; i >= 0; i--) {
-                const candidate = detached[i];
+        if (currentRender.detached) {
+            for (const candidate of currentRender.detached) {
                 if (candidate.node === node && candidate.kind === ContextKind.REF) {
                     context = candidate;
                     break;
