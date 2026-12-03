@@ -686,6 +686,17 @@ type RenderState = {
      */
     releasing: boolean;
     /**
+     * Whether the render empties the root only to render it again later, as a component does
+     * when it is disconnected: the nodes passed by reference keep what it set on them.
+     */
+    resetting: boolean;
+    /**
+     * The contexts of the nodes passed by reference that a reset dropped, by node. The next
+     * render that names one of them again starts from the properties it holds, and the next full
+     * render of the root unsets the properties of the ones it does not name.
+     */
+    retained?: Map<Node, Context>;
+    /**
      * The contexts the walk detached. A keyed node is removed from its parent before being
      * re-inserted somewhere else, so a context is known to be gone only once the render settled.
      */
@@ -705,7 +716,16 @@ const renderStates: WeakMap<Context, RenderState> = new WeakMap();
 /**
  * The state of no render, so that reading the current one never has to be guarded.
  */
-const IDLE: RenderState = { root: null, depth: 0, pass: 0, parent: null, cursor: 0, shift: 0, releasing: false };
+const IDLE: RenderState = {
+    root: null,
+    depth: 0,
+    pass: 0,
+    parent: null,
+    cursor: 0,
+    shift: 0,
+    releasing: false,
+    resetting: false,
+};
 
 /**
  * The state of the render that is walking.
@@ -720,7 +740,7 @@ let currentRender: RenderState = IDLE;
 const renderStateOf = (root: Context): RenderState => {
     let state = renderStates.get(root);
     if (!state) {
-        state = { root, depth: 0, pass: 0, parent: null, cursor: 0, shift: 0, releasing: false };
+        state = { root, depth: 0, pass: 0, parent: null, cursor: 0, shift: 0, releasing: false, resetting: false };
         renderStates.set(root, state);
     }
     return state;
@@ -1233,8 +1253,17 @@ const releaseContext = (context: Context, rootContext: Context) => {
 
     const owned = context.kind === ContextKind.REF;
     if (owned) {
-        // the properties go the same way as the content: the renderer is the one that set them
-        unsetProperties(context);
+        if (currentRender.resetting) {
+            // the root is going to be rendered again: the properties stay on the node, and the
+            // next render that names it starts from them instead of from nothing
+            if (context.properties) {
+                currentRender.retained ??= new Map();
+                currentRender.retained.set(context.node, context);
+            }
+        } else {
+            // the properties go the same way as the content: the renderer is the one that set them
+            unsetProperties(context);
+        }
     }
 
     const children = context.children;
@@ -1289,6 +1318,39 @@ const releaseDetachedContexts = (rootContext: Context) => {
         currentRender.detached = undefined;
     } finally {
         currentRender.releasing = false;
+    }
+};
+
+/**
+ * Unset the properties of the nodes passed by reference that a reset dropped and that the
+ * render of the root that followed it did not name again.
+ * @param render The state of the render of the root.
+ */
+const releaseRetainedContexts = (render: RenderState) => {
+    const retained = render.retained;
+    render.retained = undefined;
+    if (retained) {
+        for (const context of retained.values()) {
+            unsetProperties(context);
+        }
+    }
+};
+
+/**
+ * Empty a root in order to render it again later, as a component does when it is disconnected.
+ * The content is released as by a render of nothing, but the nodes passed by reference keep the
+ * properties rendered on them: the next render starts from them, so that what it no longer declares
+ * is still removed, without the nodes being emptied and filled again in between.
+ * @param context The root context to empty.
+ */
+export const resetRender = (context: Context): void => {
+    const render = renderStateOf(context);
+    const resetting = render.resetting;
+    render.resetting = true;
+    try {
+        internalRender(context, null);
+    } finally {
+        render.resetting = resetting;
     }
 };
 
@@ -1921,10 +1983,16 @@ const renderTemplate = (
                 // the template carries a node instance: it keeps the context it was given the
                 // first time, so that what has been rendered into it is not rendered again
                 const node = template.type;
-                templateContext =
-                    refs?.get(node) ||
-                    findRefContext(node, rootContext) ||
-                    new Context(ContextKind.REF, null, node, false, rootContext);
+                templateContext = refs?.get(node) || findRefContext(node, rootContext);
+                if (!templateContext) {
+                    templateContext = new Context(ContextKind.REF, null, node, false, rootContext);
+                    const retained = currentRender.retained?.get(node);
+                    if (retained) {
+                        // a reset dropped the node with what it had rendered on it
+                        currentRender.retained?.delete(node);
+                        templateContext.properties = retained.properties;
+                    }
+                }
                 fragment.refs = (fragment.refs || new Map()).set(node, templateContext);
                 if (
                     // whether the render is a shadow one is a flag of the context, and is read
@@ -2240,6 +2308,9 @@ export const internalRender = (
         render.shift = previousShift;
         if (--render.depth === 0) {
             releaseDetachedContexts(rootContext);
+            if (render.retained && !render.resetting && !fragment && context === rootContext) {
+                releaseRetainedContexts(render);
+            }
         }
         currentRender = previousRender;
     }

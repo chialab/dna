@@ -509,6 +509,85 @@ describe(
                 expect(child.hasAttribute('role')).toBe(false);
             });
 
+            it('should keep the properties of a node passed by reference while a component is disconnected', () => {
+                const Parent = DNA.define(
+                    'test-render-18',
+                    class extends DNA.Component {
+                        render() {
+                            return (
+                                <div class="wrapper">
+                                    {this.childNodesBySlot().map((node) => (
+                                        <input
+                                            ref={node as HTMLInputElement}
+                                            title="Item"
+                                            size={4}
+                                        />
+                                    ))}
+                                </div>
+                            );
+                        }
+                    }
+                );
+                const element = new Parent();
+                const child = DNA.render(<input />, element) as HTMLInputElement;
+                wrapper.appendChild(element);
+                expect(child.getAttribute('title')).toBe('Item');
+                expect(child.size).toBe(4);
+
+                // a disconnected component is going to be rendered again: assigning `undefined` to
+                // the size of an input would also throw
+                wrapper.removeChild(element);
+                expect(child.getAttribute('title')).toBe('Item');
+                expect(child.size).toBe(4);
+
+                wrapper.appendChild(element);
+                expect(child.getAttribute('title')).toBe('Item');
+                expect(child.size).toBe(4);
+            });
+
+            it('should unset the properties of a node passed by reference that a component does not render once connected again', () => {
+                const Parent = DNA.define(
+                    'test-render-19',
+                    class extends DNA.Component {
+                        static get properties() {
+                            return {
+                                empty: {
+                                    type: Boolean,
+                                },
+                            };
+                        }
+
+                        declare empty: boolean;
+
+                        render() {
+                            if (this.empty) {
+                                return null;
+                            }
+                            return (
+                                <div class="wrapper">
+                                    {this.childNodesBySlot().map((node) => (
+                                        <div
+                                            ref={node as HTMLElement}
+                                            title="Item"
+                                        />
+                                    ))}
+                                </div>
+                            );
+                        }
+                    }
+                );
+                const element = new Parent();
+                const child = DNA.render(<div>Item</div>, element) as HTMLElement;
+                wrapper.appendChild(element);
+                expect(child.getAttribute('title')).toBe('Item');
+
+                wrapper.removeChild(element);
+                element.empty = true;
+                expect(child.getAttribute('title')).toBe('Item');
+                wrapper.appendChild(element);
+                expect(child.hasAttribute('title')).toBe(false);
+            });
+
             it('should update nodes', () => {
                 DNA.render(
                     <ul class="list">

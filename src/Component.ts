@@ -25,7 +25,7 @@ import {
     removeObserver,
 } from './property';
 import { getParentRealm, Realm } from './Realm';
-import { getRootContext, internalRender } from './render';
+import { getRootContext, internalRender, resetRender } from './render';
 
 /**
  * A symbol which identify components.
@@ -655,7 +655,7 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
                 return;
             }
             this.realm.requestUpdate(() => {
-                internalRender(getRootContext(this, true), null);
+                resetRender(getRootContext(this, true));
             });
             this.realm.restore();
         }
