@@ -686,6 +686,13 @@ type RenderState = {
      */
     releasing: boolean;
     /**
+     * The last context of the root that rendered each node passed by reference.
+     * A node that leaves the template keeps what the template wrote on it, and a context created
+     * for it later starts from those properties: what the template no longer declares is still
+     * removed, without anything being written on the node in between.
+     */
+    refContexts?: WeakMap<Node, Context>;
+    /**
      * The contexts the walk detached. A keyed node is removed from its parent before being
      * re-inserted somewhere else, so a context is known to be gone only once the render settled.
      */
@@ -1170,46 +1177,6 @@ const markRelease = (context: Context | undefined) => {
 };
 
 /**
- * Unset the properties that a render has set on a node it does not own.
- * The node outlives the template that named it, and has to be left the way the template found it:
- * an attribute, a property or a listener that stayed behind would not even be removed by a later
- * render that names the node again, since that render would start from a context that has never
- * set them.
- * @param context The context of the node.
- */
-const unsetProperties = (context: Context) => {
-    const properties = context.properties;
-    if (!properties) {
-        return;
-    }
-    context.properties = undefined;
-
-    const node = context.node;
-    let ctr: ComponentConstructor | undefined;
-    if (isComponent(node)) {
-        ctr = (node as ComponentInstance).constructor as ComponentConstructor;
-        node.collectUpdatesStart();
-    }
-    try {
-        for (const propertyKey in properties) {
-            if (!shouldIgnoreProperty(node, propertyKey)) {
-                setProperty(
-                    node,
-                    propertyKey as keyof Node,
-                    undefined,
-                    properties[propertyKey] as Node[keyof Node],
-                    ctr
-                );
-            }
-        }
-    } finally {
-        if (ctr) {
-            (node as ComponentInstance).collectUpdatesEnd();
-        }
-    }
-};
-
-/**
  * Release the resources held by a context and its subtree: hooks and effects.
  * The content of a node the renderer does not own is emptied, because the renderer is the one
  * that put it there; a node the renderer created keeps its own content instead, since the
@@ -1233,8 +1200,7 @@ const releaseContext = (context: Context, rootContext: Context) => {
 
     const owned = context.kind === ContextKind.REF;
     if (owned) {
-        // the properties go the same way as the content: the renderer is the one that set them
-        unsetProperties(context);
+        releaseListeners(context);
     }
 
     const children = context.children;
@@ -1256,6 +1222,53 @@ const releaseContext = (context: Context, rootContext: Context) => {
     }
     if (owned) {
         context.children = [];
+    }
+};
+
+/**
+ * Remove the listeners and the event handlers (`onclick`) that a render added to a node passed by
+ * reference when the node leaves the template. The other properties stay on the node, since writing
+ * them again is not free and has side effects: a converter or a setter would receive `undefined`.
+ * A listener, instead, would keep calling a handler of a template that no longer renders the node.
+ * The context is the one the next render of the node starts from, so the listeners are taken out of
+ * its properties, in order to be added again.
+ * @param context The context of the node.
+ */
+const releaseListeners = (context: Context) => {
+    const properties = context.properties;
+    const node = context.node;
+    // a context that has been replaced by another one for the same node — the node moved — leaves
+    // the listeners to the new one
+    if (!properties || currentRender.refContexts?.get(node) !== context) {
+        return;
+    }
+    let kept: typeof properties | undefined;
+    for (const propertyKey in properties) {
+        if (propertyKey[0] !== 'o' || propertyKey[1] !== 'n') {
+            continue;
+        }
+        const listener = properties[propertyKey];
+        const eventName = eventNameOf(node, propertyKey);
+        if (eventName !== null) {
+            if (listener) {
+                (node as HTMLElement).removeEventListener(eventName, listener as EventListener);
+            }
+        } else if (
+            // an event handler property of the node, such as `onclick`, that still holds the
+            // handler of the template
+            typeof listener === 'function' &&
+            propertyKey === propertyKey.toLowerCase() &&
+            (node as unknown as Record<string, unknown>)[propertyKey] === listener
+        ) {
+            (node as unknown as Record<string, unknown>)[propertyKey] = null;
+        } else {
+            continue;
+        }
+        kept ??= { ...properties };
+        delete kept[propertyKey];
+    }
+    if (kept) {
+        context.properties = kept;
     }
 };
 
@@ -1672,33 +1685,6 @@ const fitsTemplate = (candidate: Context, type: string, is: string | undefined) 
     candidate.kind === ContextKind.VNODE && candidate.type === type && candidate.properties?.is === is;
 
 /**
- * Find the context a node passed in a template had in another position of the same tree.
- * The node moves to where the template names it now, and its context moves with it: a new one
- * would not know what the previous one set on the node, and could not unset it.
- * @param node The node passed in the template.
- * @param rootContext The render root context.
- * @returns The context of the node, if it had one.
- */
-const findRefContext = (node: Node, rootContext: Context) => {
-    // still in place under the parent it was rendered into
-    let context = currentRender.contexts?.get(node);
-    if (!context) {
-        // or dropped by this same render, which has not released it yet: it is released only if it is
-        // not attached again, so it is left in the list. The list is walked only when a node passed in
-        // a template has no context anywhere else, and only holds what this render dropped
-        if (currentRender.detached) {
-            for (const candidate of currentRender.detached) {
-                if (candidate.node === node && candidate.kind === ContextKind.REF) {
-                    context = candidate;
-                    break;
-                }
-            }
-        }
-    }
-    return context?.kind === ContextKind.REF && context.root === rootContext ? context : undefined;
-};
-
-/**
  * Render a a template into the root.
  * @param context The render context of the root.
  * @param rootContext The render root context.
@@ -1921,10 +1907,18 @@ const renderTemplate = (
                 // the template carries a node instance: it keeps the context it was given the
                 // first time, so that what has been rendered into it is not rendered again
                 const node = template.type;
-                templateContext =
-                    refs?.get(node) ||
-                    findRefContext(node, rootContext) ||
-                    new Context(ContextKind.REF, null, node, false, rootContext);
+                templateContext = refs?.get(node);
+                if (!templateContext) {
+                    templateContext = new Context(ContextKind.REF, null, node, false, rootContext);
+                    // the node may have been named before by this root, in another position or before a
+                    // reset: the new context starts from what was written on it then
+                    const previous = currentRender.refContexts?.get(node);
+                    if (previous) {
+                        templateContext.properties = previous.properties;
+                    }
+                }
+                currentRender.refContexts ??= new WeakMap();
+                currentRender.refContexts.set(node, templateContext);
                 fragment.refs = (fragment.refs || new Map()).set(node, templateContext);
                 if (
                     // whether the render is a shadow one is a flag of the context, and is read
