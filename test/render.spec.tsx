@@ -386,28 +386,29 @@ describe(
                 expect(children[1]).toBe(newChildren[1]);
             });
 
-            it('should unset the properties of a node passed by reference when it is no longer rendered', () => {
+            it('should diff a node passed by reference that is rendered again against what was written on it', () => {
                 const node = document.createElement('button');
-                const listener = vi.fn();
-                DNA.render(
+                const template = (title?: string) => (
                     <button
                         ref={node}
                         type="button"
                         class="item"
-                        title="Item"
-                        onclick={listener}
-                    />,
-                    wrapper
+                        title={title}
+                    />
                 );
+                DNA.render(template('Item'), wrapper);
                 expect(node.getAttribute('class')).toBe('item');
                 expect(node.getAttribute('title')).toBe('Item');
 
+                // the node keeps what the template wrote on it
                 DNA.render(null, wrapper);
                 expect(node.parentNode).toBeNull();
-                expect(node.hasAttribute('class')).toBe(false);
+                expect(node.getAttribute('class')).toBe('item');
+                expect(node.getAttribute('title')).toBe('Item');
+
+                DNA.render(template(), wrapper);
+                expect(node.getAttribute('class')).toBe('item');
                 expect(node.hasAttribute('title')).toBe(false);
-                node.click();
-                expect(listener).not.toHaveBeenCalled();
             });
 
             it('should keep the properties of a node passed by reference that moves to another parent', () => {
@@ -469,6 +470,38 @@ describe(
                 expect(node.getAttribute('title')).toBe('Moved');
             });
 
+            it('should keep the listeners of a node passed by reference that moves to another parent', () => {
+                const node = document.createElement('button');
+                const listener = vi.fn();
+                const template = (first: boolean) => (
+                    <>
+                        <section>
+                            {first && (
+                                <button
+                                    type="button"
+                                    ref={node}
+                                    on:click={listener}
+                                />
+                            )}
+                        </section>
+                        <section>
+                            {!first && (
+                                <button
+                                    type="button"
+                                    ref={node}
+                                    on:click={listener}
+                                />
+                            )}
+                        </section>
+                    </>
+                );
+                DNA.render(template(true), wrapper);
+                DNA.render(template(false), wrapper);
+                expect(node.parentNode).toBe(wrapper.children[1]);
+                node.click();
+                expect(listener).toHaveBeenCalledOnce();
+            });
+
             it('should not leave the properties of a node passed by reference when a component is connected again', () => {
                 const Parent = DNA.define(
                     'test-render-17',
@@ -506,6 +539,79 @@ describe(
                 wrapper.removeChild(element);
                 element.expanded = true;
                 wrapper.appendChild(element);
+                expect(child.hasAttribute('role')).toBe(false);
+            });
+
+            it('should keep the properties of a node passed by reference while a component is disconnected', () => {
+                const Parent = DNA.define(
+                    'test-render-18',
+                    class extends DNA.Component {
+                        render() {
+                            return (
+                                <div class="wrapper">
+                                    {this.childNodesBySlot().map((node) => (
+                                        <input
+                                            ref={node as HTMLInputElement}
+                                            title="Item"
+                                            size={4}
+                                        />
+                                    ))}
+                                </div>
+                            );
+                        }
+                    }
+                );
+                const element = new Parent();
+                const child = DNA.render(<input />, element) as HTMLInputElement;
+                wrapper.appendChild(element);
+                expect(child.getAttribute('title')).toBe('Item');
+                expect(child.size).toBe(4);
+
+                // assigning `undefined` to the size of an input would also throw
+                wrapper.removeChild(element);
+                expect(child.getAttribute('title')).toBe('Item');
+                expect(child.size).toBe(4);
+
+                wrapper.appendChild(element);
+                expect(child.getAttribute('title')).toBe('Item');
+                expect(child.size).toBe(4);
+            });
+
+            it('should keep the properties of a node passed by reference at the root of a component that is connected again', () => {
+                const Parent = DNA.define(
+                    'test-render-19',
+                    class extends DNA.Component {
+                        static get properties() {
+                            return {
+                                expanded: {
+                                    type: Boolean,
+                                },
+                            };
+                        }
+
+                        declare expanded: boolean;
+
+                        render() {
+                            return this.childNodesBySlot().map((node) => (
+                                <div
+                                    ref={node as HTMLElement}
+                                    title="Item"
+                                    role={this.expanded ? undefined : 'tabpanel'}
+                                />
+                            ));
+                        }
+                    }
+                );
+                const element = new Parent();
+                const child = DNA.render(<div>Item</div>, element) as HTMLElement;
+                wrapper.appendChild(element);
+                expect(child.getAttribute('title')).toBe('Item');
+                expect(child.getAttribute('role')).toBe('tabpanel');
+
+                wrapper.removeChild(element);
+                element.expanded = true;
+                wrapper.appendChild(element);
+                expect(child.getAttribute('title')).toBe('Item');
                 expect(child.hasAttribute('role')).toBe(false);
             });
 
