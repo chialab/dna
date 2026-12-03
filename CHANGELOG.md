@@ -1,5 +1,11 @@
 ## [3.17.1](https://github.com/chialab/dna/compare/v3.17.0...v3.17.1) (2022-05-24)
 
+## 4.6.3
+
+### Patch Changes
+
+- 446f92d: Unset the properties rendered on a node passed by `ref` when the template stops rendering it, and keep them when the node moves to another parent, so that a later render that declares them `undefined` removes them.
+
 ## 4.6.2
 
 ### Patch Changes
