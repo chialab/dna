@@ -433,6 +433,42 @@ describe(
                 expect(node.hasAttribute('title')).toBe(false);
             });
 
+            it('should keep the properties of a node passed by reference that a previous parent has already dropped', () => {
+                const node = document.createElement('div');
+                const template = (first: boolean, title?: string) => (
+                    <>
+                        <section>
+                            {first && (
+                                <div
+                                    ref={node}
+                                    title="Item"
+                                />
+                            )}
+                        </section>
+                        <section>
+                            {!first && (
+                                <div
+                                    ref={node}
+                                    title={title}
+                                />
+                            )}
+                        </section>
+                    </>
+                );
+                DNA.render(template(true), wrapper);
+                expect(node.getAttribute('title')).toBe('Item');
+
+                // the first section drops the node before the second one renders it
+                DNA.render(template(false), wrapper);
+                expect(node.parentNode).toBe(wrapper.children[1]);
+                expect(node.hasAttribute('title')).toBe(false);
+
+                DNA.render(template(true), wrapper);
+                DNA.render(template(false, 'Moved'), wrapper);
+                // the context left behind is not released over the properties set after the move
+                expect(node.getAttribute('title')).toBe('Moved');
+            });
+
             it('should not leave the properties of a node passed by reference when a component is connected again', () => {
                 const Parent = DNA.define(
                     'test-render-17',

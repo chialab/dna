@@ -695,12 +695,6 @@ type RenderState = {
      * what lets a keyed node move from one parent to another.
      */
     contexts?: WeakMap<Node, Context>;
-    /**
-     * The contexts of the nodes passed in a template that the walk detached, so that one the
-     * template names again somewhere else in the same render is given back the context it had,
-     * together with what has been set on it, instead of a new one that knows nothing about it.
-     */
-    detachedRefs?: Map<Node, Context>;
 };
 
 /**
@@ -1293,7 +1287,6 @@ const releaseDetachedContexts = (rootContext: Context) => {
             }
         }
         currentRender.detached = undefined;
-        currentRender.detachedRefs = undefined;
     } finally {
         currentRender.releasing = false;
     }
@@ -1341,11 +1334,6 @@ const detachNode = (parentContext: Context, childContext: Context, rootContext: 
         // the entry is what tells a context re-inserted later in this same render from one
         // that is gone: only the contexts that have one are asked to drop it
         currentRender.contexts?.delete(childNode);
-    }
-    if (childContext.kind === ContextKind.REF) {
-        // the node may be named again by the template before the render settles
-        currentRender.detachedRefs ??= new Map();
-        currentRender.detachedRefs.set(childNode, childContext);
     }
     // the render state belongs to the root of the tree being walked, and a context is only
     // ever detached while that tree is being rendered
@@ -1695,10 +1683,18 @@ const findRefContext = (node: Node, rootContext: Context) => {
     // still in place under the parent it was rendered into
     let context = currentRender.contexts?.get(node);
     if (!context) {
-        // or dropped by this same render, which has not released it yet
-        context = currentRender.detachedRefs?.get(node);
-        if (context) {
-            currentRender.detachedRefs?.delete(node);
+        // or dropped by this same render, which has not released it yet: it is released only if it is
+        // not attached again, so it is left in the list. The list is walked only when a node passed in
+        // a template has no context anywhere else, and only holds what this render dropped
+        const detached = currentRender.detached;
+        if (detached) {
+            for (let i = detached.length - 1; i >= 0; i--) {
+                const candidate = detached[i];
+                if (candidate.node === node && candidate.kind === ContextKind.REF) {
+                    context = candidate;
+                    break;
+                }
+            }
         }
     }
     return context?.kind === ContextKind.REF && context.root === rootContext ? context : undefined;
