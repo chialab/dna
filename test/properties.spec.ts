@@ -221,7 +221,7 @@ describe(
                 expect(element).toHaveProperty('testProp', 4);
             });
 
-            it('should define a property with decorated accessor', () => {
+            it('should define a property with decorated accessor in a subclass', () => {
                 @DNA.customElement('test-properties-37')
                 class MyElement extends DNA.Component {
                     @DNA.property()

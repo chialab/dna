@@ -59,7 +59,8 @@
         "useSingleJsDocAsterisk": "warn",
         "noUndeclaredDependencies": "error",
         "noUndeclaredVariables": "error",
-        "noUnusedInstantiation": "error"
+        "noUnusedInstantiation": "error",
+        "noComponentHookFactories": "off"
       },
       "performance": {
         "noAccumulatingSpread": "warn",

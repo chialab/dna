@@ -1576,7 +1576,7 @@ const reconcileNodes = (parentContext: Context, start: number, end: number) => {
     // the walk reports where it stopped, which a nested render of this same parent may have left
     // beyond the list it stopped in: the range is cut to what the list actually holds, so that a
     // reorder reads contexts rather than the holes past its end
-    const last = end < currentChildren.length ? end : currentChildren.length;
+    const last = Math.min(end, currentChildren.length);
     const count = last - start;
     if (count <= 0) {
         return;
