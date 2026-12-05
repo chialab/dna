@@ -633,6 +633,7 @@ export function* decoratedObservers<T extends ComponentInstance, C extends Compo
 
 /**
  * Get component properties observers.
+ * The returned map is the one used to set up the observers of new instances.
  * @param prototype The component prototype.
  * @returns The map of observers.
  * @throws If the component has not been finalized.

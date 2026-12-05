@@ -78,6 +78,7 @@ export type {
     DelegatedEventDescriptor,
     EventHandler,
     EventType,
+    Listener,
     ListenerConfig,
 } from './events';
 export {
@@ -85,6 +86,7 @@ export {
     dispatchAsyncEvent,
     dispatchEvent,
     fires,
+    getListeners,
     listen,
     undelegateEventListener,
 } from './events';
@@ -107,6 +109,7 @@ export { compile, Fragment, h, html, jsx, jsxDEV, jsxs } from './JSX';
 export type { PropertyConfig, PropertyDeclaration, PropertyObserver } from './property';
 export {
     defineProperty,
+    getObservers,
     getProperties,
     getProperty,
     observe,

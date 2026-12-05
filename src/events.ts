@@ -65,7 +65,10 @@ type WithEventDelegations = {
 /**
  * The listener interface.
  */
-type Listener = [string, string | null, DelegatedEventCallback, AddEventListenerOptions?];
+/**
+ * A listener declaration: event name, selector, callback and options.
+ */
+export type Listener = [string, string | null, DelegatedEventCallback, AddEventListenerOptions?];
 
 const assertNode = (element: unknown) => {
     if (!isElement(element)) {
@@ -360,6 +363,7 @@ export const dispatchAsyncEvent = async (
 
 /**
  * Retrieve all listeners descriptors.
+ * The returned list is the one used to set up the listeners of new instances.
  * @param prototype The component prototype.
  * @returns A list of listeners.
  * @throws If the component has not been finalized.
