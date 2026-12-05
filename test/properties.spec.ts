@@ -797,6 +797,46 @@ describe(
             });
         });
 
+        describe('getObservers', () => {
+            it('should return the observers of a component', () => {
+                const observer = () => undefined;
+                const TestElement = DNA.define(
+                    'test-properties-get-observers-1',
+                    class extends DNA.Component {
+                        static get properties() {
+                            return {
+                                value: { type: Number, observe: observer },
+                            };
+                        }
+                    }
+                );
+
+                expect(DNA.getObservers(TestElement.prototype)).toEqual({ value: [observer] });
+            });
+
+            it('should set up new instances with the returned observers', () => {
+                const observer = vi.fn();
+                const removed = vi.fn();
+                const TestElement = DNA.define(
+                    'test-properties-get-observers-2',
+                    class extends DNA.Component {
+                        static get properties() {
+                            return {
+                                value: { type: Number, observers: [observer, removed] },
+                            };
+                        }
+                    }
+                );
+
+                DNA.getObservers(TestElement.prototype).value.pop();
+                const element = new TestElement();
+                element.value = 1;
+
+                expect(observer).toHaveBeenCalledOnce();
+                expect(removed).not.toHaveBeenCalled();
+            });
+        });
+
         describe('#observe', () => {
             it('should observe property changes', () => {
                 const listener = vi.fn();

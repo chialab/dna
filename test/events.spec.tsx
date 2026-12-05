@@ -326,6 +326,58 @@ describe(
             });
         });
 
+        describe('getListeners', () => {
+            it('should return the listeners of a component', () => {
+                const click = () => undefined;
+                const change = () => undefined;
+                const TestElement = DNA.define(
+                    'test-events-get-listeners-1',
+                    class extends DNA.Component {
+                        static get listeners() {
+                            return {
+                                click,
+                                'change input': { callback: change, passive: true },
+                            };
+                        }
+                    }
+                );
+
+                expect(DNA.getListeners(TestElement.prototype)).toEqual([
+                    ['click', null, click, {}],
+                    ['change', 'input', change, { passive: true }],
+                ]);
+            });
+
+            it('should set up new instances with the returned listeners', () => {
+                const callback = vi.fn();
+                const removed = vi.fn();
+                const TestElement = DNA.define(
+                    'test-events-get-listeners-2',
+                    class extends DNA.Component {
+                        static get listeners() {
+                            return {
+                                click: callback,
+                                focus: removed,
+                            };
+                        }
+                    }
+                );
+
+                const listeners = DNA.getListeners(TestElement.prototype);
+                listeners.splice(
+                    listeners.findIndex(([eventName]) => eventName === 'focus'),
+                    1
+                );
+                const element = new TestElement();
+                wrapper.appendChild(element);
+                element.dispatchEvent('click');
+                element.dispatchEvent('focus');
+
+                expect(callback).toHaveBeenCalledOnce();
+                expect(removed).not.toHaveBeenCalled();
+            });
+        });
+
         describe('listeners getter', () => {
             it('should add a listener', () => {
                 const callback = vi.fn();
