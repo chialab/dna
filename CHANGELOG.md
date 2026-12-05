@@ -1,5 +1,17 @@
 ## [3.17.1](https://github.com/chialab/dna/compare/v3.17.0...v3.17.1) (2022-05-24)
 
+## 4.7.0
+
+### Minor Changes
+
+- 7dda79a: Add the static, readonly `adoptedStyles` property to components: the `<style>` elements DNA created in the document head for the global styles of the component, in the order of its `globalStyles` entries. It is set when the component is defined, as a frozen list, and components which use the same entry share the same element. Components without global styles, and components which have not been defined yet, expose an empty list.
+- bb8c432: Export `getListeners` and `getObservers`, together with the `Listener` type. Like `getProperties`, they return the listeners and the property observers DNA uses to set up new instances of a component, so tools such as hot module replacement can read and update them.
+
+### Patch Changes
+
+- 665ff7a: Define the event handler properties created by `@fires` as configurable, like the properties created by `@property` and `@state`, so that they can be redefined or removed from the prototype.
+- 54a2180: Delegate an event again after all of its listeners have been removed. `undelegateEventListener` removed the native listener when the last delegation of an event was removed, but kept a reference to it, so a later `delegateEventListener` for the same event never added the native listener again and its callbacks were never called.
+
 ## 4.6.4
 
 ### Patch Changes
