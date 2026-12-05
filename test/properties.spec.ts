@@ -808,6 +808,8 @@ describe(
                                 value: { type: Number, observe: observer },
                             };
                         }
+
+                        declare value?: number;
                     }
                 );
 
@@ -825,10 +827,12 @@ describe(
                                 value: { type: Number, observers: [observer, removed] },
                             };
                         }
+
+                        declare value?: number;
                     }
                 );
 
-                DNA.getObservers(TestElement.prototype).value.pop();
+                DNA.getObservers(TestElement.prototype).value?.pop();
                 const element = new TestElement();
                 element.value = 1;
 
