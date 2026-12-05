@@ -122,6 +122,12 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[] = Object.freeze([]);
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -813,6 +819,11 @@ export interface BaseComponentConstructor<T extends HTMLElement = HTMLElement> {
      * Component stylesheets.
      */
     readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+    /**
+     * The `<style>` elements created in the document head for the global styles of the component.
+     */
+    readonly adoptedStyles: readonly HTMLStyleElement[];
 
     /**
      * Define component properties.

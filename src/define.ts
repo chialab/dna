@@ -78,7 +78,7 @@ let stylePosition: Comment | null = null;
 /**
  * A set of references to global stylesheets that have been adopted.
  */
-const adoptedStyles = new Map<string | CSSStyleSheet, HTMLStyleElement>();
+const styleElements = new Map<string | CSSStyleSheet, HTMLStyleElement>();
 
 /**
  * Define a component class.
@@ -157,6 +157,7 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
         currentCtr = getPrototypeOf(currentCtr);
     }
 
+    const styles: HTMLStyleElement[] = [];
     if (typeof document !== 'undefined') {
         if (Component.globalStyles) {
             if (!stylePosition) {
@@ -165,15 +166,16 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
             }
             const entries = Array.isArray(Component.globalStyles) ? Component.globalStyles : [Component.globalStyles];
             for (const entry of entries) {
-                let style = adoptedStyles.get(entry);
+                let style = styleElements.get(entry);
                 if (style) {
                     if (!style.isConnected) {
                         document.head.insertBefore(style, stylePosition);
                     }
+                    styles.push(style);
                     continue;
                 }
                 style = document.createElement('style');
-                adoptedStyles.set(entry, style);
+                styleElements.set(entry, style);
                 if (typeof entry === 'string') {
                     style.textContent = entry;
                 } else {
@@ -182,9 +184,15 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
                         .join('\n');
                 }
                 document.head.insertBefore(style, stylePosition);
+                styles.push(style);
             }
         }
     }
+    _defineProperty(Component, 'adoptedStyles', {
+        writable: false,
+        configurable: true,
+        value: Object.freeze(styles),
+    });
     if (typeof customElements !== 'undefined') {
         customElements.define(name, Component, options);
     }

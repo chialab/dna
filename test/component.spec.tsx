@@ -2228,6 +2228,71 @@ describe(
                     expect(document.head.querySelectorAll('style')).toHaveLength(1);
                 }
             );
+
+            it('should expose the style elements of the global styles', () => {
+                const shared = 'test-component-global-styles-1, test-component-global-styles-2 { display: block; }';
+
+                @DNA.customElement('test-component-global-styles-1')
+                class TestElement extends DNA.Component {
+                    static globalStyles = [shared, 'test-component-global-styles-1 { color: red; }'];
+                }
+
+                @DNA.customElement('test-component-global-styles-2')
+                class TestElement2 extends DNA.Component {
+                    static globalStyles = shared;
+                }
+
+                const styles = TestElement.adoptedStyles;
+                expect(styles.map((style) => style.textContent)).toEqual([
+                    shared,
+                    'test-component-global-styles-1 { color: red; }',
+                ]);
+                for (const style of styles) {
+                    expect(style.parentNode).toBe(document.head);
+                }
+                expect(TestElement2.adoptedStyles).toEqual([styles[0]]);
+            });
+
+            it('should expose a readonly list', () => {
+                @DNA.customElement('test-component-global-styles-3')
+                class TestElement extends DNA.Component {
+                    static globalStyles = 'test-component-global-styles-3 { color: red; }';
+                }
+
+                const styles = TestElement.adoptedStyles;
+                expect(Object.isFrozen(styles)).toBe(true);
+                expect(() => {
+                    (TestElement as { adoptedStyles: readonly HTMLStyleElement[] }).adoptedStyles = [];
+                }).toThrow(TypeError);
+                expect(TestElement.adoptedStyles).toBe(styles);
+            });
+
+            it('should keep the style elements of each definition', () => {
+                @DNA.customElement('test-component-global-styles-4')
+                class TestElement extends DNA.Component {
+                    static globalStyles = 'test-component-global-styles-4 { color: red; }';
+                }
+
+                @DNA.customElement('test-component-global-styles-5')
+                class TestElement2 extends TestElement {
+                    static globalStyles = 'test-component-global-styles-5 { color: blue; }';
+                }
+
+                expect(TestElement.adoptedStyles.map((style) => style.textContent)).toEqual([
+                    'test-component-global-styles-4 { color: red; }',
+                ]);
+                expect(TestElement2.adoptedStyles.map((style) => style.textContent)).toEqual([
+                    'test-component-global-styles-5 { color: blue; }',
+                ]);
+            });
+
+            it('should expose no style elements for components without global styles', () => {
+                @DNA.customElement('test-component-global-styles-6')
+                class TestElement extends DNA.Component {}
+
+                expect(TestElement.adoptedStyles).toEqual([]);
+                expect(DNA.Component.adoptedStyles).toEqual([]);
+            });
         });
     },
     10 * 1000
