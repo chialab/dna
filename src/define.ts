@@ -125,6 +125,7 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
         for (const [propertyKey, eventName] of decoratedEvents(currentCtr)) {
             const key: unique symbol = Symbol();
             _defineProperty(prototype, propertyKey, {
+                configurable: true,
                 get(this: Element & { [key]?: EventHandler }) {
                     return this[key] ?? null;
                 },
