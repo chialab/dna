@@ -997,6 +997,21 @@ describe(
                 expect(callback).toHaveReturnedWith('test');
             });
 
+            it('should define a configurable property, like the other properties', () => {
+                @DNA.customElement('test-events-fires-configurable')
+                class TestElement extends DNA.Component {
+                    @DNA.fires()
+                    oncustom: DNA.EventHandler;
+
+                    @DNA.property()
+                    value?: string;
+                }
+
+                const prototype = TestElement.prototype;
+                expect(Object.getOwnPropertyDescriptor(prototype, 'oncustom')?.configurable).toBe(true);
+                expect(Object.getOwnPropertyDescriptor(prototype, 'value')?.configurable).toBe(true);
+            });
+
             it('should throw when inferring event name with malformed property key', () => {
                 expect(() => {
                     @DNA.customElement('test-events-24')
