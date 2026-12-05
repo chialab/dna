@@ -2228,6 +2228,37 @@ describe(
                     expect(document.head.querySelectorAll('style')).toHaveLength(1);
                 }
             );
+
+            it('should return the style elements of the global styles', () => {
+                const shared = 'test-component-global-styles-1, test-component-global-styles-2 { display: block; }';
+
+                @DNA.customElement('test-component-global-styles-1')
+                class TestElement extends DNA.Component {
+                    static globalStyles = [shared, 'test-component-global-styles-1 { color: red; }'];
+                }
+
+                @DNA.customElement('test-component-global-styles-2')
+                class TestElement2 extends DNA.Component {
+                    static globalStyles = shared;
+                }
+
+                const styles = DNA.getGlobalStyles(TestElement);
+                expect(styles.map((style) => style.textContent)).toEqual([
+                    shared,
+                    'test-component-global-styles-1 { color: red; }',
+                ]);
+                for (const style of styles) {
+                    expect(style.parentNode).toBe(document.head);
+                }
+                expect(DNA.getGlobalStyles(TestElement2)).toEqual([styles[0]]);
+            });
+
+            it('should return no style elements for components without global styles', () => {
+                @DNA.customElement('test-component-global-styles-3')
+                class TestElement extends DNA.Component {}
+
+                expect(DNA.getGlobalStyles(TestElement)).toEqual([]);
+            });
         });
     },
     10 * 1000

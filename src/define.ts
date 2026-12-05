@@ -81,6 +81,27 @@ let stylePosition: Comment | null = null;
 const adoptedStyles = new Map<string | CSSStyleSheet, HTMLStyleElement>();
 
 /**
+ * Get the `<style>` elements created in the document head for the global styles of a component.
+ * The same element is shared by the components which use the same global style entry.
+ * @param ctr The component class.
+ * @returns The style elements, in the order of the global style entries.
+ */
+export function getGlobalStyles(ctr: ComponentConstructor): HTMLStyleElement[] {
+    if (!ctr.globalStyles) {
+        return [];
+    }
+    const entries = Array.isArray(ctr.globalStyles) ? ctr.globalStyles : [ctr.globalStyles];
+    const styles: HTMLStyleElement[] = [];
+    for (const entry of entries) {
+        const style = adoptedStyles.get(entry);
+        if (style) {
+            styles.push(style);
+        }
+    }
+    return styles;
+}
+
+/**
  * Define a component class.
  * @param name The name of the custom element.
  * @param ctr The component class to define.
