@@ -69,7 +69,6 @@ export { css } from './css';
 export {
     customElement,
     define,
-    getGlobalStyles,
 } from './define';
 export { $await, $parse, $until } from './directives';
 export type { HTMLTagNameMap, SVGTagNameMap } from './Elements';

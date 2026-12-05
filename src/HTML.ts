@@ -21,6 +21,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -296,6 +302,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -575,6 +587,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -850,6 +868,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -1129,6 +1153,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -1404,6 +1434,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -1683,6 +1719,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -1958,6 +2000,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -2237,6 +2285,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -2512,6 +2566,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -2791,6 +2851,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -3066,6 +3132,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -3345,6 +3417,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -3620,6 +3698,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -3899,6 +3983,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -4174,6 +4264,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -4453,6 +4549,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -4728,6 +4830,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -5007,6 +5115,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -5282,6 +5396,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -5561,6 +5681,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -5836,6 +5962,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -6115,6 +6247,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -6390,6 +6528,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -6669,6 +6813,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -6944,6 +7094,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -7223,6 +7379,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -7498,6 +7660,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -7777,6 +7945,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -8052,6 +8226,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -8331,6 +8511,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -8606,6 +8792,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -8885,6 +9077,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -9160,6 +9358,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -9439,6 +9643,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -9714,6 +9924,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -9994,6 +10210,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -10269,6 +10491,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -10548,6 +10776,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -10825,6 +11059,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -11100,6 +11340,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -11380,6 +11626,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -11655,6 +11907,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -11934,6 +12192,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -12209,6 +12473,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -12488,6 +12758,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -12763,6 +13039,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -13042,6 +13324,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -13317,6 +13605,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -13596,6 +13890,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -13871,6 +14171,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -14150,6 +14456,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -14425,6 +14737,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -14704,6 +15022,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -14979,6 +15303,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -15258,6 +15588,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -15533,6 +15869,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -15812,6 +16154,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -16087,6 +16435,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -16366,6 +16720,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -16641,6 +17001,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -16920,6 +17286,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -17195,6 +17567,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -17474,6 +17852,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -17749,6 +18133,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.
@@ -18028,6 +18418,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -18305,6 +18701,12 @@ export declare namespace HTML {
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
 
         /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
+
+        /**
          * Define component properties.
          */
         static readonly properties?: {
@@ -18580,6 +18982,12 @@ export declare namespace HTML {
          * Component global stylesheets.
          */
         static readonly globalStyles?: string | CSSStyleSheet | (CSSStyleSheet | string)[];
+
+        /**
+         * The `<style>` elements created in the document head for the global styles of the component,
+         * in the order of the `globalStyles` entries. It is set when the component is defined.
+         */
+        static readonly adoptedStyles: readonly HTMLStyleElement[];
 
         /**
          * Define component properties.

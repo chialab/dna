@@ -78,28 +78,7 @@ let stylePosition: Comment | null = null;
 /**
  * A set of references to global stylesheets that have been adopted.
  */
-const adoptedStyles = new Map<string | CSSStyleSheet, HTMLStyleElement>();
-
-/**
- * Get the `<style>` elements created in the document head for the global styles of a component.
- * The same element is shared by the components which use the same global style entry.
- * @param ctr The component class.
- * @returns The style elements, in the order of the global style entries.
- */
-export function getGlobalStyles(ctr: ComponentConstructor): HTMLStyleElement[] {
-    if (!ctr.globalStyles) {
-        return [];
-    }
-    const entries = Array.isArray(ctr.globalStyles) ? ctr.globalStyles : [ctr.globalStyles];
-    const styles: HTMLStyleElement[] = [];
-    for (const entry of entries) {
-        const style = adoptedStyles.get(entry);
-        if (style) {
-            styles.push(style);
-        }
-    }
-    return styles;
-}
+const styleElements = new Map<string | CSSStyleSheet, HTMLStyleElement>();
 
 /**
  * Define a component class.
@@ -177,6 +156,7 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
         currentCtr = getPrototypeOf(currentCtr);
     }
 
+    const styles: HTMLStyleElement[] = [];
     if (typeof document !== 'undefined') {
         if (Component.globalStyles) {
             if (!stylePosition) {
@@ -185,15 +165,16 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
             }
             const entries = Array.isArray(Component.globalStyles) ? Component.globalStyles : [Component.globalStyles];
             for (const entry of entries) {
-                let style = adoptedStyles.get(entry);
+                let style = styleElements.get(entry);
                 if (style) {
                     if (!style.isConnected) {
                         document.head.insertBefore(style, stylePosition);
                     }
+                    styles.push(style);
                     continue;
                 }
                 style = document.createElement('style');
-                adoptedStyles.set(entry, style);
+                styleElements.set(entry, style);
                 if (typeof entry === 'string') {
                     style.textContent = entry;
                 } else {
@@ -202,9 +183,15 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
                         .join('\n');
                 }
                 document.head.insertBefore(style, stylePosition);
+                styles.push(style);
             }
         }
     }
+    _defineProperty(Component, 'adoptedStyles', {
+        writable: false,
+        configurable: true,
+        value: Object.freeze(styles),
+    });
     if (typeof customElements !== 'undefined') {
         customElements.define(name, Component, options);
     }

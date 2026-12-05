@@ -33,7 +33,6 @@ describe(
             [DNA.defineProperty, 'defineProperty', 'function'],
             [DNA.getProperty, 'getProperty', 'function'],
             [DNA.getProperties, 'getProperties', 'function'],
-            [DNA.getGlobalStyles, 'getGlobalStyles', 'function'],
             [DNA.property, 'property', 'function'],
             [DNA.state, 'state', 'function'],
             [DNA.observe, 'observe', 'function'],
