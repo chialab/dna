@@ -1,6 +1,6 @@
 {
   "name": "@chialab/dna",
-  "version": "4.6.4",
+  "version": "4.7.0",
   "description": "Progressive Web Components",
   "type": "module",
   "exports": {
