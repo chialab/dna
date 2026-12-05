@@ -263,6 +263,8 @@ export const undelegateEventListener = (
             descriptors.splice(i, 1);
             if (descriptors.length === 0 && listener) {
                 element.removeEventListener(eventName, listener);
+                // forget the listener, so that the next delegation sets it up again
+                delete delegations[eventName];
             }
         }
     }

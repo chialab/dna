@@ -250,6 +250,21 @@ describe(
                 expect(listener2).toHaveBeenCalledOnce();
             });
 
+            it('should delegate an event again after removing all of its listeners', () => {
+                const listener = vi.fn();
+                const listener2 = vi.fn();
+
+                const button = document.createElement('button');
+                wrapper.appendChild(button);
+                DNA.delegateEventListener(wrapper, 'click', 'button', listener);
+                DNA.undelegateEventListener(wrapper, 'click', 'button', listener);
+                DNA.delegateEventListener(wrapper, 'click', 'button', listener2);
+                button.click();
+
+                expect(listener).not.toHaveBeenCalled();
+                expect(listener2).toHaveBeenCalledOnce();
+            });
+
             it('should do nothing if there are no delegations', () => {
                 const button = document.createElement('button');
                 expect(() => {
