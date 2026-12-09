@@ -246,6 +246,16 @@ describe('typings', () => {
             );
         });
 
+        test('should accept `className` as an alias of `class`', () => {
+            render(
+                <div
+                    className="test"
+                    class={{ test: true }}
+                />
+            );
+            render(<x-test className={{ test: true }} />);
+        });
+
         test('should have correct type for custom elements', () => {
             render(
                 <x-test
