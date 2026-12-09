@@ -1,5 +1,11 @@
 ## [3.17.1](https://github.com/chialab/dna/compare/v3.17.0...v3.17.1) (2022-05-24)
 
+## 4.8.0
+
+### Minor Changes
+
+- c200f5d: Support the `className` property of elements in templates as an alias of `class`, with the same notations (string or map of class names) and the same behavior. When both are declared, their class names are merged and `class` wins on a conflict. `className` passed to function components is left untouched.
+
 ## 4.7.0
 
 ### Minor Changes
