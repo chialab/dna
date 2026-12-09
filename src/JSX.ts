@@ -151,10 +151,6 @@ export type ElementProperties = {
     is?: string;
     slot?: string;
     class?: string | Record<string, boolean | undefined>;
-    /**
-     * An alias of `class`, with the same notations and the same behavior.
-     * When both are declared, their class names are merged.
-     */
     className?: string | Record<string, boolean | undefined>;
     style?: string | Record<string, string | undefined>;
     xmlns?: string;
