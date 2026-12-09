@@ -911,6 +911,96 @@ describe(
                 expect(element.classList.contains('test4')).toBe(true);
             });
 
+            it('should use `className` as an alias of `class`', () => {
+                const element = DNA.render(<div className="test1 test2" />, wrapper) as HTMLDivElement;
+                expect(element.getAttribute('class')).toBe('test1 test2');
+                expect(element.hasAttribute('classname')).toBe(false);
+
+                DNA.render(<div className={{ test2: false, test3: true }} />, wrapper);
+                expect(element.classList.contains('test1')).toBe(false);
+                expect(element.classList.contains('test2')).toBe(false);
+                expect(element.classList.contains('test3')).toBe(true);
+
+                DNA.render(<div className="test4" />, wrapper);
+                expect(element.classList.contains('test3')).toBe(false);
+                expect(element.classList.contains('test4')).toBe(true);
+
+                DNA.render(<div />, wrapper);
+                expect(element.hasAttribute('class')).toBe(false);
+            });
+
+            it('should keep the classes added outside the template when using `className`', () => {
+                const element = DNA.render(<div className={{ test1: true }} />, wrapper) as HTMLDivElement;
+                element.classList.add('external');
+                DNA.render(<div className={{ test2: true }} />, wrapper);
+                expect(element.classList.contains('test1')).toBe(false);
+                expect(element.classList.contains('test2')).toBe(true);
+                expect(element.classList.contains('external')).toBe(true);
+            });
+
+            it('should switch between `class` and `className`', () => {
+                const element = DNA.render(<div class="test1" />, wrapper) as HTMLDivElement;
+                DNA.render(<div className="test2" />, wrapper);
+                expect(element.getAttribute('class')).toBe('test2');
+                DNA.render(<div class="test3" />, wrapper);
+                expect(element.getAttribute('class')).toBe('test3');
+                DNA.render(<div className={undefined} />, wrapper);
+                expect(element.hasAttribute('class')).toBe(false);
+            });
+
+            it('should merge `class` and `className` when both are declared', () => {
+                const element = DNA.render(
+                    <div
+                        class="test1"
+                        className="test2"
+                    />,
+                    wrapper
+                ) as HTMLDivElement;
+                expect(element.classList.contains('test1')).toBe(true);
+                expect(element.classList.contains('test2')).toBe(true);
+
+                DNA.render(
+                    <div
+                        class={{ test1: false, test3: true }}
+                        className="test1 test4"
+                    />,
+                    wrapper
+                );
+                expect(element.classList.contains('test1')).toBe(false);
+                expect(element.classList.contains('test2')).toBe(false);
+                expect(element.classList.contains('test3')).toBe(true);
+                expect(element.classList.contains('test4')).toBe(true);
+
+                DNA.render(<div className="test4" />, wrapper);
+                expect(element.getAttribute('class')).toBe('test4');
+            });
+
+            it('should use `className` with the `html` helper and the `h` helper', () => {
+                const first = DNA.render(DNA.html`<div className="test1" />`, wrapper) as HTMLDivElement;
+                expect(first.getAttribute('class')).toBe('test1');
+                const second = DNA.render(DNA.h('div', { className: { test2: true } }), wrapper) as HTMLDivElement;
+                expect(second.getAttribute('class')).toBe('test2');
+            });
+
+            it('should set `className` on an svg', () => {
+                expect(() => DNA.render(<svg className="first" />, wrapper)).not.throw();
+                const svg = wrapper.querySelector('svg') as SVGSVGElement;
+                expect(svg.getAttribute('class')).toBe('first');
+                DNA.render(<svg className={{ second: true }} />, wrapper);
+                expect(svg.getAttribute('class')).toBe('second');
+            });
+
+            it('should not rename `className` passed to a function component', () => {
+                const received: unknown[] = [];
+                const Comp = (props: { className?: string }) => {
+                    received.push(props.className);
+                    return <div className={props.className} />;
+                };
+                DNA.render(<Comp className="test" />, wrapper);
+                expect(received).toEqual(['test']);
+                expect(wrapper.querySelector('div')?.getAttribute('class')).toBe('test');
+            });
+
             it('should update add and remove styles', () => {
                 const element = DNA.render(<div style="color: red;" />, wrapper) as HTMLDivElement;
                 element.style.fontFamily = 'sans-serif';

@@ -89,6 +89,13 @@ h('input', { name: this.name, disabled: this.disabled, required: true });
 
 :::
 
+The `class` attribute accepts a string or a map of class names to booleans. `className` is an alias of `class` with the same notations and the same behavior, which is handy when porting JSX from other libraries. If an element declares both, their class names are merged and `class` wins on a conflict.
+
+```tsx
+<div class={{ selected: true }} />;
+<div className={{ selected: true }} />;
+```
+
 ### Loops
 
 When using loops it is necessary to keep in mind the [expressions](#expressions): in order to correctly render a table or a list of data, we need to interpolate an array of templates:
