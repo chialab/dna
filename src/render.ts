@@ -834,14 +834,11 @@ const mergeClasses = (value: ClassValue, other: ClassValue): ClassValue => {
         return `${value} ${other}`;
     }
 
-    const merged = plainObject<Record<string, boolean | undefined>>();
-    for (const source of [other, value]) {
-        const classes = convertClasses(source);
-        for (const className in classes) {
-            merged[className] = classes[className];
-        }
-    }
-    return merged;
+    return Object.assign(
+        plainObject<Record<string, boolean | undefined>>(),
+        convertClasses(other),
+        convertClasses(value)
+    );
 };
 
 /**
