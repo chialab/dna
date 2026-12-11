@@ -131,7 +131,7 @@ export default defineConfig({
         footer: {
             message:
                 'Unleash the power of Custom Elements through declarative API, customized built-in elements and shadow-free composition.',
-            copyright: '© 2026 Chia Lab Srl. MIT license.',
+            copyright: `© ${new Date().getFullYear()} Chia Lab Srl. MIT license.`,
         },
     },
     lastUpdated: true,
