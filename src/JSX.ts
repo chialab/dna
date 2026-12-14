@@ -325,10 +325,7 @@ type DistinctVObject<T extends FunctionComponent | HTMLElement | 'slot' | string
  * Generic virtual dom object.
  */
 export type VObject =
-    | VFunction<FunctionComponent>
-    | VElement
-    | VSlot
-    | VTag<keyof HTMLTagNameMap | keyof SVGTagNameMap>;
+    VFunction<FunctionComponent> | VElement | VSlot | VTag<keyof HTMLTagNameMap | keyof SVGTagNameMap>;
 
 /**
  * A generic template. Can be a single atomic item or a list of items.
