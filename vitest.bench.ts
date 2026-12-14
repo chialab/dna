@@ -21,13 +21,11 @@ export default mergeConfig(
             },
             benchmark: {
                 include: ['./**/*.bench.{ts,tsx}'],
-                reporters: ['default'],
             },
             browser: {
                 enabled: true,
                 provider: playwright(),
                 headless: true,
-                fileParallelism: false,
                 instances: [
                     {
                         browser: 'chromium',

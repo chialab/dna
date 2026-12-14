@@ -1,4 +1,4 @@
-import { bench, describe, expect } from 'vitest';
+import { expect, test } from 'vitest';
 import { apps, isolate } from './benchmark.apps';
 
 const SAMPLING = {
@@ -8,223 +8,243 @@ const SAMPLING = {
     warmupIterations: 3,
 };
 
+const TIMEOUT = 600_000;
+
 // 01 — create 1,000 rows
-describe('create rows (1k)', () => {
-    for (const app of apps) {
-        bench(
-            app.name,
-            () => {
-                app.run();
-            },
-            {
-                ...SAMPLING,
-                setup(task) {
-                    isolate(app);
-                    task.opts.beforeEach = () => {
+test('create rows (1k)', { timeout: TIMEOUT }, async ({ bench }) => {
+    await bench.compare(
+        ...apps.map((app) =>
+            bench(
+                app.name,
+                {
+                    beforeAll: () => {
+                        isolate(app);
+                    },
+                    beforeEach: () => {
                         app.clear();
-                    };
-                    task.opts.afterEach = () => {
+                    },
+                    afterEach: () => {
                         expect(app.host.querySelectorAll('tbody > tr').length).toBe(1000);
-                    };
+                    },
                 },
-            }
-        );
-    }
+                () => {
+                    app.run();
+                }
+            )
+        ),
+        SAMPLING
+    );
 });
 
 // 02 — replace all 1,000 rows
-describe('replace all rows (1k)', () => {
-    for (const app of apps) {
-        bench(
-            app.name,
-            () => {
-                app.run();
-            },
-            {
-                ...SAMPLING,
-                setup(task) {
-                    isolate(app);
-                    task.opts.beforeEach = () => {
+test('replace all rows (1k)', { timeout: TIMEOUT }, async ({ bench }) => {
+    await bench.compare(
+        ...apps.map((app) =>
+            bench(
+                app.name,
+                {
+                    beforeAll: () => {
+                        isolate(app);
+                    },
+                    beforeEach: () => {
                         app.run();
-                    };
-                    task.opts.afterEach = () => {
+                    },
+                    afterEach: () => {
                         expect(app.host.querySelectorAll('tbody > tr').length).toBe(1000);
-                    };
+                    },
                 },
-            }
-        );
-    }
+                () => {
+                    app.run();
+                }
+            )
+        ),
+        SAMPLING
+    );
 });
 
 // 03 — update every 10th row of 1,000
-describe('partial update (1k)', () => {
-    for (const app of apps) {
-        bench(
-            app.name,
-            () => {
-                app.update();
-            },
-            {
-                ...SAMPLING,
-                setup(task) {
-                    isolate(app);
-                    task.opts.beforeEach = () => {
+test('partial update (1k)', { timeout: TIMEOUT }, async ({ bench }) => {
+    await bench.compare(
+        ...apps.map((app) =>
+            bench(
+                app.name,
+                {
+                    beforeAll: () => {
+                        isolate(app);
+                    },
+                    beforeEach: () => {
                         app.run();
-                    };
-                    task.opts.afterEach = () => {
+                    },
+                    afterEach: () => {
                         expect(app.host.querySelectorAll('tbody > tr').length).toBe(1000);
-                    };
+                    },
                 },
-            }
-        );
-    }
+                () => {
+                    app.update();
+                }
+            )
+        ),
+        SAMPLING
+    );
 });
 
 // 04 — select a row out of 1,000
-describe('select row (1k)', () => {
-    for (const app of apps) {
-        bench(
-            app.name,
-            () => {
-                app.selectRow();
-            },
-            {
-                ...SAMPLING,
-                setup(task) {
-                    isolate(app);
-                    task.opts.beforeEach = () => {
+test('select row (1k)', { timeout: TIMEOUT }, async ({ bench }) => {
+    await bench.compare(
+        ...apps.map((app) =>
+            bench(
+                app.name,
+                {
+                    beforeAll: () => {
+                        isolate(app);
+                    },
+                    beforeEach: () => {
                         app.run();
-                    };
-                    task.opts.afterEach = () => {
+                    },
+                    afterEach: () => {
                         expect(app.host.querySelectorAll('tbody > tr').length).toBe(1000);
                         // an implementation that marked no row rendered nothing, and would
                         // be reported as a very fast one
                         expect(app.host.querySelectorAll('tbody > tr.danger').length).toBe(1);
-                    };
+                    },
                 },
-            }
-        );
-    }
+                () => {
+                    app.selectRow();
+                }
+            )
+        ),
+        SAMPLING
+    );
 });
 
 // 05 — swap two rows out of 1,000
-describe('swap rows (1k)', () => {
-    for (const app of apps) {
-        bench(
-            app.name,
-            () => {
-                app.swapRows();
-            },
-            {
-                ...SAMPLING,
-                setup(task) {
-                    isolate(app);
-                    task.opts.beforeEach = () => {
+test('swap rows (1k)', { timeout: TIMEOUT }, async ({ bench }) => {
+    await bench.compare(
+        ...apps.map((app) =>
+            bench(
+                app.name,
+                {
+                    beforeAll: () => {
+                        isolate(app);
+                    },
+                    beforeEach: () => {
                         app.run();
-                    };
-                    task.opts.afterEach = () => {
+                    },
+                    afterEach: () => {
                         expect(app.host.querySelectorAll('tbody > tr').length).toBe(1000);
-                    };
+                    },
                 },
-            }
-        );
-    }
+                () => {
+                    app.swapRows();
+                }
+            )
+        ),
+        SAMPLING
+    );
 });
 
 // 06 — remove one row out of 1,000. The count it is checked against is what catches a
 // `beforeEach` that stopped running: the second sample would start from 999 rows
-describe('remove row (1k)', () => {
-    for (const app of apps) {
-        bench(
-            app.name,
-            () => {
-                app.removeRow();
-            },
-            {
-                ...SAMPLING,
-                setup(task) {
-                    isolate(app);
-                    task.opts.beforeEach = () => {
+test('remove row (1k)', { timeout: TIMEOUT }, async ({ bench }) => {
+    await bench.compare(
+        ...apps.map((app) =>
+            bench(
+                app.name,
+                {
+                    beforeAll: () => {
+                        isolate(app);
+                    },
+                    beforeEach: () => {
                         app.run();
-                    };
-                    task.opts.afterEach = () => {
+                    },
+                    afterEach: () => {
                         expect(app.host.querySelectorAll('tbody > tr').length).toBe(999);
-                    };
+                    },
                 },
-            }
-        );
-    }
+                () => {
+                    app.removeRow();
+                }
+            )
+        ),
+        SAMPLING
+    );
 });
 
 // 07 — create 10,000 rows
-describe('create many rows (10k)', () => {
-    for (const app of apps) {
-        bench(
-            app.name,
-            () => {
-                app.runLots();
-            },
-            {
-                ...SAMPLING,
-                setup(task) {
-                    isolate(app);
-                    task.opts.beforeEach = () => {
+test('create many rows (10k)', { timeout: TIMEOUT }, async ({ bench }) => {
+    await bench.compare(
+        ...apps.map((app) =>
+            bench(
+                app.name,
+                {
+                    beforeAll: () => {
+                        isolate(app);
+                    },
+                    beforeEach: () => {
                         app.clear();
-                    };
-                    task.opts.afterEach = () => {
+                    },
+                    afterEach: () => {
                         expect(app.host.querySelectorAll('tbody > tr').length).toBe(10000);
-                    };
+                    },
                 },
-            }
-        );
-    }
+                () => {
+                    app.runLots();
+                }
+            )
+        ),
+        SAMPLING
+    );
 });
 
 // 08 — append 1,000 rows to a table of 10,000, the other operation whose count would
 // catch a `beforeEach` that stopped running
-describe('append rows to large table (1k on 10k)', () => {
-    for (const app of apps) {
-        bench(
-            app.name,
-            () => {
-                app.add();
-            },
-            {
-                ...SAMPLING,
-                setup(task) {
-                    isolate(app);
-                    task.opts.beforeEach = () => {
+test('append rows to large table (1k on 10k)', { timeout: TIMEOUT }, async ({ bench }) => {
+    await bench.compare(
+        ...apps.map((app) =>
+            bench(
+                app.name,
+                {
+                    beforeAll: () => {
+                        isolate(app);
+                    },
+                    beforeEach: () => {
                         app.runLots();
-                    };
-                    task.opts.afterEach = () => {
+                    },
+                    afterEach: () => {
                         expect(app.host.querySelectorAll('tbody > tr').length).toBe(11000);
-                    };
+                    },
                 },
-            }
-        );
-    }
+                () => {
+                    app.add();
+                }
+            )
+        ),
+        SAMPLING
+    );
 });
 
 // 09 — clear a table of 1,000 rows
-describe('clear rows (1k)', () => {
-    for (const app of apps) {
-        bench(
-            app.name,
-            () => {
-                app.clear();
-            },
-            {
-                ...SAMPLING,
-                setup(task) {
-                    isolate(app);
-                    task.opts.beforeEach = () => {
+test('clear rows (1k)', { timeout: TIMEOUT }, async ({ bench }) => {
+    await bench.compare(
+        ...apps.map((app) =>
+            bench(
+                app.name,
+                {
+                    beforeAll: () => {
+                        isolate(app);
+                    },
+                    beforeEach: () => {
                         app.run();
-                    };
-                    task.opts.afterEach = () => {
+                    },
+                    afterEach: () => {
                         expect(app.host.querySelectorAll('tbody > tr').length).toBe(0);
-                    };
+                    },
                 },
-            }
-        );
-    }
+                () => {
+                    app.clear();
+                }
+            )
+        ),
+        SAMPLING
+    );
 });

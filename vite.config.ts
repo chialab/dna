@@ -49,7 +49,7 @@ export default defineConfig({
             tsconfig: 'test/tsconfig.json',
         },
         fileParallelism: false,
-        reporters: process.env.GITHUB_ACTIONS ? ['dot', 'github-actions'] : [],
+        reporters: process.env.GITHUB_ACTIONS ? ['dot', 'github-actions'] : ['default'],
         coverage: {
             provider: 'istanbul',
             include: ['src/**/*'],

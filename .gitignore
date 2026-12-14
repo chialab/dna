@@ -10,4 +10,5 @@ tsconfig.tsbuildinfo
 docs/.vitepress/dist
 docs/.vitepress/cache
 test/**/__screenshots__
+.vitest/attachments
 local.log

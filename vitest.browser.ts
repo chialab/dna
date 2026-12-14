@@ -18,7 +18,7 @@ export const vitestBrowserConfig = mergeConfig(
                     },
                 },
             }),
-            svelte(),
+            svelte({ configFile: false }),
             svelteTesting(),
         ],
         optimizeDeps: {
@@ -40,7 +40,6 @@ export const vitestBrowserConfig = mergeConfig(
             browser: {
                 enabled: true,
                 headless: true,
-                fileParallelism: false,
             },
         },
     }) as UserConfig
