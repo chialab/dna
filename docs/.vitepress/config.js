@@ -43,12 +43,7 @@ export default defineConfig({
         },
 
         search: {
-            provider: 'algolia',
-            options: {
-                appId: 'WBLIAQCHBK',
-                apiKey: 'a2567fb662c4f0da10b5385512d00995',
-                indexName: 'dna-guide',
-            },
+            provider: 'local',
         },
 
         // https://vitepress.dev/reference/default-theme-config
