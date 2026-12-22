@@ -742,6 +742,18 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          * @inheritdoc
          * @internal
          */
+        replaceChildren(...nodes: (Node | string)[]): void {
+            if (this.realm.open) {
+                super.replaceChildren(...nodes);
+                return;
+            }
+            this.realm.replaceChildren(...nodes);
+        }
+
+        /**
+         * @inheritdoc
+         * @internal
+         */
         insertAdjacentElement(where: InsertPosition, element: Element): Element | null {
             if (this.realm.open) {
                 return super.insertAdjacentElement(where, element);

@@ -489,6 +489,27 @@ export class Realm {
     }
 
     /**
+     * Replace all the nodes of the realm, while replacing strings in nodes with equivalent Text nodes.
+     * The change is notified once.
+     * @param nodes The nodes or strings to insert.
+     */
+    replaceChildren(...nodes: (Node | string)[]): void {
+        const resolvedNodes = this.importNodes(nodes);
+        this.childNodes
+            .filter((node) => !resolvedNodes.includes(node))
+            .forEach((node) => {
+                this.releaseNode(node);
+                this.childNodes.splice(this.childNodes.indexOf(node), 1);
+                if (this.fragment.contains(node)) {
+                    this.fragment.removeChild(node);
+                }
+            });
+        this.adoptNodes(resolvedNodes);
+        this.insertNodesBefore(resolvedNodes, null);
+        this.notify();
+    }
+
+    /**
      * Inserts nodes or contents in the realm before node.
      * @param nodes The nodes to be inserted.
      * @param referenceNode The node before which new nodes are to be inserted.
