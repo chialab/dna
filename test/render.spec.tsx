@@ -2849,6 +2849,91 @@ describe(
          * sibling. These tests pin the cost down: they count the operations the document
          * receives, because a regression here keeps producing the right tree, only slower.
          */
+        describe('keyed nodes inside of a ref', () => {
+            it('should render the slotted nodes again when the component is reconnected', () => {
+                const TestElement = DNA.define(
+                    'test-render-keyed-ref-1',
+                    class extends DNA.Component {
+                        list = document.createElement('div');
+
+                        render() {
+                            return (
+                                <div ref={this.list}>
+                                    {this.childNodesBySlot().map((node) => (
+                                        <p key={node}>{node}</p>
+                                    ))}
+                                </div>
+                            );
+                        }
+                    }
+                );
+                const element = new TestElement();
+                const nodes = [document.createElement('span'), document.createElement('span')];
+                element.append(...nodes);
+                const parents = () => nodes.map((node) => node.parentElement);
+
+                wrapper.appendChild(element);
+                expect(parents()).toEqual(Array.from(element.list.children));
+                for (let i = 0; i < 2; i++) {
+                    element.remove();
+                    expect(element.list.childNodes).toHaveLength(0);
+                    wrapper.appendChild(element);
+                    expect(element.list.children).toHaveLength(2);
+                    expect(parents()).toEqual(Array.from(element.list.children));
+                    expect(element.childNodesBySlot()).toEqual(nodes);
+                }
+            });
+
+            it('should render the content again when the ref is rendered again', () => {
+                const list = document.createElement('ul');
+                const node = document.createElement('b');
+                const template = (visible: boolean) => (
+                    <div>
+                        {visible && (
+                            <ul ref={list}>
+                                <li key="node">
+                                    <b ref={node}>content</b>
+                                </li>
+                                <li key="text">text</li>
+                            </ul>
+                        )}
+                    </div>
+                );
+
+                DNA.render(template(true), wrapper);
+                expect(list.innerHTML).toBe('<li><b>content</b></li><li>text</li>');
+                DNA.render(template(false), wrapper);
+                expect(list.childNodes).toHaveLength(0);
+                DNA.render(template(true), wrapper);
+                expect(list.innerHTML).toBe('<li><b>content</b></li><li>text</li>');
+            });
+
+            it('should keep the keyed nodes when the ref moves to another parent', () => {
+                const list = document.createElement('ul');
+                const template = (first: boolean) => {
+                    const content = (
+                        <ul ref={list}>
+                            <li key="a">a</li>
+                            <li key="b">b</li>
+                        </ul>
+                    );
+                    return (
+                        <>
+                            <div>{first && content}</div>
+                            <p>{!first && content}</p>
+                        </>
+                    );
+                };
+
+                DNA.render(template(true), wrapper);
+                const items = Array.from(list.children);
+                DNA.render(template(false), wrapper);
+                expect(list.parentElement).toHaveProperty('tagName', 'P');
+                expect(Array.from(list.children)).toEqual(items);
+                expect(list.children[0]).toBe(items[0]);
+            });
+        });
+
         describe('reconcile', () => {
             type Counters = {
                 insertBefore: number;
