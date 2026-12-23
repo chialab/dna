@@ -22,6 +22,10 @@ export default mergeConfig(
             target: 'es2020',
         },
         test: {
+            api: {
+                host: '0.0.0.0',
+                port: 5176,
+            },
             // Cannot use element locator in browserstack, so we exclude tools
             // Also, exclude frameworks because we wont to test their compatibility
             exclude: ['./tools/**/*', './frameworks/**/*'],
@@ -32,10 +36,6 @@ export default mergeConfig(
                 enabled: true,
                 provider: browserstack(),
                 ui: false,
-                api: {
-                    host: '0.0.0.0',
-                    port: 5176,
-                },
                 instances: [
                     {
                         browser: 'browserstack:chrome-latest',

@@ -134,8 +134,8 @@ importers:
         specifier: ^3.0.3
         version: 3.2.0
       '@chialab/vitest-provider-browserstack':
-        specifier: ^4.1.0
-        version: 4.1.1(bare-buffer@3.7.4)(supports-color@7.2.0)(vite@8.4.2(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+        specifier: ^4.1.2
+        version: 4.1.2(bare-buffer@3.7.4)(supports-color@7.2.0)(vite@8.4.2(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
         version: 7.3.3(svelte@5.61.0)(vite@8.4.2(jiti@2.7.0)(yaml@2.9.1))
@@ -459,8 +459,8 @@ packages:
     resolution: {integrity: sha512-IZOnD8uQMPUmVSYZcr7wKtZ31xDFuI1ftpAqZ7oHkKmy681jJstugmVqL/mlKU6s4CjC3r3gv2W9go6wancHPA==}
     engines: {node: ^22.11 || ^24 || >=26}
 
-  '@chialab/vitest-provider-browserstack@4.1.1':
-    resolution: {integrity: sha512-NZjEppHkAkv1dAl3x7U4T1PWPKxJjv8cbVua5Xy8D0mVjKvw67aJxu5zDIbwI+kxFZFvl7HeQEwqMIW0s/7ijA==}
+  '@chialab/vitest-provider-browserstack@4.1.2':
+    resolution: {integrity: sha512-Ib2/0VG4p0cUU5Wa35LuwDYxe9Y+S8jSKnO1RHdfUjaRx5MNNx2MUzfDW31R5mi/+cn45/4CUTW85Mu+wBAkcA==}
 
   '@clack/core@1.6.0':
     resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
@@ -3679,7 +3679,7 @@ snapshots:
       human-id: 4.2.2
       yaml: 2.9.1
 
-  '@chialab/vitest-provider-browserstack@4.1.1(bare-buffer@3.7.4)(supports-color@7.2.0)(vite@8.4.2(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
+  '@chialab/vitest-provider-browserstack@4.1.2(bare-buffer@3.7.4)(supports-color@7.2.0)(vite@8.4.2(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@vitest/browser-webdriverio': 5.0.0(vite@8.4.2(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)(webdriverio@9.33.1(bare-buffer@3.7.4)(supports-color@7.2.0))
       browserstack-local: 1.5.17(supports-color@7.2.0)
