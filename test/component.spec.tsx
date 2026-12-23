@@ -2172,6 +2172,199 @@ describe(
             expect(otherChildDiv.id).toBe('test-component-73-2-child');
         });
 
+        describe('#forceUpdate', () => {
+            it('should render again after an error in the render method', () => {
+                const updatedCallback = vi.fn();
+
+                @DNA.customElement('test-component-render-error-1')
+                class TestElement extends DNA.Component {
+                    @DNA.property()
+                    value = 'first';
+
+                    render() {
+                        if (this.value === 'error') {
+                            throw new Error('render error');
+                        }
+                        return this.value;
+                    }
+
+                    updatedCallback() {
+                        updatedCallback();
+                    }
+                }
+
+                const element = new TestElement();
+                wrapper.appendChild(element);
+                updatedCallback.mockClear();
+
+                expect(() => {
+                    element.value = 'error';
+                }).toThrow('render error');
+                expect(updatedCallback).not.toHaveBeenCalled();
+                expect(element.rendering).toBe(false);
+
+                element.value = 'second';
+                expect(element.textContent).toBe('second');
+                expect(updatedCallback).toHaveBeenCalledTimes(1);
+            });
+
+            it('should render again after an error in the middle of the template', () => {
+                const Fail = ({ fail }: { fail: boolean }) => {
+                    if (fail) {
+                        throw new Error('template error');
+                    }
+                    return <b>ok</b>;
+                };
+
+                @DNA.customElement('test-component-render-error-2')
+                class TestElement extends DNA.Component {
+                    @DNA.property()
+                    fail = false;
+
+                    render() {
+                        return (
+                            <>
+                                <i>{String(this.fail)}</i>
+                                <Fail fail={this.fail} />
+                                <u>end</u>
+                            </>
+                        );
+                    }
+                }
+
+                const element = new TestElement();
+                wrapper.appendChild(element);
+                expect(() => {
+                    element.fail = true;
+                }).toThrow('template error');
+
+                element.fail = false;
+                expect(element.innerHTML.replace(/<!--.*?-->/g, '')).toBe('<i>false</i><b>ok</b><u>end</u>');
+            });
+
+            it('should run the update requested by a render that failed', () => {
+                @DNA.customElement('test-component-render-error-3')
+                class TestElement extends DNA.Component {
+                    @DNA.property()
+                    value = '';
+
+                    @DNA.property()
+                    failed = false;
+
+                    render() {
+                        if (this.value === 'error' && !this.failed) {
+                            this.failed = true;
+                            throw new Error('render error');
+                        }
+                        return this.failed ? 'failed' : this.value;
+                    }
+                }
+
+                const element = new TestElement();
+                wrapper.appendChild(element);
+                expect(() => {
+                    element.value = 'error';
+                }).toThrow('render error');
+                expect(element.textContent).toBe('failed');
+            });
+        });
+
+        describe('#rendering', () => {
+            it('should be true only while the component renders', () => {
+                const states: [string, boolean][] = [];
+
+                @DNA.customElement('test-component-rendering-1')
+                class TestElement extends DNA.Component {
+                    @DNA.property()
+                    value = '';
+
+                    render() {
+                        states.push(['render', this.rendering]);
+                        return this.value;
+                    }
+
+                    updatedCallback() {
+                        states.push(['updated', this.rendering]);
+                    }
+                }
+
+                const element = new TestElement();
+                expect(element.rendering).toBe(false);
+                wrapper.appendChild(element);
+                expect(element.rendering).toBe(false);
+                expect(new Set(states.map(String))).toEqual(new Set(['render,true', 'updated,false']));
+
+                element.remove();
+                expect(element.rendering).toBe(false);
+            });
+
+            it('should tell the events dispatched by the render from the ones of the user', () => {
+                const states: boolean[] = [];
+
+                @DNA.customElement('test-component-rendering-field')
+                class TestField extends DNA.Component {
+                    @DNA.property()
+                    value = '';
+
+                    propertyChangedCallback<P extends keyof this>(name: P, oldValue: this[P], newValue: this[P]) {
+                        super.propertyChangedCallback(name, oldValue, newValue);
+                        this.dispatchEvent('change', null, true);
+                    }
+                }
+
+                @DNA.customElement('test-component-rendering-2')
+                class TestElement extends DNA.Component {
+                    @DNA.property()
+                    value = 'first';
+
+                    render() {
+                        return DNA.html`<test-component-rendering-field value=${this.value} />`;
+                    }
+                }
+
+                const element = new TestElement();
+                wrapper.appendChild(element);
+                element.addEventListener('change', () => states.push(element.rendering));
+
+                element.value = 'second';
+                expect(states).toEqual([true]);
+
+                (element.querySelector('test-component-rendering-field') as TestField).value = 'third';
+                expect(states).toEqual([true, false]);
+            });
+
+            it('should stay true when a fragment is updated during the render', () => {
+                const states: boolean[] = [];
+                let update: ((value: number) => void) | undefined;
+                const Counter = () => {
+                    const [count, setCount] = DNA.useState(0);
+                    update = setCount;
+                    return <b>{count}</b>;
+                };
+
+                @DNA.customElement('test-component-rendering-3')
+                class TestElement extends DNA.Component {
+                    @DNA.property()
+                    value = 0;
+
+                    render() {
+                        if (this.value) {
+                            update?.(this.value);
+                            states.push(this.rendering);
+                        }
+                        return <Counter />;
+                    }
+                }
+
+                const element = new TestElement();
+                wrapper.appendChild(element);
+                element.value = 1;
+                expect(states).toEqual([true]);
+                expect(element.rendering).toBe(false);
+                expect(element.textContent).toBe('1');
+            });
+        });
+
         describe('attributes', () => {
             @DNA.customElement('test-component-72')
             class TestElement extends DNA.Component {
