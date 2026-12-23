@@ -2318,7 +2318,7 @@ describe(
                     value = 'first';
 
                     render() {
-                        return DNA.h('test-component-rendering-field', { value: this.value });
+                        return DNA.html`<test-component-rendering-field value=${this.value} />`;
                     }
                 }
 
