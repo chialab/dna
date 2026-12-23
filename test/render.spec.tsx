@@ -2934,6 +2934,130 @@ describe(
             });
         });
 
+        describe('slotted nodes shared with another component', () => {
+            const Inner = DNA.define(
+                'test-render-shared-inner',
+                class extends DNA.Component {
+                    render() {
+                        return (
+                            <section>
+                                <slot />
+                            </section>
+                        );
+                    }
+                }
+            );
+
+            const Outer = DNA.define(
+                'test-render-shared-outer',
+                class extends DNA.Component {
+                    static get properties() {
+                        return {
+                            byRef: { type: Boolean },
+                            empty: { type: Boolean },
+                            swapped: { type: Boolean },
+                            version: { type: Number },
+                        };
+                    }
+
+                    declare byRef: boolean;
+                    declare empty: boolean;
+                    declare swapped: boolean;
+                    version = 0;
+
+                    inner = new Inner();
+
+                    render() {
+                        const nodes = this.childNodesBySlot();
+                        const inner = this.byRef ? (
+                            <test-render-shared-inner
+                                key={`inner-${this.version}`}
+                                ref={this.inner}>
+                                {nodes}
+                            </test-render-shared-inner>
+                        ) : (
+                            <test-render-shared-inner key={`inner-${this.version}`}>{nodes}</test-render-shared-inner>
+                        );
+                        const other = <hr key="other" />;
+                        if (this.empty) {
+                            return other;
+                        }
+                        return this.swapped ? [other, inner] : [inner, other];
+                    }
+                }
+            );
+
+            [true, false].forEach((byRef) => {
+                describe(byRef ? 'passed by ref' : 'created by the template', () => {
+                    let element: InstanceType<typeof Outer>;
+                    let nodes: Node[];
+
+                    const check = () => {
+                        const section = element.querySelector('section') as HTMLElement;
+                        expect(element.childNodesBySlot()).toEqual(nodes);
+                        expect(Array.from(section.childNodes)).toEqual(nodes);
+                        expect(element.querySelectorAll('span')).toHaveLength(2);
+                    };
+
+                    beforeEach(() => {
+                        element = new Outer();
+                        element.byRef = byRef;
+                        nodes = [document.createElement('span'), document.createElement('span')];
+                        element.append(...nodes);
+                        wrapper.appendChild(element);
+                        check();
+                    });
+
+                    it('should give the nodes back when the component is removed', () => {
+                        element.remove();
+                        expect(Array.from(element.childNodes)).toEqual(nodes);
+                    });
+
+                    it('should render the nodes when the component is added again', () => {
+                        for (let i = 0; i < 2; i++) {
+                            element.remove();
+                            wrapper.appendChild(element);
+                            check();
+                        }
+                    });
+
+                    it('should render the nodes when the component is moved', () => {
+                        const parent = document.createElement('div');
+                        wrapper.appendChild(parent);
+                        parent.appendChild(element);
+                        check();
+                        wrapper.appendChild(element);
+                        check();
+                    });
+
+                    it('should render the nodes when an ancestor is removed and added again', () => {
+                        wrapper.remove();
+                        document.body.appendChild(wrapper);
+                        check();
+                    });
+
+                    it('should keep the nodes when the other component is replaced', () => {
+                        element.version++;
+                        check();
+                        element.remove();
+                        wrapper.appendChild(element);
+                        check();
+                    });
+
+                    it('should keep the nodes when the other component is moved or removed', () => {
+                        element.swapped = true;
+                        check();
+                        element.swapped = false;
+                        check();
+                        element.empty = true;
+                        expect(element.childNodesBySlot()).toEqual(nodes);
+                        element.empty = false;
+                        check();
+                    });
+                });
+            });
+        });
+
         describe('reconcile', () => {
             type Counters = {
                 insertBefore: number;

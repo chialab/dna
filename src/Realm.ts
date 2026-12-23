@@ -135,6 +135,11 @@ export class Realm {
         this.dangerouslyOpen();
         this.childNodes.splice(0, this.childNodes.length, ...[].slice.call(this.node.childNodes));
         this.childNodes.forEach((node) => {
+            if (getParentRealm(node)) {
+                // the node still belongs to the outer component that passed it to this one
+                this.fragment.appendChild(node);
+                return;
+            }
             this.adoptNode(node);
         });
         this.dangerouslyClose();
@@ -156,6 +161,10 @@ export class Realm {
         this._active = false;
         this.dangerouslyOpen();
         this.childNodes.forEach((node) => {
+            if (!getParentRealm(node)) {
+                // the node belongs to an outer component that has already been restored: it is among its children again
+                return;
+            }
             this.releaseNode(node);
             this.node.appendChild(node);
         });
