@@ -843,6 +843,34 @@ describe(
                 expect(element.querySelectorAll('test-component-children-inner > p')).toHaveLength(3);
             });
 
+            it('should trigger once when the component is connected while its children are rendered', () => {
+                const childrenAtChange: number[] = [];
+                const TestElement = DNA.define(
+                    'test-component-children-connected',
+                    class extends DNA.Component {
+                        childListChangedCallback() {
+                            super.childListChangedCallback();
+                            childrenAtChange.push(this.querySelectorAll('main > p').length);
+                        }
+                        render() {
+                            return DNA.html`<main><slot /></main>`;
+                        }
+                    }
+                );
+                const element = new TestElement();
+                // the realm is open when the render starts, and it is closed by the connection
+                const Connect = (): DNA.Template => {
+                    wrapper.appendChild(element);
+                    return null;
+                };
+
+                DNA.render(
+                    [DNA.h('p', null, '1'), DNA.h(Connect, null), DNA.h('p', null, '2'), DNA.h('p', null, '3')],
+                    element
+                );
+                expect(childrenAtChange).toEqual([3]);
+            });
+
             it('should trigger for the nodes rendered before an error, and for the following changes', () => {
                 const spyChildListChangedCallback = vi.fn();
                 const TestElement = DNA.define(
