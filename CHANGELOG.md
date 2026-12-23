@@ -1,5 +1,13 @@
 ## [3.17.1](https://github.com/chialab/dna/compare/v3.17.0...v3.17.1) (2022-05-24)
 
+## 4.10.0
+
+### Minor Changes
+
+- 8bed6db: Notify the children of a component once per render. Before, a template that rendered 100 nodes into a connected component invoked its `childListChangedCallback`, and rendered it, 100 times. Now they are invoked once, when all the nodes have been added, moved or removed; `childListChangedCallback` still finds the children already rendered. As a consequence, the nodes rendered into a connected component are connected all together at the end, with their own children, instead of one at a time.
+  
+  Realms have two new methods, `collectChangesStart()` and `collectChangesEnd()`, to notify several changes once.
+
 ## 4.9.0
 
 ### Minor Changes
