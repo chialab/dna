@@ -1957,6 +1957,105 @@ describe(
             });
         });
 
+        describe('#replaceChildren', () => {
+            let childListChanged: Mock<() => void>;
+            let element: DNA.ComponentInstance;
+            let first: HTMLElement;
+            let second: HTMLElement;
+
+            const TestElement = DNA.define(
+                'test-component-replace-children',
+                class extends DNA.Component {
+                    childListChangedCallback() {
+                        super.childListChangedCallback();
+                        childListChanged();
+                    }
+
+                    render() {
+                        return (
+                            <div>
+                                <slot />
+                            </div>
+                        );
+                    }
+                }
+            );
+
+            const content = () => Array.from((element.children[0] as HTMLElement).childNodes);
+
+            beforeEach(() => {
+                childListChanged = vi.fn();
+                element = new TestElement();
+                first = document.createElement('span');
+                second = document.createElement('input');
+                element.append(first, second);
+                wrapper.appendChild(element);
+                childListChanged.mockClear();
+            });
+
+            it('should replace the slotted nodes and keep the rendered ones', () => {
+                const root = element.children[0];
+                const node = document.createElement('p');
+                element.replaceChildren(node, 'text');
+                expect(element.childNodes).toHaveLength(1);
+                expect(element.children[0]).toBe(root);
+                expect(content()).toHaveLength(2);
+                expect(content()[0]).toBe(node);
+                expect(content()[1]).toHaveProperty('textContent', 'text');
+                expect(element.childNodesBySlot()).toEqual(content());
+                expect(first.parentNode).toBeNull();
+                expect(second.parentNode).toBeNull();
+                expect(childListChanged).toHaveBeenCalledOnce();
+            });
+
+            it('should remove all the slotted nodes', () => {
+                const root = element.children[0];
+                element.replaceChildren();
+                expect(element.children[0]).toBe(root);
+                expect(content()).toHaveLength(0);
+                expect(element.childNodesBySlot()).toHaveLength(0);
+                expect(first.parentNode).toBeNull();
+                expect(childListChanged).toHaveBeenCalledOnce();
+            });
+
+            it('should keep and reorder the nodes that are already slotted', () => {
+                const node = document.createElement('p');
+                element.replaceChildren(second, node, first);
+                expect(content()).toEqual([second, node, first]);
+                element.replaceChildren(first);
+                expect(content()).toEqual([first]);
+            });
+
+            it('should insert the nodes of a fragment and of another component', () => {
+                const other = new TestElement();
+                const moved = document.createElement('p');
+                other.append(moved);
+                wrapper.appendChild(other);
+                const fragment = document.createDocumentFragment();
+                const node = document.createElement('p');
+                fragment.append(node);
+                element.replaceChildren(fragment, moved);
+                expect(content()).toEqual([node, moved]);
+                expect(other.childNodesBySlot()).toHaveLength(0);
+            });
+
+            it('should allow the removed nodes to be used again', () => {
+                element.replaceChildren();
+                wrapper.appendChild(first);
+                expect(first.parentNode).toBe(wrapper);
+                element.replaceChildren(second);
+                expect(content()).toEqual([second]);
+            });
+
+            it('should replace the nodes of a disconnected component', () => {
+                element.remove();
+                element.replaceChildren(second);
+                expect(Array.from(element.childNodes)).toEqual([second]);
+                wrapper.appendChild(element);
+                expect(content()).toEqual([second]);
+            });
+        });
+
         describe('#insertAdjacentElement', () => {
             it('should insert and connect a child at first position', () => {
                 const connectedCallback = vi.fn();
