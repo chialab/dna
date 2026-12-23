@@ -63,7 +63,7 @@
     "@babel/runtime": "^7.29.7",
     "@biomejs/biome": "^2.5.14",
     "@changesets/cli": "^3.0.3",
-    "@chialab/vitest-provider-browserstack": "^4.1.0",
+    "@chialab/vitest-provider-browserstack": "^4.1.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@testing-library/angular": "^19.5.0",
     "@testing-library/dom": "^10.4.2",
