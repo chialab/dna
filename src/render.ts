@@ -1253,7 +1253,11 @@ const releaseContext = (context: Context, rootContext: Context) => {
         releaseContext(child, rootContext);
     }
     if (owned) {
+        // the context outlives this release, so that its node can be named again: the keys have to
+        // go with the children, or the next render would find by key a released context, and take
+        // for already rendered the content that has been moved out of it in the meantime
         context.children = [];
+        context.keys = undefined;
     }
 };
 
