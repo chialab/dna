@@ -53,7 +53,7 @@ export default defineConfig({
         coverage: {
             provider: 'istanbul',
             include: ['src/**/*'],
-            reporter: ['clover', 'html'],
+            reporter: ['lcov'],
         },
     },
 });
