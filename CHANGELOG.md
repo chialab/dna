@@ -1,5 +1,12 @@
 ## [3.17.1](https://github.com/chialab/dna/compare/v3.17.0...v3.17.1) (2022-05-24)
 
+## 4.8.1
+
+### Patch Changes
+
+- cfa5181: Render again the content of the keyed nodes inside of an element passed by `ref` when it is rendered again, e.g. when the component is removed from the page and added again. Before, the keyed nodes came back without the slotted nodes they contained.
+- 3d505a8: Support `replaceChildren` on components: it replaces the slotted nodes, like `append` and `removeChild`, and renders once. Before, it removed the nodes rendered by the component and left the slotted ones in its list.
+
 ## 4.8.0
 
 ### Minor Changes
