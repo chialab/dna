@@ -113,6 +113,7 @@ The same of `propertyChangedCallback`, but for state properties.
 ## `childListChangedCallback`
 
 This method is invoked each time the component's children are changed.
+The nodes rendered together by a template are a single change: the method is invoked once, after all of them have been added, moved or removed.
 
 ## `render`
 
