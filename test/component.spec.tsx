@@ -753,6 +753,120 @@ describe(
 
                 expect(spyChildListChangedCallback).toHaveBeenCalledOnce();
             });
+
+            it('should trigger once for all the nodes changed by a render', () => {
+                const childrenAtChange: number[] = [];
+                const renders = vi.fn();
+                const TestElement = DNA.define(
+                    'test-component-children-render',
+                    class extends DNA.Component {
+                        childListChangedCallback() {
+                            super.childListChangedCallback();
+                            // the children are already rendered
+                            childrenAtChange.push(this.querySelectorAll('main > p').length);
+                        }
+                        render() {
+                            renders();
+                            return DNA.html`<main><slot /></main>`;
+                        }
+                    }
+                );
+                const template = (count: number) =>
+                    DNA.h(
+                        TestElement.prototype.is as 'div',
+                        null,
+                        Array.from({ length: count }, (_, index) => DNA.h('p', null, `${index}`))
+                    );
+
+                DNA.render(template(0), wrapper);
+                childrenAtChange.length = 0;
+                renders.mockClear();
+
+                DNA.render(template(5), wrapper);
+                expect(childrenAtChange).toEqual([5]);
+                expect(renders).toHaveBeenCalledOnce();
+
+                DNA.render(template(2), wrapper);
+                expect(childrenAtChange).toEqual([5, 2]);
+                expect(renders).toHaveBeenCalledTimes(2);
+
+                DNA.render(template(2), wrapper);
+                expect(childrenAtChange).toEqual([5, 2]);
+                expect(renders).toHaveBeenCalledTimes(2);
+            });
+
+            it('should trigger once for the nodes rendered directly into the component', () => {
+                const spyChildListChangedCallback = vi.fn();
+                const TestElement = DNA.define(
+                    'test-component-children-root',
+                    class extends DNA.Component {
+                        childListChangedCallback() {
+                            super.childListChangedCallback();
+                            spyChildListChangedCallback();
+                        }
+                    }
+                );
+                const element = new TestElement();
+                wrapper.appendChild(element);
+                spyChildListChangedCallback.mockClear();
+
+                DNA.render([DNA.h('p', null, '1'), DNA.h('p', null, '2')], element);
+                expect(spyChildListChangedCallback).toHaveBeenCalledOnce();
+                expect(element.querySelectorAll('p')).toHaveLength(2);
+            });
+
+            it('should trigger once for the slotted nodes passed to an inner component', () => {
+                const spyChildListChangedCallback = vi.fn();
+                DNA.define(
+                    'test-component-children-inner',
+                    class extends DNA.Component {
+                        childListChangedCallback() {
+                            super.childListChangedCallback();
+                            spyChildListChangedCallback();
+                        }
+                    }
+                );
+                const Outer = DNA.define(
+                    'test-component-children-outer',
+                    class extends DNA.Component {
+                        render() {
+                            return DNA.html`<test-component-children-inner><slot /></test-component-children-inner>`;
+                        }
+                    }
+                );
+                const element = new Outer();
+                wrapper.appendChild(element);
+                spyChildListChangedCallback.mockClear();
+
+                element.append(document.createElement('p'), document.createElement('p'), document.createElement('p'));
+                expect(spyChildListChangedCallback).toHaveBeenCalledOnce();
+                expect(element.querySelectorAll('test-component-children-inner > p')).toHaveLength(3);
+            });
+
+            it('should trigger for the nodes rendered before an error, and for the following changes', () => {
+                const spyChildListChangedCallback = vi.fn();
+                const TestElement = DNA.define(
+                    'test-component-children-error',
+                    class extends DNA.Component {
+                        childListChangedCallback() {
+                            super.childListChangedCallback();
+                            spyChildListChangedCallback();
+                        }
+                    }
+                );
+                const Failing = (): DNA.Template => {
+                    throw new Error('render error');
+                };
+                const element = new TestElement();
+                wrapper.appendChild(element);
+                spyChildListChangedCallback.mockClear();
+
+                expect(() => DNA.render([DNA.h('p', null), DNA.h(Failing, null)], element)).toThrow('render error');
+                expect(spyChildListChangedCallback).toHaveBeenCalledOnce();
+
+                element.appendChild(document.createElement('div'));
+                expect(spyChildListChangedCallback).toHaveBeenCalledTimes(2);
+            });
         });
 
         describe('~isConnected', () => {

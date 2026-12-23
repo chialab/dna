@@ -2129,6 +2129,11 @@ export const internalRender = (
         // since a context is claimed once by whoever is walking
         render.pass++;
     }
+
+    // the nodes rendered into a component are a single change of its children: it is notified,
+    // and renders, once at the end, instead of once per node
+    const realm = !context.shadow && isComponent(context.node) ? context.node.realm : undefined;
+    realm?.collectChangesStart();
     try {
         let previousRange: Set<Context> | undefined;
         let currentKeys: Map<unknown, Context> | undefined;
@@ -2222,10 +2227,14 @@ export const internalRender = (
             previousParent === context ? previousCursor + (context.children.length - previousLength) : previousCursor;
         render.parent = previousParent;
         render.shift = previousShift;
-        if (--render.depth === 0) {
-            releaseDetachedContexts(rootContext);
+        try {
+            if (--render.depth === 0) {
+                releaseDetachedContexts(rootContext);
+            }
+        } finally {
+            currentRender = previousRender;
+            realm?.collectChangesEnd();
         }
-        currentRender = previousRender;
     }
 };
 

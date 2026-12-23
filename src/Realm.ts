@@ -107,6 +107,16 @@ export class Realm {
     protected _updates = 0;
 
     /**
+     * The number of collections of changes in progress.
+     */
+    protected _collectingChanges = 0;
+
+    /**
+     * Whether the realm changed while its changes were being collected.
+     */
+    protected _changed = false;
+
+    /**
      * Setup the realm.
      * @param node The root node of the realm.
      */
@@ -278,10 +288,36 @@ export class Realm {
      * @param mutations The list of mutations that triggered the update.
      */
     protected notify(): void {
+        if (this._collectingChanges > 0) {
+            this._changed = true;
+            return;
+        }
         const childNodes = Array.from(this.childNodes);
         this.callbacks.forEach((callback) => {
             callback(childNodes);
         });
+    }
+
+    /**
+     * Start collecting the changes of the realm, in order to notify them once.
+     * When using this method, you must call `collectChangesEnd` when you are done.
+     */
+    collectChangesStart(): void {
+        this._collectingChanges++;
+    }
+
+    /**
+     * Stop collecting the changes of the realm and notify them, if any.
+     */
+    collectChangesEnd(): void {
+        if (--this._collectingChanges > 0 || !this._changed) {
+            return;
+        }
+        this._changed = false;
+        // a realm restored in the meantime has given its nodes back: it notifies them when it is initialized again
+        if (this._active) {
+            this.notify();
+        }
     }
 
     /**
