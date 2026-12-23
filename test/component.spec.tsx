@@ -2365,6 +2365,79 @@ describe(
             });
         });
 
+        describe('nested updates', () => {
+            it('should render the whole template when a fragment is updated during the render', () => {
+                let update: ((value: number) => void) | undefined;
+                const childListChangedCallback = vi.fn();
+                const Counter = () => {
+                    const [count, setCount] = DNA.useState(0);
+                    update = setCount;
+                    return <b>{count}</b>;
+                };
+
+                @DNA.customElement('test-component-nested-updates-1')
+                class TestElement extends DNA.Component {
+                    @DNA.property()
+                    value = 0;
+
+                    render() {
+                        if (this.value) {
+                            update?.(this.value);
+                        }
+                        return (
+                            <>
+                                <Counter />
+                                {this.value ? <u>new</u> : null}
+                                <i>{this.childNodesBySlot()}</i>
+                            </>
+                        );
+                    }
+
+                    childListChangedCallback() {
+                        childListChangedCallback();
+                        super.childListChangedCallback();
+                    }
+                }
+
+                const element = new TestElement();
+                const slotted = document.createElement('span');
+                element.appendChild(slotted);
+                wrapper.appendChild(element);
+                childListChangedCallback.mockClear();
+
+                element.value = 1;
+                expect(element.innerHTML.replace(/<!--.*?-->/g, '')).toBe('<b>1</b><u>new</u><i><span></span></i>');
+                expect(element.slotChildNodes).toEqual([slotted]);
+                expect(childListChangedCallback).not.toHaveBeenCalled();
+            });
+
+            it('should handle the slotted nodes again after a nested update that throws', () => {
+                @DNA.customElement('test-component-nested-updates-2')
+                class TestElement extends DNA.Component {
+                    render() {
+                        return <i>{this.childNodesBySlot()}</i>;
+                    }
+                }
+
+                const element = new TestElement();
+                wrapper.appendChild(element);
+                element.realm.requestUpdate(() => {
+                    expect(() =>
+                        element.realm.requestUpdate(() => {
+                            throw new Error('nested error');
+                        })
+                    ).toThrow('nested error');
+                    expect(element.realm.open).toBe(true);
+                });
+                expect(element.realm.open).toBe(false);
+
+                const slotted = document.createElement('span');
+                element.appendChild(slotted);
+                expect(element.slotChildNodes).toEqual([slotted]);
+                expect(element.innerHTML).toBe('<i><span></span></i>');
+            });
+        });
+
         describe('attributes', () => {
             @DNA.customElement('test-component-72')
             class TestElement extends DNA.Component {

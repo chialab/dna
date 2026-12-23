@@ -263,12 +263,13 @@ export class Realm {
                     return result;
                 }) as ReturnType<T>;
             }
-            this.dangerouslyClose();
 
             return result;
         } finally {
-            this._updates--;
-            this.dangerouslyClose();
+            // an update nested in another one leaves the realm open: the outer one still has nodes to write
+            if (--this._updates === 0) {
+                this.dangerouslyClose();
+            }
         }
     }
 
