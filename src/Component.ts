@@ -186,6 +186,16 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM, so
+         * a listener can use it to ignore the events dispatched by the render itself.
+         * @returns True if the component is rendering.
+         */
+        get rendering(): boolean {
+            return this.realm.updating;
+        }
+
+        /**
          * A list of slot nodes.
          * @returns The list of slotted nodes.
          */
@@ -596,10 +606,14 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          */
         forceUpdate() {
             this.collectUpdatesStart();
-            this.realm.requestUpdate(() => {
-                internalRender(getRootContext(this, true), this.render());
-            });
-            this.collectUpdatesEnd();
+            try {
+                this.realm.requestUpdate(() => {
+                    internalRender(getRootContext(this, true), this.render());
+                });
+            } finally {
+                // a collection left open by an error would hold back every following update
+                this.collectUpdatesEnd();
+            }
             this.updatedCallback();
         }
 

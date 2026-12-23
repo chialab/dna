@@ -192,3 +192,28 @@ export class MyArticle extends Component {
 ## `forceUpdate`
 
 This method is invoked each time a property or state property is changed and the component should perform a re-render.
+
+If the `render` method throws, the error reaches whoever requested the update and `updatedCallback` is not invoked. The component is rendered again at the next update.
+
+## `rendering`
+
+A read-only property that is `true` while the component is rendering: from the call of the `render` method until its result has been written to the DOM. It is already `false` when `updatedCallback` is invoked.
+
+Use it to ignore the events that the render itself dispatches, for example when a child component notifies a value that it received from the template:
+
+```ts
+import { Component, customElement, listen } from '@chialab/dna';
+
+@customElement('my-form')
+export class MyForm extends Component {
+	@listen('change', 'my-field')
+	onFieldChange(event) {
+		if (this.rendering) {
+			return;
+		}
+		this.save(event.target.value);
+	}
+}
+```
+
+Events dispatched after the render, for example in a promise or in a mutation observer, find it `false`.

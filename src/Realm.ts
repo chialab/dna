@@ -102,6 +102,11 @@ export class Realm {
     protected _open = true;
 
     /**
+     * The number of updates in progress: an update can start while another one is running.
+     */
+    protected _updates = 0;
+
+    /**
      * Setup the realm.
      * @param node The root node of the realm.
      */
@@ -122,6 +127,14 @@ export class Realm {
      */
     get open(): boolean {
         return this._open;
+    }
+
+    /**
+     * Whether an update of the realm is in progress.
+     * Unlike `open`, it is false before the realm is initialized and after it is restored.
+     */
+    get updating(): boolean {
+        return this._updates > 0;
     }
 
     /**
@@ -240,6 +253,7 @@ export class Realm {
     // biome-ignore lint/suspicious/noExplicitAny: The callback can return any type.
     requestUpdate<T extends () => any>(callback: T): ReturnType<T> {
         this.dangerouslyOpen();
+        this._updates++;
 
         try {
             const result = callback();
@@ -253,6 +267,7 @@ export class Realm {
 
             return result;
         } finally {
+            this._updates--;
             this.dangerouslyClose();
         }
     }

@@ -57,6 +57,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -338,6 +344,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -623,6 +635,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -904,6 +922,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -1189,6 +1213,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -1470,6 +1500,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -1755,6 +1791,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -2036,6 +2078,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -2321,6 +2369,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -2602,6 +2656,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -2887,6 +2947,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -3168,6 +3234,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -3453,6 +3525,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -3734,6 +3812,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -4019,6 +4103,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -4300,6 +4390,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -4585,6 +4681,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -4866,6 +4968,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -5151,6 +5259,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -5432,6 +5546,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -5717,6 +5837,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -5998,6 +6124,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -6283,6 +6415,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -6564,6 +6702,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -6849,6 +6993,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -7130,6 +7280,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -7415,6 +7571,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -7696,6 +7858,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -7981,6 +8149,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -8262,6 +8436,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -8547,6 +8727,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -8828,6 +9014,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -9113,6 +9305,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -9394,6 +9592,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -9679,6 +9883,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -9960,6 +10170,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -10246,6 +10462,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -10527,6 +10749,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -10812,6 +11040,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -11095,6 +11329,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -11376,6 +11616,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -11662,6 +11908,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -11943,6 +12195,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -12228,6 +12486,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -12509,6 +12773,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -12794,6 +13064,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -13075,6 +13351,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -13360,6 +13642,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -13641,6 +13929,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -13926,6 +14220,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -14207,6 +14507,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -14492,6 +14798,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -14773,6 +15085,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -15058,6 +15376,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -15339,6 +15663,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -15624,6 +15954,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -15905,6 +16241,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -16190,6 +16532,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -16471,6 +16819,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -16756,6 +17110,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -17037,6 +17397,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -17322,6 +17688,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -17603,6 +17975,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -17888,6 +18266,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -18169,6 +18553,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
@@ -18454,6 +18844,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -18737,6 +19133,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
+
+        /**
          * Create a new Component instance.
          * @param node Instantiate the element using the given node instead of creating a new one.
          * @param properties A set of initial properties for the element.
@@ -19018,6 +19420,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is rendering.
+         * It is true from the call of the `render` method until its result has been written to the DOM.
+         */
+        readonly rendering: boolean;
 
         /**
          * Create a new Component instance.
