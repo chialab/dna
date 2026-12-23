@@ -1,5 +1,17 @@
 ## [3.17.1](https://github.com/chialab/dna/compare/v3.17.0...v3.17.1) (2022-05-24)
 
+## 4.9.0
+
+### Minor Changes
+
+- a21b276: Add the read-only `rendering` property to components: it is `true` while the component is rendering, from the call of the `render` method until its result has been written to the DOM. A listener can use it to ignore the events dispatched by the render itself. The realm exposes the same state as `updating`.
+  
+  A component renders again after an error in its `render` method. Before, the error left the component collecting updates, so it ignored every following change until it was updated with `forceUpdate`.
+
+### Patch Changes
+
+- 545f59c: Render the whole template of a component when one of its function components is updated during the render, for example by a `useState` setter called in the `render` method. Before, the nested update ended the one of the component too: the nodes created afterwards were missing from the page and were listed among the slotted nodes.
+
 ## 4.8.2
 
 ### Patch Changes
