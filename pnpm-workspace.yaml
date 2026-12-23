@@ -3,4 +3,4 @@ allowBuilds:
   geckodriver: false
   pnpm: true
 minimumReleaseAgeExclude:
-  - '@chialab/vitest-provider-browserstack@4.1.2'
+  - "@chialab/vitest-provider-browserstack@4.1.2"
