@@ -115,6 +115,8 @@ The same of `propertyChangedCallback`, but for state properties.
 This method is invoked each time the component's children are changed.
 The nodes rendered together by a template are a single change: the method is invoked once, after all of them have been added, moved or removed.
 
+The first time, it is invoked by `connectedCallback`, before the first render. The properties set by the attributes are already available, both when the component is created by code and when it is written in the HTML of the page.
+
 ## `render`
 
 This method is invoked each time the component should be rendered. It returns a template that will be rendered in the component's realm.

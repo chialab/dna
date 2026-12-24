@@ -310,11 +310,6 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             }
 
             flagInitialized(this);
-            if (this.isConnected) {
-                connect(this);
-                afterHydration(() => this.realm.initialize());
-            }
-
             for (const propertyKey in computedProperties) {
                 const property = computedProperties[propertyKey];
                 if (this._initialProps?.[propertyKey] !== undefined && (!property.get || property.set)) {
@@ -605,6 +600,11 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          * Force an element to re-render.
          */
         forceUpdate() {
+            if (this.isConnected && !this.realm.active) {
+                // the element is being upgraded or hydrated: it renders once its children are in the realm
+                return;
+            }
+
             this.collectUpdatesStart();
             try {
                 this.realm.requestUpdate(() => {
