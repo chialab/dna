@@ -1,4 +1,5 @@
 import htm from 'htm';
+import htmMini from 'htm/mini';
 import type { ElementAttributes, HTMLAttributes, IntrinsicElementAttributes } from './Attributes';
 import type { HTMLTagNameMap, SVGTagNameMap } from './Elements';
 import type { HTML } from './HTML';
@@ -438,14 +439,43 @@ export const html: (
 ) => ReturnType<typeof h> | ReturnType<typeof h>[] = htm.bind(h);
 
 /**
+ * The parser used by `compile`: unlike the one of `html`, it does not keep in memory what it parses.
+ */
+const parse = htmMini.bind(h);
+
+/**
+ * The templates compiled with the `cache` option.
+ */
+const compiled = new Map<string, Template>();
+
+/**
+ * The options of the `compile` helper.
+ */
+export interface CompileOptions {
+    /**
+     * Compile the string only once and return the same template at every call.
+     * The template is kept in memory for the whole life of the page and it must not be modified:
+     * use it for a limited set of strings that are rendered many times, such as icons.
+     */
+    cache?: boolean;
+}
+
+/**
  * Compile a string into virtual DOM template.
  * @param string The string to compile.
+ * @param options The compile options.
  * @returns The virtual DOM template.
  */
-export const compile = (string: string): Template => {
-    const array = [string] as string[] & { raw?: string[] };
-    array.raw = [string];
-    return html(array as unknown as TemplateStringsArray);
+export const compile = (string: string, options: CompileOptions = {}): Template => {
+    if (options.cache && compiled.has(string)) {
+        return compiled.get(string);
+    }
+
+    const template: Template = parse([string] as unknown as TemplateStringsArray);
+    if (options.cache) {
+        compiled.set(string, template);
+    }
+    return template;
 };
 
 /**
