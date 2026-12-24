@@ -770,6 +770,68 @@ describe(
                 });
             });
 
+            describe('forced updates during the upgrade', () => {
+                const defineTestElement = (name: string, hook: 'initialize' | 'attribute') => {
+                    const forceUpdate = vi.fn((element: DNA.ComponentInstance) => element.forceUpdate());
+                    DNA.define(
+                        name,
+                        class extends DNA.Component {
+                            static get properties() {
+                                return {
+                                    plain: {
+                                        type: Boolean,
+                                        observe(this: DNA.ComponentInstance) {
+                                            if (hook === 'attribute') {
+                                                forceUpdate(this);
+                                            }
+                                        },
+                                    },
+                                };
+                            }
+
+                            initialize() {
+                                super.initialize();
+                                if (hook === 'initialize') {
+                                    forceUpdate(this);
+                                }
+                            }
+
+                            render() {
+                                return (
+                                    <div>
+                                        <slot />
+                                    </div>
+                                );
+                            }
+                        }
+                    );
+
+                    return forceUpdate;
+                };
+
+                it.for([
+                    ['initialize', 'test-component-force-1'],
+                    ['attribute', 'test-component-force-2'],
+                ] as const)('should keep the children when written in the HTML (%s)', ([hook, name]) => {
+                    const forceUpdate = defineTestElement(name, hook);
+                    wrapper.innerHTML = `<${name} plain="">text</${name}>`;
+
+                    expect(forceUpdate).toHaveBeenCalledOnce();
+                    expect(wrapper.children[0].innerHTML).toBe('<div>text</div>');
+                });
+
+                it.for([
+                    ['initialize', 'test-component-force-3'],
+                    ['attribute', 'test-component-force-4'],
+                ] as const)('should keep the children when defined after the HTML (%s)', ([hook, name]) => {
+                    wrapper.innerHTML = `<${name} plain="">text</${name}>`;
+                    const forceUpdate = defineTestElement(name, hook);
+
+                    expect(forceUpdate).toHaveBeenCalledOnce();
+                    expect(wrapper.children[0].innerHTML).toBe('<div>text</div>');
+                });
+            });
+
             it('should invoke when a node has been added', () => {
                 const spyChildListChangedCallback = vi.fn();
                 const TestElement = DNA.define(
