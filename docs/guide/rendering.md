@@ -198,6 +198,18 @@ Injecting uncontrolled HTML content may exposes your application to XSS vulnerab
 
 :::
 
+### Compile a string
+
+The `compile` helper converts a string to a template, without values to interpolate. It parses the string at every call: use the `cache` option for strings that are rendered many times, such as icons.
+
+```ts
+import { compile } from '@chialab/dna';
+
+const icon = () => compile('<svg viewBox="0 0 24 24"><path d="M4 12h16" /></svg>', { cache: true });
+```
+
+A cached template is the same object at every call and it is never released: do not modify it, and do not use the option for strings that keep changing.
+
 ## Function components
 
 Sometimes, you may want to break up a template into smaller parts without having to define new Custom Elements. In this case, you can use function components.

@@ -46,6 +46,74 @@ describe(
             });
         });
 
+        describe('compile', () => {
+            const ICON = '<svg viewBox="0 0 24 24"><g fill="none"><path d="M0 0h24" /></g></svg>';
+
+            it('should not keep the compiled strings in memory', () => {
+                const set = vi.spyOn(Map.prototype, 'set');
+                let calls: unknown[][];
+                try {
+                    DNA.compile('<p>not cached</p>');
+                    DNA.compile('<p>not cached</p>', { cache: false });
+                    calls = [...set.mock.calls];
+                } finally {
+                    set.mockRestore();
+                }
+                expect(calls).toHaveLength(0);
+            });
+
+            it('should create a new template at every call', () => {
+                const template = DNA.compile(ICON);
+                expect(DNA.compile(ICON)).not.toBe(template);
+                expect(DNA.compile(ICON)).toEqual(template);
+            });
+
+            it('should reuse the template with the cache option', () => {
+                const template = DNA.compile(ICON, { cache: true });
+                expect(DNA.compile(ICON, { cache: true })).toBe(template);
+                expect(DNA.compile(ICON)).not.toBe(template);
+                expect(DNA.compile('<p>other</p>', { cache: true })).not.toBe(template);
+            });
+
+            it('should render the same cached template more than once', () => {
+                const icon = () => DNA.compile(ICON, { cache: true });
+                const render = (visible: boolean) =>
+                    DNA.render(
+                        <>
+                            {visible && icon()}
+                            <p>{icon()}</p>
+                            {icon()}
+                        </>,
+                        wrapper
+                    );
+                render(true);
+                expect(wrapper.querySelectorAll('svg > g > path')).toHaveLength(3);
+
+                render(false);
+                expect(wrapper.querySelectorAll('svg > g > path')).toHaveLength(2);
+
+                render(true);
+                expect(wrapper.querySelectorAll('svg > g > path')).toHaveLength(3);
+                expect(wrapper.querySelector('path')).toHaveProperty('namespaceURI', 'http://www.w3.org/2000/svg');
+            });
+
+            it('should compile strings with many roots, texts, comments and attributes', () => {
+                DNA.render(
+                    DNA.compile(`
+                        <!-- comment -->
+                        <input type='text' disabled value="a > b" />
+                        <p class=title>Hello <b>world</b>!</p>
+                    `),
+                    wrapper
+                );
+                expect(wrapper.children).toHaveLength(2);
+                expect(wrapper.children[0]).toHaveProperty('disabled', true);
+                expect(wrapper.children[0]).toHaveProperty('value', 'a > b');
+                expect(wrapper.children[1]).toHaveProperty('className', 'title');
+                expect(wrapper.children[1]).toHaveProperty('textContent', 'Hello world!');
+            });
+        });
+
         describe('content interpolation', () => {
             it('jsx', () => {
                 DNA.render(

@@ -105,7 +105,7 @@ export type {
     VSlot,
     VTag,
 } from './JSX';
-export { compile, Fragment, h, html, jsx, jsxDEV, jsxs } from './JSX';
+export { type CompileOptions, compile, Fragment, h, html, jsx, jsxDEV, jsxs } from './JSX';
 export type { PropertyConfig, PropertyDeclaration, PropertyObserver } from './property';
 export {
     defineProperty,
