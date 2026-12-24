@@ -684,6 +684,92 @@ describe(
                 expect(spyChildListChangedCallback).toHaveBeenCalledOnce();
             });
 
+            describe('upgrade order', () => {
+                const defineTestElement = (name: string, builtin?: 'a') => {
+                    const calls: string[] = [];
+                    const Base = (builtin ? DNA.HTML.Anchor : DNA.Component) as typeof DNA.Component;
+                    const TestElement = DNA.define(
+                        name,
+                        class extends Base {
+                            static get properties() {
+                                return { plain: { type: Boolean, defaultValue: false } };
+                            }
+
+                            declare plain: boolean;
+
+                            attributeChangedCallback(
+                                attrName: string,
+                                oldValue: string | null,
+                                newValue: string | null
+                            ) {
+                                super.attributeChangedCallback(attrName, oldValue, newValue);
+                                if (attrName === 'plain') {
+                                    calls.push('attribute');
+                                }
+                            }
+
+                            connectedCallback() {
+                                calls.push('connected');
+                                super.connectedCallback();
+                            }
+
+                            childListChangedCallback() {
+                                calls.push(`children ${this.plain} ${this.childNodesBySlot().length}`);
+                                super.childListChangedCallback();
+                            }
+
+                            render() {
+                                calls.push(`render ${this.plain}`);
+                                return <slot />;
+                            }
+                        },
+                        builtin && { extends: builtin }
+                    );
+
+                    return { calls, TestElement };
+                };
+
+                const ORDER = ['attribute', 'connected', 'children true 1', 'render true'];
+
+                it('should read the attributes before the children when created by code', () => {
+                    const { calls, TestElement } = defineTestElement('test-component-upgrade-1');
+                    const element = new TestElement();
+                    element.setAttribute('plain', '');
+                    element.appendChild(document.createElement('span'));
+                    wrapper.appendChild(element);
+
+                    expect(calls).toEqual(ORDER);
+                });
+
+                it('should read the attributes before the children when written in the HTML', () => {
+                    const { calls } = defineTestElement('test-component-upgrade-2');
+                    wrapper.innerHTML = '<test-component-upgrade-2 plain=""><span></span></test-component-upgrade-2>';
+
+                    expect(calls).toEqual(ORDER);
+                });
+
+                it('should read the attributes before the children when defined after the HTML', () => {
+                    wrapper.innerHTML = '<test-component-upgrade-3 plain=""><span></span></test-component-upgrade-3>';
+                    const { calls } = defineTestElement('test-component-upgrade-3');
+
+                    expect(calls).toEqual(ORDER);
+                });
+
+                it('should read the attributes before the children of a builtin element', () => {
+                    const { calls } = defineTestElement('test-component-upgrade-4', 'a');
+                    wrapper.innerHTML = '<a is="test-component-upgrade-4" plain=""><span></span></a>';
+
+                    expect(calls).toEqual(ORDER);
+                });
+
+                it('should read the attributes before the children of a builtin element defined after the HTML', () => {
+                    wrapper.innerHTML = '<a is="test-component-upgrade-5" plain=""><span></span></a>';
+                    const { calls } = defineTestElement('test-component-upgrade-5', 'a');
+
+                    expect(calls).toEqual(ORDER);
+                });
+            });
+
             it('should invoke when a node has been added', () => {
                 const spyChildListChangedCallback = vi.fn();
                 const TestElement = DNA.define(

@@ -310,11 +310,6 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             }
 
             flagInitialized(this);
-            if (this.isConnected) {
-                connect(this);
-                afterHydration(() => this.realm.initialize());
-            }
-
             for (const propertyKey in computedProperties) {
                 const property = computedProperties[propertyKey];
                 if (this._initialProps?.[propertyKey] !== undefined && (!property.get || property.set)) {
