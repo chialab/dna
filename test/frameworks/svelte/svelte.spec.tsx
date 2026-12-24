@@ -1,5 +1,8 @@
+import { isHydrating } from '@chialab/dna';
 import { render } from '@testing-library/svelte';
-import { describe, expect, test, vi } from 'vitest';
+import { type Component, flushSync, hydrate, unmount } from 'svelte';
+import { afterEach, beforeEach, describe, expect, type MockInstance, test, vi } from 'vitest';
+import { commands } from 'vitest/browser';
 import {
     defineTestElements,
     type TestElement1,
@@ -9,6 +12,7 @@ import {
     type TestElement5,
     type TestElement6,
 } from '../TestElements';
+import { createProps } from './createProps.svelte';
 
 describe('Svelte', () => {
     test('should update text content', async () => {
@@ -270,5 +274,130 @@ describe('Svelte', () => {
         expect(onStringChange).toHaveBeenCalledOnce();
         element.click();
         expect(onClick).toHaveBeenCalledOnce();
+    });
+
+    describe('hydration', () => {
+        let target: HTMLElement;
+        let app: Record<string, unknown> | undefined;
+        let warn: MockInstance<typeof console.warn>;
+
+        beforeEach(() => {
+            warn = vi.spyOn(console, 'warn');
+            target = document.createElement('div');
+            document.body.appendChild(target);
+        });
+
+        afterEach(async () => {
+            isHydrating(false);
+            if (app) {
+                await unmount(app);
+                app = undefined;
+            }
+            target.remove();
+            warn.mockRestore();
+        });
+
+        const hydrateTest = async <T extends Record<string, unknown>>(
+            name: string,
+            // biome-ignore lint/suspicious/noExplicitAny: the properties change with the component
+            load: () => Promise<{ default: Component<any> }>,
+            initialProps: T
+        ) => {
+            const { default: Test } = await load();
+            const html = await commands.renderSvelte(name, initialProps);
+            const props = createProps(initialProps);
+
+            isHydrating(true);
+            target.innerHTML = html;
+            const element = target.children[0];
+            const nodes = Array.from(element.childNodes);
+            app = hydrate(Test, { target, props });
+            flushSync();
+            expect(Array.from(element.childNodes)).toEqual(nodes);
+            isHydrating(false);
+
+            expect(warn).not.toHaveBeenCalled();
+            expect(target.children).toHaveLength(1);
+            expect(target.children[0]).toBe(element);
+
+            return {
+                element,
+                rerender: (newProps: Partial<T>) => {
+                    Object.assign(props, newProps);
+                    flushSync();
+                },
+            };
+        };
+
+        test('should render the server text once hydrated', async () => {
+            const { element, rerender } = await hydrateTest('Test1', () => import('./Test1.svelte'), { text: 'Text' });
+
+            expect(element.children).toHaveLength(2);
+            expect(element.children[0].textContent).toBe('Text');
+
+            rerender({ text: 'Update' });
+            expect(element.children[0].textContent).toBe('Update');
+        });
+
+        test('should update named slots once hydrated', async () => {
+            const { element, rerender } = await hydrateTest('Test3', () => import('./Test3.svelte'), { title: true });
+
+            expect(element.children[0].textContent?.replace(/\s+/g, ' ').trim()).toBe('Text end');
+            expect(element.children[1].children).toHaveLength(1);
+            expect(element.children[1].children[0].tagName).toBe('H1');
+
+            rerender({ title: false });
+            expect(element.children[1].children).toHaveLength(1);
+            expect(element.children[1].children[0].tagName).toBe('H2');
+        });
+
+        test('should update nested slots once hydrated', async () => {
+            const { element, rerender } = await hydrateTest('Test4', () => import('./Test4.svelte'), { title: false });
+
+            const header = element.children[0].children[0];
+            expect(header.textContent).toBe('Untitled');
+            expect(element.children[1].querySelectorAll('img, p')).toHaveLength(2);
+
+            rerender({ title: true });
+            expect(header.textContent).toBe('Title');
+            expect(header.querySelectorAll('h1')).toHaveLength(1);
+        });
+
+        test('should set the properties once hydrated', async () => {
+            const { element, rerender } = await hydrateTest('Test8', () => import('./Test8.svelte'), {
+                stringProp: 'test',
+                booleanProp: true,
+                numericProp: 1,
+                objectProp: { test: true },
+            });
+
+            const testElement = element as TestElement5;
+            expect(testElement.stringProp).toBe('test');
+            expect(testElement.booleanProp).toBe(true);
+            expect(testElement.numericProp).toBe(1);
+            expect(testElement.objectProp).toEqual({ test: true });
+            expect(testElement.querySelector('.text')?.textContent).toBe('test');
+            expect(testElement.querySelector('.object')?.textContent).toBe('{"test":true}');
+
+            rerender({ stringProp: 'changed' });
+            expect(testElement.querySelector('.text')?.textContent).toBe('changed');
+        });
+
+        test('should set the properties of a builtin element once hydrated', async () => {
+            const { element, rerender } = await hydrateTest('Test9', () => import('./Test9.svelte'), {
+                stringProp: 'test',
+                booleanProp: true,
+                numericProp: 1,
+                objectProp: { test: true },
+            });
+
+            const testElement = element as TestElement6;
+            expect(testElement.stringProp).toBe('test');
+            expect(testElement.objectProp).toEqual({ test: true });
+            expect(testElement.querySelector('.text')?.textContent).toBe('test');
+
+            rerender({ stringProp: 'changed' });
+            expect(testElement.querySelector('.text')?.textContent).toBe('changed');
+        });
     });
 });

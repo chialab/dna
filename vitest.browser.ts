@@ -5,6 +5,7 @@ import vue from '@vitejs/plugin-vue';
 import { playwright } from '@vitest/browser-playwright';
 import type { UserConfig } from 'vite';
 import { defineConfig, mergeConfig } from 'vitest/config';
+import { renderSvelte } from './test/frameworks/svelte/renderSvelte.ts';
 import vitestConfig from './vite.config.ts';
 
 export const vitestBrowserConfig = mergeConfig(
@@ -40,6 +41,9 @@ export const vitestBrowserConfig = mergeConfig(
             browser: {
                 enabled: true,
                 headless: true,
+                commands: {
+                    renderSvelte,
+                },
             },
         },
     }) as UserConfig
