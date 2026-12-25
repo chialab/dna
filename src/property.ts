@@ -1,4 +1,11 @@
-import { type ComponentConstructor, type ComponentInstance, isComponent, isInitialized } from './Component';
+import { updateBehaviors } from './behaviors';
+import {
+    type ComponentConstructor,
+    type ComponentInstance,
+    isCollectingUpdates,
+    isComponent,
+    isInitialized,
+} from './Component';
 import {
     defineProperty as _defineProperty,
     type ClassElement,
@@ -466,8 +473,12 @@ const createPropertyDescriptor = <T extends ComponentInstance, P extends keyof T
                 });
             }
 
-            if (update && this.shouldUpdate(name, oldValue, computedNewValue)) {
-                this.requestUpdate();
+            if (update && this.shouldUpdate(name, oldValue, computedNewValue) && this.requestUpdate()) {
+                // the conditions of the behaviors have been evaluated at the end of the update
+                return;
+            }
+            if (!isCollectingUpdates(this)) {
+                updateBehaviors(this);
             }
         },
     };

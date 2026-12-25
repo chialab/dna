@@ -57,6 +57,7 @@ export type {
     TrackHTMLAttributes,
     VideoHTMLAttributes,
 } from './Attributes';
+export { type Behavior, type BehaviorOptions, behavior } from './behaviors';
 export type { ComponentConstructor, ComponentInstance } from './Component';
 export {
     Component,

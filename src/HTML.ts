@@ -1,3 +1,4 @@
+import type { Behavior, BehaviorOptions } from './behaviors';
 import type { DelegatedEventCallback, ListenerConfig } from './events';
 import type { Template as JSXTemplate } from './JSX';
 import type { PropertyConfig, PropertyObserver } from './property';
@@ -237,6 +238,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -528,6 +546,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -815,6 +850,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -1106,6 +1158,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -1393,6 +1462,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -1684,6 +1770,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -1971,6 +2074,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -2262,6 +2382,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -2549,6 +2686,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -2840,6 +2994,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -3127,6 +3298,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -3418,6 +3606,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -3705,6 +3910,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -3996,6 +4218,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -4283,6 +4522,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -4574,6 +4830,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -4861,6 +5134,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -5152,6 +5442,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -5439,6 +5746,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -5730,6 +6054,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -6017,6 +6358,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -6308,6 +6666,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -6595,6 +6970,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -6886,6 +7278,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -7173,6 +7582,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -7464,6 +7890,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -7751,6 +8194,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -8042,6 +8502,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -8329,6 +8806,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -8620,6 +9114,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -8907,6 +9418,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -9198,6 +9726,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -9485,6 +10030,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -9776,6 +10338,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -10065,6 +10644,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -10352,6 +10948,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -10644,6 +11257,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -10931,6 +11561,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -11222,6 +11869,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -11511,6 +12175,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -11798,6 +12479,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -12090,6 +12788,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -12377,6 +13092,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -12668,6 +13400,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -12955,6 +13704,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -13246,6 +14012,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -13533,6 +14316,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -13824,6 +14624,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -14111,6 +14928,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -14402,6 +15236,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -14689,6 +15540,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -14980,6 +15848,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -15267,6 +16152,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -15558,6 +16460,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -15845,6 +16764,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -16136,6 +17072,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -16423,6 +17376,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -16714,6 +17684,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -17001,6 +17988,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -17292,6 +18296,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -17579,6 +18600,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -17870,6 +18908,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -18157,6 +19212,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -18448,6 +19520,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -18735,6 +19824,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.
@@ -19026,6 +20132,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -19315,6 +20438,23 @@ export declare namespace HTML {
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -19602,6 +20742,23 @@ export declare namespace HTML {
          * @param callback The callback to remove
          */
         undelegateEventListener(event: string, selector: string | null, callback: DelegatedEventCallback): void;
+
+        /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options?: BehaviorOptions<this>): B;
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior): void;
 
         /**
          * Render method of the Component.

@@ -1,3 +1,13 @@
+import {
+    type Behavior,
+    type BehaviorOptions,
+    bindBehavior,
+    connectBehaviors,
+    disconnectBehaviors,
+    getBehaviors,
+    unbindBehavior,
+    updateBehaviors,
+} from './behaviors';
 import * as Elements from './Elements';
 import {
     type DelegatedEventCallback,
@@ -317,6 +327,11 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
                 }
             }
             this._initialProps = undefined;
+
+            // setup behaviors
+            getBehaviors(this)?.forEach((options, propertyKey) => {
+                this.addBehavior(this[propertyKey as keyof this] as Behavior, options);
+            });
         }
 
         /**
@@ -358,7 +373,12 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
 
             if (!isConnected(this)) {
                 connect(this);
-                afterHydration(() => this.realm.initialize());
+                afterHydration(() => {
+                    this.realm.initialize();
+                    if (isConnected(this)) {
+                        connectBehaviors(this);
+                    }
+                });
             }
         }
 
@@ -367,7 +387,12 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          */
         disconnectedCallback() {
             disconnect(this);
-            this._resetRendering();
+            try {
+                // before the reset: a behavior can still find the rendered nodes
+                disconnectBehaviors(this);
+            } finally {
+                this._resetRendering();
+            }
         }
 
         /**
@@ -561,6 +586,31 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         }
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options: BehaviorOptions<this> = {}): B {
+            bindBehavior(this, behavior, options);
+            if (this._collectingUpdates === 0) {
+                updateBehaviors(this);
+            }
+            return behavior;
+        }
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior) {
+            unbindBehavior(this, behavior);
+        }
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -631,11 +681,17 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         collectUpdatesEnd() {
             this._collectingUpdates--;
 
-            if (this._updateScheduled && this._collectingUpdates === 0) {
+            if (this._collectingUpdates !== 0) {
+                return false;
+            }
+            if (this._updateScheduled) {
                 this._updateScheduled = false;
-                this.requestUpdate();
+                if (!this.requestUpdate()) {
+                    updateBehaviors(this);
+                }
                 return true;
             }
+            updateBehaviors(this);
             return false;
         }
 
@@ -896,3 +952,11 @@ export const isInitialized = (element: ComponentInstance): boolean =>
 const flagInitialized = (element: ComponentInstance): void => {
     (element as WithComponentProto<ComponentInstance>)[INITIALIZED_SYMBOL] = true;
 };
+
+/**
+ * Check if a component is collecting updates.
+ * @param element The element to check.
+ * @returns True if the changes of the component will be handled together, at the end of the collection.
+ */
+export const isCollectingUpdates = (element: ComponentInstance): boolean =>
+    !!(element as unknown as { _collectingUpdates: number })._collectingUpdates;

@@ -38,6 +38,7 @@ describe(
             [DNA.property, 'property', 'function'],
             [DNA.state, 'state', 'function'],
             [DNA.observe, 'observe', 'function'],
+            [DNA.behavior, 'behavior', 'function'],
             [DNA.listen, 'listen', 'function'],
             [DNA.fires, 'fires', 'function'],
             [DNA.isComponent, 'isComponent', 'function'],

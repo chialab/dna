@@ -1,3 +1,4 @@
+import { defineBehaviors } from './behaviors';
 import { type ComponentConstructor, type ComponentInstance, isComponentConstructor, isInitialized } from './Component';
 import { decoratedEvents, decoratedListeners, defineListener, type EventHandler, staticListeners } from './events';
 import { defineProperty as _defineProperty, type ClassDescriptor, getPrototypeOf, hasOwn } from './helpers';
@@ -153,6 +154,8 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
         for (const [propertyKey, observer] of decoratedObservers(currentCtr)) {
             defineObserver(prototype, propertyKey, observer);
         }
+
+        defineBehaviors(prototype, currentCtr);
 
         currentCtr = getPrototypeOf(currentCtr);
     }
