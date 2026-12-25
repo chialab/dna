@@ -88,7 +88,7 @@ describe('Behaviors', () => {
             expect(log).toEqual(['test:connect']);
         });
 
-        it('should work with customized built-in elements', () => {
+        it('should work with customized built-in elements', async () => {
             @DNA.customElement('test-behaviors-4', { extends: 'button' })
             class TestElement extends DNA.HTML.Button {
                 @DNA.behavior()
@@ -97,8 +97,10 @@ describe('Behaviors', () => {
 
             const element = new TestElement();
             wrapper.append(element);
+            // polyfilled elements are connected and disconnected asynchronously
+            await vi.waitFor(() => expect(log).toEqual(['test:connect']));
             element.remove();
-            expect(log).toEqual(['test:connect', 'test:disconnect']);
+            await vi.waitFor(() => expect(log).toEqual(['test:connect', 'test:disconnect']));
         });
 
         it('should connect once the hydration ends', () => {
@@ -280,6 +282,44 @@ describe('Behaviors', () => {
             wrapper.append(element);
             element.open = true;
             expect(log).toEqual(['observer', 'test:connect', 'panel:true']);
+        });
+
+        it('should be evaluated after the updated callback', () => {
+            @DNA.customElement('test-behaviors-26')
+            class TestElement extends DNA.Component {
+                @DNA.state()
+                open = false;
+
+                @DNA.state({ update: false })
+                ready = false;
+
+                @DNA.behavior()
+                always = createBehavior(log, 'always');
+
+                @DNA.behavior({ when: (host: TestElement) => host.open })
+                rendered = createBehavior(log, 'rendered');
+
+                @DNA.behavior({ when: (host: TestElement) => host.ready })
+                notRendered = createBehavior(log, 'notRendered');
+
+                updatedCallback() {
+                    super.updatedCallback();
+                    this.ready = this.open;
+                    log.push('updated');
+                }
+            }
+
+            const element = new TestElement();
+            wrapper.append(element);
+            expect(log).toEqual(['updated', 'always:connect']);
+
+            log.splice(0);
+            element.open = true;
+            expect(log).toEqual(['updated', 'rendered:connect', 'notRendered:connect']);
+
+            log.splice(0);
+            element.assign({ open: false });
+            expect(log).toEqual(['updated', 'rendered:disconnect', 'notRendered:disconnect']);
         });
 
         it('should be evaluated for the properties that do not render', () => {

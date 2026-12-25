@@ -157,6 +157,11 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         private _collectingUpdates = 0;
 
         /**
+         * The number of updates in progress, `updatedCallback` included: an update can start while another one is running.
+         */
+        private _updating = 0;
+
+        /**
          * A flag to indicate if the component has a scheduled update.
          */
         private _updateScheduled = false;
@@ -595,7 +600,7 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          */
         addBehavior<B extends Behavior>(behavior: B, options: BehaviorOptions<this> = {}): B {
             bindBehavior(this, behavior, options);
-            if (this._collectingUpdates === 0) {
+            if (!isCollectingUpdates(this)) {
                 updateBehaviors(this);
             }
             return behavior;
@@ -655,16 +660,25 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
                 return;
             }
 
-            this.collectUpdatesStart();
+            this._updating++;
             try {
-                this.realm.requestUpdate(() => {
-                    internalRender(getRootContext(this, true), this.render());
-                });
+                this.collectUpdatesStart();
+                try {
+                    this.realm.requestUpdate(() => {
+                        internalRender(getRootContext(this, true), this.render());
+                    });
+                } finally {
+                    // a collection left open by an error would hold back every following update
+                    this.collectUpdatesEnd();
+                }
+                this.updatedCallback();
             } finally {
-                // a collection left open by an error would hold back every following update
-                this.collectUpdatesEnd();
+                this._updating--;
+                // after the callback, as on connection: a behavior can use what the callback prepared
+                if (!isCollectingUpdates(this)) {
+                    updateBehaviors(this);
+                }
             }
-            this.updatedCallback();
         }
 
         /**
@@ -686,12 +700,14 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             }
             if (this._updateScheduled) {
                 this._updateScheduled = false;
-                if (!this.requestUpdate()) {
+                if (!this.requestUpdate() && !isCollectingUpdates(this)) {
                     updateBehaviors(this);
                 }
                 return true;
             }
-            updateBehaviors(this);
+            if (!isCollectingUpdates(this)) {
+                updateBehaviors(this);
+            }
             return false;
         }
 
@@ -954,9 +970,11 @@ const flagInitialized = (element: ComponentInstance): void => {
 };
 
 /**
- * Check if a component is collecting updates.
+ * Check if a component is collecting updates or is running one, `updatedCallback` included.
  * @param element The element to check.
- * @returns True if the changes of the component will be handled together, at the end of the collection.
+ * @returns True if the conditions of the behaviors will be evaluated at the end of the collection or of the update.
  */
-export const isCollectingUpdates = (element: ComponentInstance): boolean =>
-    !!(element as unknown as { _collectingUpdates: number })._collectingUpdates;
+export const isCollectingUpdates = (element: ComponentInstance): boolean => {
+    const { _collectingUpdates, _updating } = element as unknown as { _collectingUpdates: number; _updating: number };
+    return _collectingUpdates > 0 || _updating > 0;
+};

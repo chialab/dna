@@ -147,8 +147,9 @@ When a behavior is disconnected during an interaction, such as a drag, it should
 
 ## Order
 
-- Behaviors are connected by `super.connectedCallback()`, **after the first render**, so they can find the rendered nodes. During the hydration, they wait for its end like the render.
+- Behaviors are connected by `super.connectedCallback()`, **after the first render** and its `updatedCallback`, so they can find the rendered nodes. During the hydration, they wait for its end like the render.
 - The behaviors of the base class are connected first, then the ones of the derived class, in order of declaration. Those added with `addBehavior` keep the order of the calls.
+- When a condition changes, they are connected and disconnected after the render and its `updatedCallback` too.
 - They are disconnected by `super.disconnectedCallback()`, in the **reverse** order and before the rendered nodes are removed.
 - When the component is moved in the page, they are disconnected and connected again.
 
