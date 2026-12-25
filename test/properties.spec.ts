@@ -197,6 +197,75 @@ describe(
                 expect(observer).toHaveBeenLastCalledWith(42, 2, 'testProp');
             });
 
+            it('should keep the initial value of native class fields', () => {
+                // what compilers emit for native fields: the value is defined, not assigned
+                const defineField = (element: object, name: string, value: unknown) =>
+                    Object.defineProperty(element, name, {
+                        value,
+                        configurable: true,
+                        enumerable: true,
+                        writable: true,
+                    });
+
+                class Base extends DNA.Component {
+                    declare value: number;
+                    declare empty?: number;
+                    declare withDefault: number;
+
+                    constructor() {
+                        super();
+                        defineField(this, 'value', 1);
+                        defineField(this, 'empty', undefined);
+                        defineField(this, 'withDefault', 1);
+                    }
+                }
+                DNA.property({ type: Number })(Base.prototype, 'value');
+                DNA.property({ type: Number })(Base.prototype, 'empty');
+                DNA.property({ type: Number, defaultValue: 5 })(Base.prototype, 'withDefault');
+                const BaseElement = DNA.define('test-property-native-field-1', Base);
+
+                class Derived extends BaseElement {
+                    constructor() {
+                        super();
+                        defineField(this, 'value', 3);
+                    }
+                }
+                const DerivedElement = DNA.define('test-property-native-field-2', Derived);
+
+                const element = new BaseElement();
+                expect(element.value).toBe(1);
+                expect(element.empty).toBeUndefined();
+                expect(element.withDefault).toBe(5);
+                expect(new DerivedElement().value).toBe(3);
+
+                const observer = vi.fn();
+                element.observe('value', observer);
+                element.value = 2;
+                expect(observer).toHaveBeenCalledExactlyOnceWith(1, 2, 'value');
+            });
+
+            it('should notify the values set before the upgrade over native class fields', () => {
+                const element = document.createElement('test-property-native-field-3') as HTMLElement & {
+                    value: number;
+                };
+                element.value = 1;
+                document.body.append(element);
+
+                const observer = vi.fn();
+                class TestElement extends DNA.Component {
+                    constructor() {
+                        super();
+                        Object.defineProperty(this, 'value', { value: 1, configurable: true, writable: true });
+                    }
+                }
+                DNA.property({ type: Number, observe: observer })(TestElement.prototype, 'value');
+                DNA.define('test-property-native-field-3', TestElement);
+
+                expect(element.value).toBe(1);
+                expect(observer).toHaveBeenCalledExactlyOnceWith(undefined, 1, 'value');
+                element.remove();
+            });
+
             it('should define a property with decorated accessor', () => {
                 @DNA.customElement('test-properties-10')
                 class MyElement extends DNA.Component {

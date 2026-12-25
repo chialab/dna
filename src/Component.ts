@@ -10,7 +10,7 @@ import {
 } from './events';
 import { uniqueId } from './factories';
 import type { HTML as HTMLNamespace } from './HTML';
-import { type Constructor, defineProperty, setPrototypeOf } from './helpers';
+import { type Constructor, defineProperty, hasOwn, setPrototypeOf } from './helpers';
 import { afterHydration } from './hydration';
 import type { Template } from './JSX';
 import {
@@ -300,12 +300,17 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             // setup properties
             const computedProperties = getProperties(this);
             for (const propertyKey in computedProperties) {
+                // a native class field defines its value on the instance, instead of using the setter of the property
+                const fieldValue = hasOwn.call(this, propertyKey) ? this[propertyKey] : undefined;
                 delete this[propertyKey];
                 const property = computedProperties[propertyKey];
                 if (typeof property.initializer === 'function') {
                     this[propertyKey] = property.initializer.call(this);
                 } else if (typeof property.defaultValue !== 'undefined') {
                     this[propertyKey] = property.defaultValue;
+                } else if (fieldValue !== undefined && this._initialProps?.[propertyKey] === undefined) {
+                    // the values set before the upgrade are assigned later, as changes
+                    this[propertyKey] = fieldValue;
                 }
             }
 
