@@ -300,17 +300,21 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             // setup properties
             const computedProperties = getProperties(this);
             for (const propertyKey in computedProperties) {
-                // a native class field defines its value on the instance, instead of using the setter of the property
-                const fieldValue = hasOwn.call(this, propertyKey) ? this[propertyKey] : undefined;
-                delete this[propertyKey];
                 const property = computedProperties[propertyKey];
-                if (typeof property.initializer === 'function') {
+                // the value assigned by the constructor or by a class field, through the setter of the property
+                let fieldValue = this[property.symbol as keyof this] as this[typeof propertyKey] | undefined;
+                if (hasOwn.call(this, propertyKey) && this._initialProps?.[propertyKey] === undefined) {
+                    // a native class field defines its value on the instance instead.
+                    // The values set before the upgrade are assigned later, as changes
+                    fieldValue = this[propertyKey];
+                }
+                delete this[propertyKey];
+                if (fieldValue !== undefined) {
+                    this[propertyKey] = fieldValue;
+                } else if (typeof property.initializer === 'function') {
                     this[propertyKey] = property.initializer.call(this);
                 } else if (typeof property.defaultValue !== 'undefined') {
                     this[propertyKey] = property.defaultValue;
-                } else if (fieldValue !== undefined && this._initialProps?.[propertyKey] === undefined) {
-                    // the values set before the upgrade are assigned later, as changes
-                    this[propertyKey] = fieldValue;
                 }
             }
 

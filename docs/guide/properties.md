@@ -124,7 +124,7 @@ class Card extends Component {
 
 #### defaultValue
 
-The initial value of the property.
+The initial value of the property. It is used when the class field has no value: `@property({ defaultValue: 5 }) age = 1` starts from `1`.
 
 ::: info
 

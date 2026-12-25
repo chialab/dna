@@ -235,13 +235,39 @@ describe(
                 const element = new BaseElement();
                 expect(element.value).toBe(1);
                 expect(element.empty).toBeUndefined();
-                expect(element.withDefault).toBe(5);
+                expect(element.withDefault).toBe(1);
                 expect(new DerivedElement().value).toBe(3);
 
                 const observer = vi.fn();
                 element.observe('value', observer);
                 element.value = 2;
                 expect(observer).toHaveBeenCalledExactlyOnceWith(1, 2, 'value');
+            });
+
+            it('should use the value of the field over the default one', () => {
+                class Base extends DNA.Component {
+                    @DNA.property({ type: Number, defaultValue: 5 })
+                    assigned = 1;
+
+                    @DNA.property({ type: Number, defaultValue: 5 })
+                    falsy: number | null = 0;
+
+                    @DNA.property({ type: Number, defaultValue: 5 })
+                    inherited?: number;
+                }
+                const BaseElement = DNA.define('test-property-default-1', Base);
+                const DerivedElement = DNA.define(
+                    'test-property-default-2',
+                    class extends BaseElement {
+                        inherited = 3;
+                    }
+                );
+
+                const element = new BaseElement();
+                expect(element.assigned).toBe(1);
+                expect(element.falsy).toBe(0);
+                expect(element.inherited).toBe(5);
+                expect(new DerivedElement().inherited).toBe(3);
             });
 
             it('should notify the values set before the upgrade over native class fields', () => {
