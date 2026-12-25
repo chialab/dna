@@ -1,5 +1,18 @@
 ## [3.17.1](https://github.com/chialab/dna/compare/v3.17.0...v3.17.1) (2022-05-24)
 
+## 4.13.0
+
+### Minor Changes
+
+- ad4bb23: Keep the initial value of the properties declared with native class fields, such as `@property() value = 1` with standard decorators, or `value = 1` with the static `properties` getter. Before, the property was `undefined` until the first assignment, unless the code was compiled with `useDefineForClassFields: false`.
+  
+  The value of a class field, or the one assigned in the constructor, now takes precedence over the `defaultValue` of the property. Before, `defaultValue` replaced it. A derived class can change the default value by declaring the field again. Components that set both with different values start from the one of the field.
+
+### Patch Changes
+
+- a39bff2: Handle the changes of the fields declared with the `accessor` keyword and the standard `@property` and `@state` decorators. Before, their value changed without rendering the component, invoking the observers, dispatching the event, reflecting the attribute and checking the type. Now they work like the other properties. Properties with custom `get` and `set` methods do not change.
+- 7584b5b: Set up the `@listen` and `@observe` methods once when a class with standard decorators is registered with `define`. Before, they were invoked twice for every event and every change, in the component and in the ones that extend it. Components registered with `@customElement` were not affected.
+
 ## 4.12.0
 
 ### Minor Changes
