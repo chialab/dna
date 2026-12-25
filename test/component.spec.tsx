@@ -56,6 +56,48 @@ describe(
                 expect('href' in element).toBe(true);
             });
 
+            it('should set up listeners and observers once with standard decorators', () => {
+                const calls: string[] = [];
+                const baseMetadata: DecoratorMetadataObject = {};
+                const metadata: DecoratorMetadataObject = Object.create(baseMetadata);
+
+                // what compilers emit for a class with standard decorators
+                class Base extends DNA.Component {
+                    onClick() {
+                        calls.push('click');
+                    }
+
+                    onValue() {
+                        calls.push('value');
+                    }
+                }
+                Object.defineProperty(Base, Symbol.metadata, { value: baseMetadata });
+                DNA.property()(undefined, { kind: 'field', name: 'value', metadata: baseMetadata });
+                DNA.listen('click')(undefined, { kind: 'method', name: 'onClick', metadata: baseMetadata });
+                DNA.observe('value')(undefined, { kind: 'method', name: 'onValue', metadata: baseMetadata });
+                const BaseElement = DNA.define('test-component-standard-1', Base);
+
+                class Derived extends BaseElement {
+                    onDerivedClick() {
+                        calls.push('derived click');
+                    }
+                }
+                Object.defineProperty(Derived, Symbol.metadata, { value: metadata });
+                DNA.listen('click')(undefined, { kind: 'method', name: 'onDerivedClick', metadata });
+                const DerivedElement = DNA.define('test-component-standard-2', Derived);
+
+                const base = new BaseElement() as Base & { value: number };
+                base.value = 1;
+                base.click();
+                expect(calls).toEqual(['value', 'click']);
+
+                calls.splice(0);
+                const derived = new DerivedElement() as Derived & { value: number };
+                derived.value = 1;
+                derived.click();
+                expect(calls).toEqual(['value', 'derived click', 'click']);
+            });
+
             it('should throw if element is not defined', () => {
                 class TestElement extends DNA.Component {}
                 expect(() => new TestElement()).toThrow(TypeError);
