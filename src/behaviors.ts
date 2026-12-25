@@ -1,5 +1,6 @@
 import type { ComponentConstructor, ComponentInstance } from './Component';
-import { type ClassElement, type Constructor, hasOwn } from './helpers';
+import { ensureMetadata, getDefinition, getMetadata } from './definition';
+import type { ClassElement, Constructor } from './helpers';
 
 /**
  * An interaction, or any other imperative code, that is bound to the lifecycle of a component.
@@ -42,24 +43,35 @@ interface Binding {
 }
 
 /**
- * A map with all decorated behaviors for every component prototype.
+ * A symbol for the behaviors of a component instance.
  */
-const BEHAVIORS_METADATA = new WeakMap<object, Map<PropertyKey, BehaviorOptions>>();
+const BEHAVIORS_SYMBOL: unique symbol = Symbol();
 
 /**
- * A registry with the behaviors of every defined component, in order of connection.
+ * The behaviors of a component instance.
  */
-const BEHAVIORS_REGISTRY: Map<string, Map<PropertyKey, BehaviorOptions>> = new Map();
+interface BehaviorsState {
+    /**
+     * The behaviors bound to the component, in order of connection.
+     */
+    bindings: Binding[];
+    /**
+     * Whether the component is connected and rendered, so its behaviors can be connected.
+     */
+    ready: boolean;
+}
 
 /**
- * The behaviors bound to every component instance.
+ * Get (or create) the behaviors of a component instance.
+ * @param element The component instance.
+ * @returns The state of the behaviors.
  */
-const BINDINGS = new WeakMap<ComponentInstance, Binding[]>();
-
-/**
- * The component instances that are connected and rendered.
- */
-const CONNECTED = new WeakSet<ComponentInstance>();
+const ensureState = (element: ComponentInstance): BehaviorsState => {
+    const target = element as ComponentInstance & { [BEHAVIORS_SYMBOL]?: BehaviorsState };
+    const state = target[BEHAVIORS_SYMBOL] ?? { bindings: [], ready: false };
+    target[BEHAVIORS_SYMBOL] = state;
+    return state;
+};
 
 /**
  * Run a method for every binding, also if one of them throws.
@@ -104,13 +116,14 @@ const toggle = (binding: Binding, active: boolean): void => {
  * @param element The component instance.
  */
 export const updateBehaviors = (element: ComponentInstance): void => {
-    const bindings = BINDINGS.get(element);
-    if (!bindings || !CONNECTED.has(element)) {
+    const state = (element as ComponentInstance & { [BEHAVIORS_SYMBOL]?: BehaviorsState })[BEHAVIORS_SYMBOL];
+    if (!state?.ready) {
         return;
     }
+    const { bindings } = state;
     forEachBinding([...bindings], (binding) => {
         // a previous behavior may have disconnected the component, or removed this one
-        if (CONNECTED.has(element) && bindings.includes(binding)) {
+        if (state.ready && bindings.includes(binding)) {
             const { when } = binding.options;
             toggle(binding, !when || !!when.call(element, element));
         }
@@ -122,7 +135,7 @@ export const updateBehaviors = (element: ComponentInstance): void => {
  * @param element The component instance.
  */
 export const connectBehaviors = (element: ComponentInstance): void => {
-    CONNECTED.add(element);
+    ensureState(element).ready = true;
     updateBehaviors(element);
 };
 
@@ -131,11 +144,9 @@ export const connectBehaviors = (element: ComponentInstance): void => {
  * @param element The component instance.
  */
 export const disconnectBehaviors = (element: ComponentInstance): void => {
-    CONNECTED.delete(element);
-    const bindings = BINDINGS.get(element);
-    if (bindings) {
-        forEachBinding([...bindings].reverse(), (binding) => toggle(binding, false));
-    }
+    const state = ensureState(element);
+    state.ready = false;
+    forEachBinding([...state.bindings].reverse(), (binding) => toggle(binding, false));
 };
 
 /**
@@ -149,8 +160,7 @@ export const bindBehavior = (element: ComponentInstance, behavior: Behavior, opt
     if (typeof behavior?.connect !== 'function' || typeof behavior.disconnect !== 'function') {
         throw new TypeError('A behavior must have the `connect` and `disconnect` methods');
     }
-    const bindings = BINDINGS.get(element) ?? [];
-    BINDINGS.set(element, bindings);
+    const { bindings } = ensureState(element);
     if (bindings.some((binding) => binding.behavior === behavior)) {
         throw new Error('The behavior has already been added to the component');
     }
@@ -163,7 +173,7 @@ export const bindBehavior = (element: ComponentInstance, behavior: Behavior, opt
  * @param behavior The behavior to unbind.
  */
 export const unbindBehavior = (element: ComponentInstance, behavior: Behavior): void => {
-    const bindings = BINDINGS.get(element) ?? [];
+    const { bindings } = ensureState(element);
     const index = bindings.findIndex((binding) => binding.behavior === behavior);
     if (index !== -1) {
         const [binding] = bindings.splice(index, 1);
@@ -181,19 +191,13 @@ export const defineBehaviors = <T extends ComponentInstance, C extends Component
     prototype: T,
     ctr: C
 ): void => {
-    const metadata = BEHAVIORS_METADATA.get(
-        hasOwn.call(ctr, Symbol.metadata) ? (ctr[Symbol.metadata] as object) : ctr.prototype
-    );
+    const metadata = getMetadata(ctr)?.behaviors;
     if (!metadata) {
         return;
     }
     // the behaviors of the base class come first, with the options of the derived class if it declares them again
-    const derived = BEHAVIORS_REGISTRY.get(prototype.is);
-    const behaviors = new Map(metadata);
-    derived?.forEach((options, propertyKey) => {
-        behaviors.set(propertyKey, options);
-    });
-    BEHAVIORS_REGISTRY.set(prototype.is, behaviors);
+    const definition = getDefinition(prototype);
+    definition.behaviors = new Map([...metadata, ...definition.behaviors]);
 };
 
 /**
@@ -201,8 +205,8 @@ export const defineBehaviors = <T extends ComponentInstance, C extends Component
  * @param element The component instance.
  * @returns The map of the options by property key.
  */
-export const getBehaviors = (element: ComponentInstance): Map<PropertyKey, BehaviorOptions> | undefined =>
-    BEHAVIORS_REGISTRY.get(element.is);
+export const getBehaviors = (element: ComponentInstance): Map<PropertyKey, BehaviorOptions> =>
+    getDefinition(element).behaviors;
 
 /**
  * Add behavior metadata to a context.
@@ -211,9 +215,7 @@ export const getBehaviors = (element: ComponentInstance): Map<PropertyKey, Behav
  * @param options The binding options.
  */
 const addBehaviorMetadata = (key: object, propertyKey: PropertyKey, options: BehaviorOptions) => {
-    const behaviors = BEHAVIORS_METADATA.get(key) ?? new Map();
-    BEHAVIORS_METADATA.set(key, behaviors);
-    behaviors.set(propertyKey, options);
+    ensureMetadata(key).behaviors.set(propertyKey, options);
 };
 
 /**

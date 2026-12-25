@@ -1,5 +1,6 @@
 import { defineBehaviors } from './behaviors';
 import { type ComponentConstructor, type ComponentInstance, isComponentConstructor, isInitialized } from './Component';
+import { createDefinition } from './definition';
 import { decoratedEvents, decoratedListeners, defineListener, type EventHandler, staticListeners } from './events';
 import { defineProperty as _defineProperty, type ClassDescriptor, getPrototypeOf, hasOwn } from './helpers';
 import {
@@ -55,6 +56,7 @@ function finalize<T extends ComponentInstance, C extends ComponentConstructor<T>
             configurable: false,
             value: options?.extends || name,
         });
+        createDefinition(Component.prototype);
         _defineProperty(Component.prototype, 'is', {
             configurable: false,
             get: () => name,

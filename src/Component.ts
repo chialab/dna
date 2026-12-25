@@ -334,7 +334,7 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             this._initialProps = undefined;
 
             // setup behaviors
-            getBehaviors(this)?.forEach((options, propertyKey) => {
+            getBehaviors(this).forEach((options, propertyKey) => {
                 this.addBehavior(this[propertyKey as keyof this] as Behavior, options);
             });
         }

@@ -1,26 +1,12 @@
 import type { ComponentConstructor, ComponentInstance } from './Component';
+import { ensureMetadata, getDefinition, getMetadata } from './definition';
 import { HTMLElement } from './Elements';
-import { type ClassElement, type Constructor, getOwnPropertyDescriptor, hasOwn, isElement } from './helpers';
+import { type ClassElement, type Constructor, getOwnPropertyDescriptor, isElement } from './helpers';
 
 /**
  * A Symbol which contains all Node delegation.
  */
 const EVENT_CALLBACKS_SYMBOL: unique symbol = Symbol();
-
-/**
- * A map of all listeners of a Component.
- */
-const LISTENERS_REGISTRY: Map<string, Listener[]> = new Map();
-
-/**
- * WeakMap containing all listeners metadata.
- */
-const LISTENERS_METADATA = new WeakMap<object, Set<[PropertyKey, string, string | null, AddEventListenerOptions]>>();
-
-/**
- * WeakMap containing all events metadata.
- */
-const EVENTS_METADATA = new WeakMap<object, Set<[PropertyKey, string]>>();
 
 /**
  * Async event interface.
@@ -368,15 +354,8 @@ export const dispatchAsyncEvent = async (
  * @returns A list of listeners.
  * @throws If the component has not been finalized.
  */
-export const getListeners = <T extends ComponentInstance>(prototype: T): Listener[] => {
-    if (!prototype.is) {
-        throw new Error('Component has not been finalized');
-    }
-    if (!LISTENERS_REGISTRY.has(prototype.is)) {
-        LISTENERS_REGISTRY.set(prototype.is, []);
-    }
-    return LISTENERS_REGISTRY.get(prototype.is) as Listener[];
-};
+export const getListeners = <T extends ComponentInstance>(prototype: T): Listener[] =>
+    getDefinition(prototype).listeners;
 
 /**
  * Add an event listener to the prototype.
@@ -429,9 +408,7 @@ export function* staticListeners<T extends ComponentInstance, C extends Componen
 export function* decoratedListeners<T extends ComponentInstance, C extends ComponentConstructor<T>>(
     ctr: C
 ): Iterable<[string, string | null, DelegatedEventCallback, AddEventListenerOptions]> {
-    const listenersMeta = hasOwn.call(ctr, Symbol.metadata)
-        ? LISTENERS_METADATA.get(ctr[Symbol.metadata] as object)
-        : LISTENERS_METADATA.get(ctr.prototype);
+    const listenersMeta = getMetadata(ctr)?.listeners;
     if (listenersMeta) {
         const prototype = ctr.prototype as T;
         for (const [name, event, selector, options] of listenersMeta) {
@@ -448,9 +425,7 @@ export function* decoratedListeners<T extends ComponentInstance, C extends Compo
 export function* decoratedEvents<T extends ComponentInstance, C extends ComponentConstructor<T>>(
     ctr: C
 ): Iterable<[keyof T, string]> {
-    const eventsMeta = hasOwn.call(ctr, Symbol.metadata)
-        ? EVENTS_METADATA.get(ctr[Symbol.metadata] as object)
-        : EVENTS_METADATA.get(ctr.prototype);
+    const eventsMeta = getMetadata(ctr)?.events;
     if (eventsMeta) {
         for (const [name, eventName] of eventsMeta) {
             yield [name as keyof T, eventName];
@@ -473,9 +448,7 @@ const addListenerMetadata = (
     selector: string | null,
     options: AddEventListenerOptions
 ) => {
-    const listeners = LISTENERS_METADATA.get(key) ?? new Set();
-    LISTENERS_METADATA.set(key, listeners);
-    listeners.add([propertyKey, eventName, selector, options]);
+    ensureMetadata(key).listeners.add([propertyKey, eventName, selector, options]);
 };
 
 function listen(
@@ -577,9 +550,7 @@ const extractEventName = (propertyKey: PropertyKey): string => {
  * @param eventName The event name.
  */
 const addEventMetadata = (key: object, propertyKey: PropertyKey, eventName: string) => {
-    const events = EVENTS_METADATA.get(key) ?? new Set();
-    EVENTS_METADATA.set(key, events);
-    events.add([propertyKey, eventName]);
+    ensureMetadata(key).events.add([propertyKey, eventName]);
 };
 
 /**
