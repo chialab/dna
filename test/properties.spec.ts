@@ -221,6 +221,61 @@ describe(
                 expect(element).toHaveProperty('testProp', 4);
             });
 
+            it('should define a property with a decorated `accessor` field', () => {
+                const define = (name: string, declaration: DNA.PropertyDeclaration, initial?: number) => {
+                    // what compilers emit for `@property(declaration) accessor value = initial`
+                    class Base extends DNA.Component {
+                        #value = initial;
+                        get value() {
+                            return this.#value;
+                        }
+                        set value(value) {
+                            this.#value = value;
+                        }
+
+                        inConstructor = this.value;
+                    }
+                    const metadata: DecoratorMetadataObject = {};
+                    Object.defineProperty(Base, Symbol.metadata, { value: metadata });
+                    DNA.property(declaration)(Object.getOwnPropertyDescriptor(Base.prototype, 'value'), {
+                        kind: 'accessor',
+                        name: 'value',
+                        metadata,
+                    });
+                    return [DNA.define(`${name}-base`, class extends Base {}), DNA.define(name, Base)];
+                };
+
+                const elements = define('test-property-accessor-1', { type: Number, event: true }, 1);
+                for (const TestElement of elements) {
+                    const element = new TestElement();
+                    expect(element.inConstructor).toBe(1);
+                    expect(element.value).toBe(1);
+
+                    const observer = vi.fn();
+                    const listener = vi.fn();
+                    const render = vi.spyOn(element, 'render');
+                    element.observe('value', observer);
+                    element.addEventListener('valuechange', listener);
+                    document.body.append(element);
+                    render.mockClear();
+
+                    element.value = 2;
+                    expect(element.value).toBe(2);
+                    expect(observer).toHaveBeenCalledExactlyOnceWith(1, 2, 'value');
+                    expect(listener).toHaveBeenCalledOnce();
+                    expect(render).toHaveBeenCalledOnce();
+                    expect(element.getAttribute('value')).toBe('2');
+                    expect(() => {
+                        element.value = 'test' as unknown as number;
+                    }).toThrow(TypeError);
+                    expect(element.value).toBe(2);
+                    element.remove();
+                }
+
+                const [WithDefault] = define('test-property-accessor-2', { defaultValue: 5 });
+                expect(new WithDefault().value).toBe(5);
+            });
+
             it('should define a property with decorated accessor in a subclass', () => {
                 @DNA.customElement('test-properties-37')
                 class MyElement extends DNA.Component {

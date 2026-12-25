@@ -160,6 +160,11 @@ export type PropertyDeclaration<T = any> = PropertyDescriptor & {
      * The initializer function.
      */
     initializer?: () => T;
+    /**
+     * The native getter and setter of a field declared with the `accessor` keyword.
+     * It is set by the standard decorators.
+     */
+    accessor?: ClassAccessorDecoratorTarget<unknown, T>;
 };
 
 /**
@@ -250,6 +255,10 @@ export type Property<T extends ComponentInstance, P extends keyof T> = PropertyD
      * The initializer function.
      */
     initializer?: () => T[P];
+    /**
+     * The native getter and setter of a field declared with the `accessor` keyword.
+     */
+    accessor?: ClassAccessorDecoratorTarget<unknown, T[P]>;
 };
 
 /**
@@ -387,7 +396,20 @@ const createProperty = <T extends ComponentInstance, P extends keyof T>(
 const createPropertyDescriptor = <T extends ComponentInstance, P extends keyof T>(
     property: Property<T, P>
 ): PropertyDescriptor => {
-    const { name, get, set, getter, setter, symbol: symbolKey, state, event, update, type, validate } = property;
+    const {
+        name,
+        get,
+        set,
+        getter,
+        setter,
+        symbol: symbolKey,
+        state,
+        event,
+        update,
+        type,
+        validate,
+        accessor,
+    } = property;
     // biome-ignore lint/suspicious/noExplicitAny: We need any to convert the symbol to a unique symbol.
     const symbol: unique symbol = symbolKey as any;
     type E = T & { [symbol]: E[P] };
@@ -396,7 +418,8 @@ const createPropertyDescriptor = <T extends ComponentInstance, P extends keyof T
         configurable: true,
         enumerable: true,
         get(this: E) {
-            let value = this[symbol];
+            // the constructor can read the initial value before the component takes it over
+            let value = accessor && !isInitialized(this) ? accessor.get.call(this) : this[symbol];
             if (get) {
                 value = get.call(this);
             }
@@ -408,6 +431,7 @@ const createPropertyDescriptor = <T extends ComponentInstance, P extends keyof T
         set(this: E, newValue: Parameters<NonNullable<PropertyDescriptor['set']>>[0]) {
             if (!isComponent(this) || !isInitialized(this)) {
                 this[symbol] = newValue;
+                accessor?.set.call(this, newValue);
                 return;
             }
 
@@ -592,6 +616,11 @@ export function* decoratedPropertiesDeclarations<T extends ComponentInstance, C 
             const declaration = {
                 ...descriptorProperties.get(propertyKey),
             } as PropertyDeclaration<T[keyof T]>;
+            if (declaration.accessor) {
+                // its getter and setter only store the value: it is not a property with custom accessors
+                yield [propertyKey as keyof T, declaration];
+                continue;
+            }
             const descriptor = getOwnPropertyDescriptor(
                 hasMetadata ? getPrototypeOf(prototype) : prototype,
                 propertyKey
@@ -737,6 +766,28 @@ const addPropertyMetadata = (key: object, propertyKey: PropertyKey, declaration:
 };
 
 /**
+ * Create the declaration of a field declared with the `accessor` keyword.
+ * The component stores its value like the one of any other field, starting from the native one.
+ * @param target The value received by the decorator, with the native getter and setter.
+ * @param declaration The property declaration.
+ * @returns The property declaration.
+ */
+const accessorDeclaration = (target: unknown, declaration: PropertyDeclaration): PropertyDeclaration => {
+    const accessor = target as ClassAccessorDecoratorTarget<unknown, unknown>;
+    return {
+        ...declaration,
+        accessor,
+        initializer() {
+            const value = accessor.get.call(this);
+            if (value !== undefined) {
+                return value;
+            }
+            return declaration.initializer ? declaration.initializer.call(this) : declaration.defaultValue;
+        },
+    };
+};
+
+/**
  * A decorator for property definition.
  * @param declaration The property declaration.
  * @returns The decorator initializer.
@@ -749,7 +800,7 @@ export function property(declaration: PropertyDeclaration = {}): any {
         descriptor: PropertyDescriptor
     ) => {
         if (typeof propertyKey === 'object') {
-            const context = propertyKey as ClassFieldDecoratorContext;
+            const context = propertyKey as ClassMemberDecoratorContext;
             if (
                 context.kind !== 'field' &&
                 context.kind !== 'accessor' &&
@@ -758,7 +809,11 @@ export function property(declaration: PropertyDeclaration = {}): any {
             ) {
                 throw new TypeError('The @property decorator can be used only on class fields or accessors');
             }
-            addPropertyMetadata(context.metadata, context.name, declaration);
+            addPropertyMetadata(
+                context.metadata,
+                context.name,
+                context.kind === 'accessor' ? accessorDeclaration(targetOrClassElement, declaration) : declaration
+            );
             return;
         }
 
@@ -797,7 +852,7 @@ export function state(declaration: PropertyDeclaration = {}): any {
         descriptor: PropertyDescriptor
     ) => {
         if (typeof propertyKey === 'object') {
-            const context = propertyKey as ClassFieldDecoratorContext;
+            const context = propertyKey as ClassMemberDecoratorContext;
             if (
                 context.kind !== 'field' &&
                 context.kind !== 'accessor' &&
@@ -807,7 +862,7 @@ export function state(declaration: PropertyDeclaration = {}): any {
                 throw new TypeError('The @property decorator can be used only on class fields or accessors');
             }
             addPropertyMetadata(context.metadata, context.name, {
-                ...declaration,
+                ...(context.kind === 'accessor' ? accessorDeclaration(targetOrClassElement, declaration) : declaration),
                 state: true,
             });
             return;
