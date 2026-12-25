@@ -16,13 +16,14 @@ const DEFINITION_SYMBOL: unique symbol = Symbol();
 
 /**
  * What the decorators declare on a class, without its base classes.
+ * Every collection is created by the first decorator that needs it.
  */
 export interface Metadata {
-    properties: Map<PropertyKey, PropertyDeclaration>;
-    observers: Set<[PropertyKey, PropertyKey | PropertyObserver]>;
-    listeners: Set<[PropertyKey, string, string | null, AddEventListenerOptions]>;
-    events: Set<[PropertyKey, string]>;
-    behaviors: Map<PropertyKey, BehaviorOptions>;
+    properties?: Map<PropertyKey, PropertyDeclaration>;
+    observers?: Set<[PropertyKey, PropertyKey | PropertyObserver]>;
+    listeners?: Set<[PropertyKey, string, string | null, AddEventListenerOptions]>;
+    events?: Set<[PropertyKey, string]>;
+    behaviors?: Map<PropertyKey, BehaviorOptions>;
 }
 
 /**
@@ -32,7 +33,7 @@ export interface Definition<T extends ComponentInstance = ComponentInstance> {
     properties: PropertiesOf<T>;
     observers: ObserversOf<T>;
     listeners: Listener[];
-    behaviors: Map<PropertyKey, BehaviorOptions>;
+    behaviors?: Map<PropertyKey, BehaviorOptions>;
 }
 
 /**
@@ -44,13 +45,7 @@ export const ensureMetadata = (target: object): Metadata => {
     // both the prototypes and the metadata objects inherit from the ones of the base class
     if (!hasOwn.call(target, METADATA_SYMBOL)) {
         defineProperty(target, METADATA_SYMBOL, {
-            value: {
-                properties: new Map(),
-                observers: new Set(),
-                listeners: new Set(),
-                events: new Set(),
-                behaviors: new Map(),
-            } satisfies Metadata,
+            value: {} satisfies Metadata,
         });
     }
     return (target as { [METADATA_SYMBOL]: Metadata })[METADATA_SYMBOL];
@@ -81,7 +76,6 @@ export const createDefinition = (prototype: object): void => {
             properties: {} as Definition['properties'],
             observers: {} as Definition['observers'],
             listeners: [],
-            behaviors: new Map(),
         } satisfies Definition,
     });
 };

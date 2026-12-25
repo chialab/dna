@@ -152,12 +152,14 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         };
 
         /**
-         * A flag to indicate if the component is collecting updates.
+         * The number of open collections of changes: while there are any, an update is only scheduled.
          */
         private _collectingUpdates = 0;
 
         /**
-         * The number of updates in progress, `updatedCallback` included: an update can start while another one is running.
+         * The number of updates in progress, from the render to the end of `updatedCallback`.
+         * Unlike a collection it does not hold back the updates, that can start while another one is running:
+         * it only makes the conditions of the behaviors wait for the last one.
          */
         private _updating = 0;
 
@@ -334,7 +336,7 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             this._initialProps = undefined;
 
             // setup behaviors
-            getBehaviors(this).forEach((options, propertyKey) => {
+            getBehaviors(this)?.forEach((options, propertyKey) => {
                 this.addBehavior(this[propertyKey as keyof this] as Behavior, options);
             });
         }
@@ -600,7 +602,7 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          */
         addBehavior<B extends Behavior>(behavior: B, options: BehaviorOptions<this> = {}): B {
             bindBehavior(this, behavior, options);
-            if (!isCollectingUpdates(this)) {
+            if (!isUpdating(this)) {
                 updateBehaviors(this);
             }
             return behavior;
@@ -675,7 +677,7 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             } finally {
                 this._updating--;
                 // after the callback, as on connection: a behavior can use what the callback prepared
-                if (!isCollectingUpdates(this)) {
+                if (!isUpdating(this)) {
                     updateBehaviors(this);
                 }
             }
@@ -700,12 +702,12 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             }
             if (this._updateScheduled) {
                 this._updateScheduled = false;
-                if (!this.requestUpdate() && !isCollectingUpdates(this)) {
+                if (!this.requestUpdate() && !isUpdating(this)) {
                     updateBehaviors(this);
                 }
                 return true;
             }
-            if (!isCollectingUpdates(this)) {
+            if (!isUpdating(this)) {
                 updateBehaviors(this);
             }
             return false;
@@ -970,11 +972,11 @@ const flagInitialized = (element: ComponentInstance): void => {
 };
 
 /**
- * Check if a component is collecting updates or is running one, `updatedCallback` included.
+ * Check if a component is collecting changes or is running an update, `updatedCallback` included.
  * @param element The element to check.
  * @returns True if the conditions of the behaviors will be evaluated at the end of the collection or of the update.
  */
-export const isCollectingUpdates = (element: ComponentInstance): boolean => {
+export const isUpdating = (element: ComponentInstance): boolean => {
     const { _collectingUpdates, _updating } = element as unknown as { _collectingUpdates: number; _updating: number };
     return _collectingUpdates > 0 || _updating > 0;
 };

@@ -1,11 +1,5 @@
 import { updateBehaviors } from './behaviors';
-import {
-    type ComponentConstructor,
-    type ComponentInstance,
-    isCollectingUpdates,
-    isComponent,
-    isInitialized,
-} from './Component';
+import { type ComponentConstructor, type ComponentInstance, isComponent, isInitialized, isUpdating } from './Component';
 import { ensureMetadata, getDefinition, getMetadata } from './definition';
 import {
     defineProperty as _defineProperty,
@@ -451,7 +445,7 @@ const createPropertyDescriptor = <T extends ComponentInstance, P extends keyof T
                 // the conditions of the behaviors have been evaluated at the end of the update
                 return;
             }
-            if (!isCollectingUpdates(this)) {
+            if (!isUpdating(this)) {
                 updateBehaviors(this);
             }
         },
@@ -701,7 +695,9 @@ export const removeObserver = <T extends ComponentInstance, P extends keyof T>(
  * @param declaration The property declaration.
  */
 const addPropertyMetadata = (key: object, propertyKey: PropertyKey, declaration: PropertyDeclaration) => {
-    const { properties } = ensureMetadata(key);
+    const metadata = ensureMetadata(key);
+    metadata.properties ??= new Map();
+    const { properties } = metadata;
     if (properties.has(propertyKey)) {
         throw new Error(`Duplicated @property decorator for ${String(propertyKey)}`);
     }
@@ -818,7 +814,9 @@ export function state(declaration: PropertyDeclaration = {}): any {
  * @param observer The observer function or method name.
  */
 const addObserverMetadata = (key: object, propertyKey: PropertyKey, observer: PropertyKey | PropertyObserver) => {
-    ensureMetadata(key).observers.add([propertyKey, observer]);
+    const metadata = ensureMetadata(key);
+    metadata.observers ??= new Set();
+    metadata.observers.add([propertyKey, observer]);
 };
 
 /**

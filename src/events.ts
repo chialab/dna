@@ -448,7 +448,9 @@ const addListenerMetadata = (
     selector: string | null,
     options: AddEventListenerOptions
 ) => {
-    ensureMetadata(key).listeners.add([propertyKey, eventName, selector, options]);
+    const metadata = ensureMetadata(key);
+    metadata.listeners ??= new Set();
+    metadata.listeners.add([propertyKey, eventName, selector, options]);
 };
 
 function listen(
@@ -550,7 +552,9 @@ const extractEventName = (propertyKey: PropertyKey): string => {
  * @param eventName The event name.
  */
 const addEventMetadata = (key: object, propertyKey: PropertyKey, eventName: string) => {
-    ensureMetadata(key).events.add([propertyKey, eventName]);
+    const metadata = ensureMetadata(key);
+    metadata.events ??= new Set();
+    metadata.events.add([propertyKey, eventName]);
 };
 
 /**
