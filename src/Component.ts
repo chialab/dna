@@ -157,13 +157,6 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         private _collectingUpdates = 0;
 
         /**
-         * The number of updates in progress, from the render to the end of `updatedCallback`.
-         * Unlike a collection it does not hold back the updates, that can start while another one is running:
-         * it only makes the conditions of the behaviors wait for the last one.
-         */
-        private _updating = 0;
-
-        /**
          * A flag to indicate if the component has a scheduled update.
          */
         private _updateScheduled = false;
@@ -616,7 +609,7 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          */
         addBehavior<B extends Behavior>(behavior: B, options: BehaviorOptions<this> = {}): B {
             bindBehavior(this, behavior, options);
-            if (!isUpdating(this)) {
+            if (!isCollectingUpdates(this)) {
                 updateBehaviors(this);
             }
             return behavior;
@@ -676,7 +669,6 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
                 return;
             }
 
-            this._updating++;
             try {
                 this.collectUpdatesStart();
                 try {
@@ -685,13 +677,12 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
                     });
                 } finally {
                     // a collection left open by an error would hold back every following update
-                    this.collectUpdatesEnd();
+                    this._closeCollection();
                 }
                 this.updatedCallback();
             } finally {
-                this._updating--;
                 // after the callback, as on connection: a behavior can use what the callback prepared
-                if (!isUpdating(this)) {
+                if (!isCollectingUpdates(this)) {
                     updateBehaviors(this);
                 }
             }
@@ -709,20 +700,25 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          * @returns True if a re-render has been triggered.
          */
         collectUpdatesEnd() {
-            this._collectingUpdates--;
-
-            if (this._collectingUpdates !== 0) {
-                return false;
-            }
-            if (this._updateScheduled) {
-                this._updateScheduled = false;
-                if (!this.requestUpdate() && !isUpdating(this)) {
-                    updateBehaviors(this);
-                }
+            if (this._closeCollection()) {
                 return true;
             }
-            if (!isUpdating(this)) {
+            if (!isCollectingUpdates(this)) {
                 updateBehaviors(this);
+            }
+            return false;
+        }
+
+        /**
+         * Close a collection and run the scheduled re-render, if it was the last one open.
+         * It does not evaluate the conditions of the behaviors.
+         * @returns True if a re-render has been triggered.
+         */
+        private _closeCollection() {
+            this._collectingUpdates--;
+            if (this._updateScheduled && this._collectingUpdates === 0) {
+                this._updateScheduled = false;
+                return this.requestUpdate();
             }
             return false;
         }
@@ -986,11 +982,10 @@ const flagInitialized = (element: ComponentInstance): void => {
 };
 
 /**
- * Check if a component is collecting changes or is running an update, `updatedCallback` included.
+ * Check if a component is collecting changes, as it does while it renders.
  * @param element The element to check.
- * @returns True if the conditions of the behaviors will be evaluated at the end of the collection or of the update.
+ * @returns True if the conditions of the behaviors will be evaluated at the end of the collection.
  */
-export const isUpdating = (element: ComponentInstance): boolean => {
-    const { _collectingUpdates, _updating } = element as unknown as { _collectingUpdates: number; _updating: number };
-    return _collectingUpdates > 0 || _updating > 0;
+export const isCollectingUpdates = (element: ComponentInstance): boolean => {
+    return (element as unknown as { _collectingUpdates: number })._collectingUpdates > 0;
 };

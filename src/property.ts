@@ -1,5 +1,11 @@
 import { updateBehaviors } from './behaviors';
-import { type ComponentConstructor, type ComponentInstance, isComponent, isInitialized, isUpdating } from './Component';
+import {
+    type ComponentConstructor,
+    type ComponentInstance,
+    isCollectingUpdates,
+    isComponent,
+    isInitialized,
+} from './Component';
 import { ensureMetadata, getDefinition, getMetadata } from './definition';
 import {
     defineProperty as _defineProperty,
@@ -476,7 +482,7 @@ const createPropertyDescriptor = <T extends ComponentInstance, P extends keyof T
                 // the conditions of the behaviors have been evaluated at the end of the update
                 return;
             }
-            if (!isUpdating(this)) {
+            if (!isCollectingUpdates(this)) {
                 updateBehaviors(this);
             }
         },

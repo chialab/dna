@@ -304,8 +304,8 @@ describe('Behaviors', () => {
 
                 updatedCallback() {
                     super.updatedCallback();
-                    this.ready = this.open;
                     log.push('updated');
+                    this.ready = this.open;
                 }
             }
 
@@ -320,6 +320,41 @@ describe('Behaviors', () => {
             log.splice(0);
             element.assign({ open: false });
             expect(log).toEqual(['updated', 'rendered:disconnect', 'notRendered:disconnect']);
+        });
+
+        it('should be evaluated at the end of an update requested by the updated callback', () => {
+            @DNA.customElement('test-behaviors-nested-update')
+            class TestElement extends DNA.Component {
+                @DNA.state()
+                open = false;
+
+                @DNA.state()
+                size = 0;
+
+                @DNA.behavior({ when: (host: TestElement) => host.open })
+                test = createBehavior(log, 'test');
+
+                render() {
+                    return <span>{this.size}</span>;
+                }
+
+                updatedCallback() {
+                    super.updatedCallback();
+                    log.push(`start ${this.textContent}`);
+                    this.size = this.open ? 1 : 0;
+                    log.push('end');
+                }
+            }
+
+            const element = new TestElement();
+            wrapper.append(element);
+            log.splice(0);
+            element.open = true;
+            expect(log).toEqual(['start 0', 'start 1', 'end', 'test:connect', 'end']);
+
+            log.splice(0);
+            element.open = false;
+            expect(log).toEqual(['start 1', 'start 0', 'end', 'test:disconnect', 'end']);
         });
 
         it('should be evaluated for the properties that do not render', () => {
