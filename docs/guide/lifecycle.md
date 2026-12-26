@@ -47,11 +47,15 @@ export class MyArticle extends Component {
 }
 ```
 
+The children are rendered and the [behaviors](./behaviors.md) are connected by `super.connectedCallback()`.
+
 ## `disconnectedCallback`
 
 From [MDN](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#Using_the_lifecycle_callbacks):
 
 > Invoked each time the custom element is disconnected from the document's DOM.
+
+The [behaviors](./behaviors.md) are disconnected and the rendered nodes are removed by `super.disconnectedCallback()`.
 
 ```ts
 import { Component, customElement } from '@chialab/dna';

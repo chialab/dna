@@ -59,6 +59,8 @@ type ReservedKeys =
     | 'dispatchAsyncEvent'
     | 'delegateEventListener'
     | 'undelegateEventListener'
+    | 'addBehavior'
+    | 'removeBehavior'
     | 'render'
     | 'forceUpdate'
     | 'collectUpdatesStart'

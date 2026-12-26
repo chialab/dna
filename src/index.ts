@@ -57,6 +57,7 @@ export type {
     TrackHTMLAttributes,
     VideoHTMLAttributes,
 } from './Attributes';
+export { type Behavior, type BehaviorOptions, behavior } from './behaviors';
 export type { ComponentConstructor, ComponentInstance } from './Component';
 export {
     Component,
@@ -70,6 +71,7 @@ export {
     customElement,
     define,
 } from './define';
+export { type Definition, getDefinition } from './definition';
 export { $await, $parse, $until } from './directives';
 export type { HTMLTagNameMap, SVGTagNameMap } from './Elements';
 export type {
