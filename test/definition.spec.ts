@@ -129,6 +129,17 @@ describe('Definition', () => {
         expect(() => element.observe('toString' as 'title', vi.fn())).toThrow('Missing property toString');
     });
 
+    it('should inherit the definition of the new prototype when the own one is deleted', () => {
+        const OldElement = DNA.define('test-definition-12', class extends DNA.Component {});
+        const NewElement = DNA.define('test-definition-13', class extends DNA.Component {});
+        const symbol = Object.getOwnPropertySymbols(OldElement.prototype).find(
+            (key) => Reflect.get(OldElement.prototype, key) === DNA.getDefinition(OldElement.prototype)
+        ) as symbol;
+        expect(Reflect.deleteProperty(OldElement.prototype, symbol)).toBe(true);
+        Object.setPrototypeOf(OldElement.prototype, NewElement.prototype);
+        expect(DNA.getDefinition(OldElement.prototype)).toBe(DNA.getDefinition(NewElement.prototype));
+    });
+
     it('should throw if the component has not been finalized', () => {
         class TestElement extends DNA.Component {}
         expect(() => DNA.getDefinition(TestElement.prototype)).toThrow('has not been finalized');

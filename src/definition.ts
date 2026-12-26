@@ -85,6 +85,8 @@ export const getMetadata = <T extends ComponentInstance, C extends ComponentCons
  */
 export const createDefinition = (prototype: object): void => {
     defineProperty(prototype, DEFINITION_SYMBOL, {
+        // hot module replacement deletes it from the prototypes of the replaced classes
+        configurable: true,
         value: plainObject<Definition>(),
     });
 };
