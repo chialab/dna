@@ -510,8 +510,8 @@ describe('Behaviors', () => {
         });
 
         it('should disconnect before the observers when a parent renders the property', () => {
-            define('test-behaviors-63', true).remove();
-            const update = (open: boolean) => DNA.render(DNA.h('test-behaviors-63', { open }), wrapper);
+            const element = define('test-behaviors-63', true);
+            const update = (open: boolean) => DNA.render(DNA.h(element, { open }), wrapper);
             update(true);
             expect(log.at(-1)).toBe('test:connect');
 
