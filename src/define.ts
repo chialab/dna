@@ -99,6 +99,7 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
     finalizeConstructor = true
 ) {
     const handled = new Set<string>();
+    const handledMetadata = new Set<object>();
     const Component = finalizeConstructor ? finalize(name, ctr, options) : ctr;
     const prototype = Component.prototype as T;
     let currentCtr = Component;
@@ -149,12 +150,19 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
             defineListener(prototype, event, selector, callback, options);
         }
 
-        for (const [event, selector, callback, options] of decoratedListeners(currentCtr)) {
-            defineListener(prototype, event, selector, callback, options);
-        }
+        // a finalized class has the same metadata object of the class it extends: its decorators must be handled once
+        const metadata = hasOwn.call(currentCtr, Symbol.metadata) ? currentCtr[Symbol.metadata] : null;
+        if (!metadata || !handledMetadata.has(metadata)) {
+            for (const [event, selector, callback, options] of decoratedListeners(currentCtr)) {
+                defineListener(prototype, event, selector, callback, options);
+            }
 
-        for (const [propertyKey, observer] of decoratedObservers(currentCtr)) {
-            defineObserver(prototype, propertyKey, observer);
+            for (const [propertyKey, observer] of decoratedObservers(currentCtr)) {
+                defineObserver(prototype, propertyKey, observer);
+            }
+        }
+        if (metadata) {
+            handledMetadata.add(metadata);
         }
 
         defineBehaviors(prototype, currentCtr);
