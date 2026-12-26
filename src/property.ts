@@ -240,8 +240,11 @@ export type Property<T extends ComponentInstance, P extends keyof T> = PropertyD
  * @returns A list of property descriptors.
  * @throws If the component has not been finalized.
  */
-export const getProperties = <T extends ComponentInstance>(prototype: T): PropertiesOf<T> =>
-    getDefinition(prototype).properties;
+export const getProperties = <T extends ComponentInstance>(prototype: T): PropertiesOf<T> => {
+    const definition = getDefinition(prototype);
+    definition.properties ??= {} as PropertiesOf<T>;
+    return definition.properties;
+};
 
 /**
  * Retrieve property declaration.
@@ -256,7 +259,7 @@ export const getProperty = <T extends ComponentInstance, P extends keyof T>(
     propertyKey: P,
     failIfMissing = false
 ) => {
-    const property = getProperties(prototype)[propertyKey];
+    const property = getDefinition(prototype).properties?.[propertyKey];
     if (failIfMissing && !property) {
         throw new Error(`Missing property ${String(propertyKey)}`);
     }
@@ -494,7 +497,10 @@ export const getPropertyForAttribute = <T extends ComponentInstance>(
     prototype: T,
     attributeName: string
 ): PropertiesOf<T>[keyof T] | null => {
-    const properties = getProperties(prototype);
+    const { properties } = getDefinition(prototype);
+    if (!properties) {
+        return null;
+    }
     for (const propertyKey in properties) {
         const property = properties[propertyKey as keyof T];
         if (property.attribute === attributeName) {
@@ -613,8 +619,11 @@ export function* decoratedObservers<T extends ComponentInstance, C extends Compo
  * @returns The map of observers.
  * @throws If the component has not been finalized.
  */
-export const getObservers = <T extends ComponentInstance>(prototype: T): ObserversOf<T> =>
-    getDefinition(prototype).observers;
+export const getObservers = <T extends ComponentInstance>(prototype: T): ObserversOf<T> => {
+    const definition = getDefinition(prototype);
+    definition.observers ??= {} as ObserversOf<T>;
+    return definition.observers;
+};
 
 /**
  * Define an observer for a property.

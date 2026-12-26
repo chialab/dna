@@ -205,14 +205,6 @@ export const defineBehaviors = <T extends ComponentInstance, C extends Component
 };
 
 /**
- * Get the declared behaviors of a component, in order of connection.
- * @param element The component instance.
- * @returns The map of the options by property key, if any.
- */
-export const getBehaviors = (element: ComponentInstance): Map<PropertyKey, BehaviorOptions> | undefined =>
-    getDefinition(element).behaviors;
-
-/**
  * Add behavior metadata to a context.
  * @param key The decorator symbol context.
  * @param propertyKey The name of the field.

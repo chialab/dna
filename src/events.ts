@@ -354,8 +354,11 @@ export const dispatchAsyncEvent = async (
  * @returns A list of listeners.
  * @throws If the component has not been finalized.
  */
-export const getListeners = <T extends ComponentInstance>(prototype: T): Listener[] =>
-    getDefinition(prototype).listeners;
+export const getListeners = <T extends ComponentInstance>(prototype: T): Listener[] => {
+    const definition = getDefinition(prototype);
+    definition.listeners ??= [];
+    return definition.listeners;
+};
 
 /**
  * Add an event listener to the prototype.

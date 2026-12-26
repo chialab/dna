@@ -28,11 +28,12 @@ export interface Metadata {
 
 /**
  * What a component sets up in its instances, collected from its class and from the base ones.
+ * Every collection is created when something is added to it.
  */
 export interface Definition<T extends ComponentInstance = ComponentInstance> {
-    properties: PropertiesOf<T>;
-    observers: ObserversOf<T>;
-    listeners: Listener[];
+    properties?: PropertiesOf<T>;
+    observers?: ObserversOf<T>;
+    listeners?: Listener[];
     behaviors?: Map<PropertyKey, BehaviorOptions>;
 }
 
@@ -72,11 +73,7 @@ export const getMetadata = <T extends ComponentInstance, C extends ComponentCons
  */
 export const createDefinition = (prototype: object): void => {
     defineProperty(prototype, DEFINITION_SYMBOL, {
-        value: {
-            properties: {} as Definition['properties'],
-            observers: {} as Definition['observers'],
-            listeners: [],
-        } satisfies Definition,
+        value: {} satisfies Definition,
     });
 };
 

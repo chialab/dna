@@ -48,6 +48,19 @@ describe('Definition', () => {
         expect(DNA.getListeners(new BaseElement())).toBe(DNA.getListeners(BaseElement.prototype));
     });
 
+    it('should use what is added to an empty definition', () => {
+        const TestElement = DNA.define('test-definition-9', class extends DNA.Component {});
+        expect(TestElement.observedAttributes).toEqual([]);
+        expect(DNA.getProperty(new TestElement(), 'title')).toBeUndefined();
+
+        const listener = vi.fn();
+        DNA.getListeners(TestElement.prototype).push(['click', null, listener]);
+        const element = new TestElement();
+        element.click();
+        expect(listener).toHaveBeenCalledOnce();
+        expect(DNA.getListeners(TestElement.prototype)).toHaveLength(1);
+    });
+
     it('should read only the metadata of the class with standard decorators', () => {
         const baseMetadata: DecoratorMetadataObject = {};
         const metadata: DecoratorMetadataObject = Object.create(baseMetadata);

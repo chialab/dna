@@ -4,17 +4,16 @@ import {
     bindBehavior,
     connectBehaviors,
     disconnectBehaviors,
-    getBehaviors,
     unbindBehavior,
     updateBehaviors,
 } from './behaviors';
+import { getDefinition } from './definition';
 import * as Elements from './Elements';
 import {
     type DelegatedEventCallback,
     delegateEventListener,
     dispatchAsyncEvent,
     dispatchEvent,
-    getListeners,
     type ListenerConfig,
     undelegateEventListener,
 } from './events';
@@ -25,8 +24,6 @@ import { afterHydration } from './hydration';
 import type { Template } from './JSX';
 import {
     addObserver,
-    getObservers,
-    getProperties,
     getProperty,
     getPropertyForAttribute,
     type PropertyConfig,
@@ -114,8 +111,11 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          * @returns The list of attributes to observe.
          */
         static get observedAttributes(): string[] {
-            const propertiesDescriptor = getProperties(this.prototype as ComponentInstance);
+            const { properties: propertiesDescriptor } = getDefinition(this.prototype as ComponentInstance);
             const attributes: string[] = [];
+            if (!propertiesDescriptor) {
+                return attributes;
+            }
             for (const key in propertiesDescriptor) {
                 const prop = propertiesDescriptor[key as keyof typeof propertiesDescriptor];
                 if (prop?.attribute && !prop.state) {
@@ -298,15 +298,19 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
                 throw new Error('The component has already been initialized');
             }
 
+            const {
+                listeners: computedListeners,
+                observers: computedObservers,
+                properties: computedProperties,
+                behaviors: computedBehaviors,
+            } = getDefinition(this);
+
             // setup listeners
-            const computedListeners = getListeners(this);
-            for (let i = 0, len = computedListeners.length; i < len; i++) {
-                const [event, selector, callback, options] = computedListeners[i];
+            computedListeners?.forEach(([event, selector, callback, options]) => {
                 this.delegateEventListener(event, selector, callback.bind(this), options);
-            }
+            });
 
             // setup observers
-            const computedObservers = getObservers(this);
             for (const propertyKey in computedObservers) {
                 const observers = computedObservers[propertyKey];
                 for (const observer of observers) {
@@ -315,7 +319,6 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             }
 
             // setup properties
-            const computedProperties = getProperties(this);
             for (const propertyKey in computedProperties) {
                 delete this[propertyKey];
                 const property = computedProperties[propertyKey];
@@ -336,7 +339,7 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             this._initialProps = undefined;
 
             // setup behaviors
-            getBehaviors(this)?.forEach((options, propertyKey) => {
+            computedBehaviors?.forEach((options, propertyKey) => {
                 this.addBehavior(this[propertyKey as keyof this] as Behavior, options);
             });
         }
