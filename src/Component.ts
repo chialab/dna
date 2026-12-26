@@ -268,10 +268,15 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             } else {
                 element = this;
             }
-            element._initialProps = Object.getOwnPropertyNames(element).reduce((acc, key) => {
-                acc[key as Extract<keyof this, string>] = element[key as Extract<keyof this, string>];
-                return acc;
-            }, plainObject<Record<Extract<keyof this, string>, this[Extract<keyof this, string>]>>());
+            // keep the values set before the upgrade, that are assigned on initialization
+            const { properties } = getDefinition(element);
+            for (const key in properties) {
+                if (hasOwn.call(element, key)) {
+                    element._initialProps ??=
+                        plainObject<Record<Extract<keyof this, string>, this[Extract<keyof this, string>]>>();
+                    element._initialProps[key] = element[key];
+                }
+            }
 
             const realm = new Realm(element);
             defineProperty(element, 'realm', {
