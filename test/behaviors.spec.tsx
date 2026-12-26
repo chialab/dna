@@ -450,6 +450,120 @@ describe('Behaviors', () => {
         });
     });
 
+    describe('eager', () => {
+        const define = (name: string, eager: boolean | undefined) => {
+            @DNA.customElement(name)
+            class TestElement extends DNA.Component {
+                @DNA.property({ type: Boolean, event: 'openchange' })
+                open = false;
+
+                @DNA.property({ type: Boolean })
+                disabled = false;
+
+                @DNA.behavior({ when: (host: TestElement) => host.open && !host.disabled, eager })
+                test = createBehavior(log, 'test');
+
+                @DNA.observe('open')
+                onOpenChange() {
+                    log.push('observer');
+                }
+
+                render() {
+                    log.push('render');
+                    return null;
+                }
+            }
+
+            const element = new TestElement();
+            element.addEventListener('openchange', () => log.push('event'));
+            wrapper.append(element);
+            log.length = 0;
+            return element;
+        };
+
+        it('should disconnect before the observers and connect after the render', () => {
+            const element = define('test-behaviors-60', true);
+            element.open = true;
+            expect(log).toEqual(['observer', 'event', 'render', 'test:connect']);
+
+            log.length = 0;
+            element.open = false;
+            expect(log).toEqual(['test:disconnect', 'observer', 'event', 'render']);
+        });
+
+        it('should disconnect after the render without the option', () => {
+            const element = define('test-behaviors-61', undefined);
+            element.open = true;
+            log.length = 0;
+            element.open = false;
+            expect(log).toEqual(['observer', 'event', 'render', 'test:disconnect']);
+        });
+
+        it('should disconnect before the observers while the changes are collected', () => {
+            const element = define('test-behaviors-62', true);
+            element.assign({ open: true, disabled: false });
+            expect(log).toEqual(['observer', 'event', 'render', 'test:connect']);
+
+            log.length = 0;
+            element.assign({ open: false, disabled: true });
+            expect(log).toEqual(['test:disconnect', 'observer', 'event', 'render']);
+        });
+
+        it('should disconnect before the observers when a parent renders the property', () => {
+            define('test-behaviors-63', true).remove();
+            const update = (open: boolean) => DNA.render(DNA.h('test-behaviors-63', { open }), wrapper);
+            update(true);
+            expect(log.at(-1)).toBe('test:connect');
+
+            log.length = 0;
+            update(false);
+            expect(log.slice(0, 2)).toEqual(['test:disconnect', 'observer']);
+        });
+
+        it('should connect again if the condition is false only for a part of the changes', () => {
+            const element = define('test-behaviors-64', true);
+            element.open = true;
+            log.length = 0;
+            element.collectUpdatesStart();
+            element.disabled = true;
+            element.disabled = false;
+            expect(log).toEqual(['test:disconnect']);
+            element.collectUpdatesEnd();
+            expect(log).toEqual(['test:disconnect', 'render', 'test:connect']);
+        });
+
+        it('should follow the state changed while the component is disconnected from the page', () => {
+            @DNA.customElement('test-behaviors-65')
+            class TestElement extends DNA.Component {
+                @DNA.state({ type: Boolean, update: false })
+                protected settled = true;
+
+                @DNA.behavior({ when: (host: TestElement) => host.settled, eager: true })
+                test = createBehavior(log, 'test');
+
+                disconnectedCallback() {
+                    this.settled = false;
+                    log.push('close');
+                    super.disconnectedCallback();
+                }
+            }
+
+            const element = new TestElement();
+            wrapper.append(element);
+            element.remove();
+            expect(log).toEqual(['test:connect', 'test:disconnect', 'close']);
+        });
+
+        it('should work with addBehavior', () => {
+            const element = define('test-behaviors-66', undefined);
+            element.addBehavior(createBehavior(log, 'added'), { when: (host) => host.open, eager: true });
+            element.open = true;
+            log.length = 0;
+            element.open = false;
+            expect(log).toEqual(['added:disconnect', 'observer', 'event', 'render', 'test:disconnect']);
+        });
+    });
+
     describe('#addBehavior', () => {
         it('should bind the behavior of a field without decorators', () => {
             const TestElement = DNA.define(

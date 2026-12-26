@@ -137,7 +137,22 @@ outsideClick = outsideClickBehavior(this, { ... });
 
 The condition is evaluated when the component is connected, after every change of a property or of a state, also with `update: false`, and after every render, so `requestUpdate` works for the values that are not reactive. The observers have already run, and the view is up to date. Changes made together with `assign`, or while the component is rendering, evaluate it once, at the end.
 
-It must be fast and without side effects. As with observers, a behavior that changes the state its own condition depends on can start an infinite loop.
+### Disconnect before the observers
+
+With the `eager` option the behavior is disconnected as soon as a change makes the condition false, **before** the observers and the events of that property, also in the middle of an `assign` or of a render:
+
+```ts
+@behavior({ when: (host: Dialog) => host.open, eager: true })
+focusTrap = focusTrapBehavior(this, { ... });
+```
+
+Use it when who reacts to the change needs the behavior to be already stopped. Here the focus trap gives the focus back before the dialog dispatches its `close` event, so a listener can move the focus elsewhere.
+
+Only the disconnection is brought forward: the behavior is always connected at the end of the update, when the view is up to date. If the condition is false only for a part of an `assign`, the behavior is disconnected and connected again.
+
+### Write a condition
+
+The condition must be fast and without side effects. As with observers, a behavior that changes the state its own condition depends on can start an infinite loop.
 
 ::: tip
 
@@ -149,7 +164,7 @@ When a behavior is disconnected during an interaction, such as a drag, it should
 
 - Behaviors are connected by `super.connectedCallback()`, **after the first render** and its `updatedCallback`, so they can find the rendered nodes. During the hydration, they wait for its end like the render.
 - The behaviors of the base class are connected first, then the ones of the derived class, in order of declaration. Those added with `addBehavior` keep the order of the calls.
-- When a condition changes, they are connected and disconnected after the render and its `updatedCallback` too. If `updatedCallback` changes the state, this happens at once for that change, before the rest of the callback runs: change the state last.
+- When a condition changes, they are connected and disconnected after the render and its `updatedCallback` too, except for the disconnection of the `eager` ones. If `updatedCallback` changes the state, this happens at once for that change, before the rest of the callback runs: change the state last.
 - They are disconnected by `super.disconnectedCallback()`, in the **reverse** order and before the rendered nodes are removed.
 - When the component is moved in the page, they are disconnected and connected again.
 
