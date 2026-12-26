@@ -1,5 +1,33 @@
 ## [3.17.1](https://github.com/chialab/dna/compare/v3.17.0...v3.17.1) (2022-05-24)
 
+## 4.13.0
+
+### Minor Changes
+
+- 4083d22: Add behaviors: objects with the `connect` and `disconnect` methods that DNA binds to the lifecycle of a component. Before, a component had to connect and disconnect them by hand in `connectedCallback` and `disconnectedCallback`.
+  
+  - The `@behavior()` decorator binds the behavior of a field: it is connected after the first render, each time the component is connected, and disconnected with it, before the rendered nodes are removed.
+  - `@behavior({ when: (host) => host.open })` keeps it connected only while the condition is true. The condition is evaluated again after every change of the component.
+  - The `addBehavior(behavior, options)` and `removeBehavior(behavior)` methods of components do the same without decorators, at any time.
+  - The `Behavior` and `BehaviorOptions` types describe the contract, which does not depend on DNA.
+  
+  A component that already defines a method named `addBehavior` or `removeBehavior` overrides the new ones.
+- 4083d22: Add `getDefinition(prototype)`, which returns what a component sets up in its instances: `properties`, `observers`, `listeners` and `behaviors`. A collection is missing if the component does not declare anything for it. The `Definition` type describes it.
+  
+  `getProperties`, `getObservers` and `getListeners` are deprecated: use the collections of `getDefinition` instead. They still work, but they create the collection if it is missing.
+  
+  These getters used to share their collections among the classes with the same `is`. Now every class has its own, created when it is finalized by `define`, `@customElement` or `customElements.define`: before that, or on a class that only declares `is`, they throw `Component has not been finalized`. Hot module replacement needs a version of `@chialab/hmr-dna` later than 4.1.0.
+  
+  The collections of properties and observers do not inherit from `Object.prototype` anymore, so `getProperty(element, 'constructor')` is `undefined`.
+- ad4bb23: Keep the initial value of the properties declared with native class fields, such as `@property() value = 1` with standard decorators, or `value = 1` with the static `properties` getter. Before, the property was `undefined` until the first assignment, unless the code was compiled with `useDefineForClassFields: false`.
+  
+  The value of a class field, or the one assigned in the constructor, now takes precedence over the `defaultValue` of the property. Before, `defaultValue` replaced it. A derived class can change the default value by declaring the field again. Components that set both with different values start from the one of the field.
+
+### Patch Changes
+
+- a39bff2: Handle the changes of the fields declared with the `accessor` keyword and the standard `@property` and `@state` decorators. Before, their value changed without rendering the component, invoking the observers, dispatching the event, reflecting the attribute and checking the type. Now they work like the other properties. Properties with custom `get` and `set` methods do not change.
+- 7584b5b: Set up the `@listen` and `@observe` methods once when a class with standard decorators is registered with `define`. Before, they were invoked twice for every event and every change, in the component and in the ones that extend it. Components registered with `@customElement` were not affected.
+
 ## 4.12.0
 
 ### Minor Changes
