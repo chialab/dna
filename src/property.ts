@@ -1,4 +1,4 @@
-import { updateBehaviors } from './behaviors';
+import { releaseBehaviors, updateBehaviors } from './behaviors';
 import {
     type ComponentConstructor,
     type ComponentInstance,
@@ -463,6 +463,9 @@ const createPropertyDescriptor = <T extends ComponentInstance, P extends keyof T
             } else {
                 this.propertyChangedCallback(name, oldValue, computedNewValue);
             }
+
+            // also while collecting updates: the observers must find the eager behaviors already disconnected
+            releaseBehaviors(this);
 
             const observers = getPropertyObservers(this as T, name);
             if (observers) {

@@ -31,6 +31,11 @@ export interface BehaviorOptions<T extends ComponentInstance = any> {
      * @returns A truthy value if the behavior should be connected.
      */
     when?(host: T): unknown;
+    /**
+     * Disconnect the behavior as soon as a change makes the condition false, before the observers and the events of
+     * the property, instead of at the end of the update. It is always connected at the end of the update.
+     */
+    eager?: boolean;
 }
 
 /**
@@ -126,6 +131,25 @@ export const updateBehaviors = (element: ComponentInstance): void => {
         if (state.ready && bindings.includes(binding)) {
             const { when } = binding.options;
             toggle(binding, !when || !!when.call(element, element));
+        }
+    });
+};
+
+/**
+ * Disconnect the eager behaviors of a connected component whose condition is no longer true.
+ * @param element The component instance.
+ */
+export const releaseBehaviors = (element: ComponentInstance): void => {
+    const state = (element as ComponentInstance & { [BEHAVIORS_SYMBOL]?: BehaviorsState })[BEHAVIORS_SYMBOL];
+    const bindings = state?.bindings?.filter((binding) => binding.active && binding.options.eager);
+    if (!state?.ready || !bindings?.length) {
+        return;
+    }
+    forEachBinding(bindings, (binding) => {
+        const { when } = binding.options;
+        // a previous behavior may have disconnected this one, with the component or alone
+        if (binding.active && when && !when.call(element, element)) {
+            toggle(binding, false);
         }
     });
 };
