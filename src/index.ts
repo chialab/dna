@@ -71,6 +71,7 @@ export {
     customElement,
     define,
 } from './define';
+export { type Definition, getDefinition } from './definition';
 export { $await, $parse, $until } from './directives';
 export type { HTMLTagNameMap, SVGTagNameMap } from './Elements';
 export type {

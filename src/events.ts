@@ -1,7 +1,7 @@
 import type { ComponentConstructor, ComponentInstance } from './Component';
 import { ensureMetadata, getDefinition, getMetadata } from './definition';
 import { HTMLElement } from './Elements';
-import { type ClassElement, type Constructor, getOwnPropertyDescriptor, isElement } from './helpers';
+import { type ClassElement, type Constructor, getOwnPropertyDescriptor, isElement, plainObject } from './helpers';
 
 /**
  * A Symbol which contains all Node delegation.
@@ -128,7 +128,7 @@ export const delegateEventListener = (
     assertEventCallback(callback);
 
     // get all delegations
-    const delegations = delegatedElement[EVENT_CALLBACKS_SYMBOL] || {};
+    const delegations = delegatedElement[EVENT_CALLBACKS_SYMBOL] || plainObject<Record<string, DelegationList>>();
     delegatedElement[EVENT_CALLBACKS_SYMBOL] = delegations;
     // initialize the delegation list
     const callbacks: DelegationList = delegations[eventName] || [[], null];
@@ -350,6 +350,7 @@ export const dispatchAsyncEvent = async (
 /**
  * Retrieve all listeners descriptors.
  * The returned list is the one used to set up the listeners of new instances.
+ * @deprecated Use `getDefinition(prototype).listeners` instead.
  * @param prototype The component prototype.
  * @returns A list of listeners.
  * @throws If the component has not been finalized.
@@ -375,7 +376,9 @@ export const defineListener = <T extends ComponentInstance>(
     callback: DelegatedEventCallback,
     options: AddEventListenerOptions = {}
 ): void => {
-    getListeners(prototype).push([eventName, selector, callback, options]);
+    const definition = getDefinition(prototype);
+    definition.listeners ??= [];
+    definition.listeners.push([eventName, selector, callback, options]);
 };
 
 /**

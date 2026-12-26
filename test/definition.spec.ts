@@ -29,36 +29,38 @@ describe('Definition', () => {
         const DerivedElement = DNA.define('test-definition-1', Derived);
         const BaseElement = DNA.define('test-definition-2', Base);
 
-        expect(Object.keys(DNA.getProperties(DerivedElement.prototype))).toEqual(['second', 'first']);
-        expect(Object.keys(DNA.getProperties(BaseElement.prototype))).toEqual(['first']);
-        expect(Object.keys(DNA.getObservers(DerivedElement.prototype))).toEqual(['second', 'first']);
-        expect(Object.keys(DNA.getObservers(BaseElement.prototype))).toEqual(['first']);
-        expect(DNA.getListeners(DerivedElement.prototype).map(([event]) => event)).toEqual(['focus', 'click']);
-        expect(DNA.getListeners(BaseElement.prototype).map(([event]) => event)).toEqual(['click']);
+        expect(Object.keys(DNA.getDefinition(DerivedElement.prototype).properties ?? {})).toEqual(['second', 'first']);
+        expect(Object.keys(DNA.getDefinition(BaseElement.prototype).properties ?? {})).toEqual(['first']);
+        expect(Object.keys(DNA.getDefinition(DerivedElement.prototype).observers ?? {})).toEqual(['second', 'first']);
+        expect(Object.keys(DNA.getDefinition(BaseElement.prototype).observers ?? {})).toEqual(['first']);
+        expect(DNA.getDefinition(DerivedElement.prototype).listeners?.map(([event]) => event)).toEqual([
+            'focus',
+            'click',
+        ]);
+        expect(DNA.getDefinition(BaseElement.prototype).listeners?.map(([event]) => event)).toEqual(['click']);
     });
 
     it('should not share the definition of a defined base component', () => {
         const BaseElement = DNA.define('test-definition-3', class extends DNA.Component {});
         const DerivedElement = DNA.define('test-definition-4', class extends BaseElement {});
-        DNA.getListeners(BaseElement.prototype).push(['click', null, vi.fn()]);
+        DNA.getDefinition(BaseElement.prototype).listeners = [['click', null, vi.fn()]];
         DNA.defineProperty(BaseElement.prototype, 'title', {});
 
-        expect(DNA.getListeners(DerivedElement.prototype)).toEqual([]);
-        expect(DNA.getProperties(DerivedElement.prototype)).toEqual({});
-        expect(DNA.getListeners(new BaseElement())).toBe(DNA.getListeners(BaseElement.prototype));
+        expect(DNA.getDefinition(DerivedElement.prototype)).toEqual({});
+        expect(DNA.getDefinition(new BaseElement())).toBe(DNA.getDefinition(BaseElement.prototype));
     });
 
     it('should use what is added to an empty definition', () => {
         const TestElement = DNA.define('test-definition-9', class extends DNA.Component {});
         expect(TestElement.observedAttributes).toEqual([]);
         expect(DNA.getProperty(new TestElement(), 'title')).toBeUndefined();
+        expect(DNA.getDefinition(TestElement.prototype)).toEqual({});
 
         const listener = vi.fn();
-        DNA.getListeners(TestElement.prototype).push(['click', null, listener]);
+        DNA.getDefinition(TestElement.prototype).listeners = [['click', null, listener]];
         const element = new TestElement();
         element.click();
         expect(listener).toHaveBeenCalledOnce();
-        expect(DNA.getListeners(TestElement.prototype)).toHaveLength(1);
     });
 
     it('should read only the metadata of the class with standard decorators', () => {
@@ -75,8 +77,8 @@ describe('Definition', () => {
 
         const DerivedElement = DNA.define('test-definition-5', Derived);
         const BaseElement = DNA.define('test-definition-6', Base);
-        expect(Object.keys(DNA.getProperties(DerivedElement.prototype))).toEqual(['second', 'first']);
-        expect(Object.keys(DNA.getProperties(BaseElement.prototype))).toEqual(['first']);
+        expect(Object.keys(DNA.getDefinition(DerivedElement.prototype).properties ?? {})).toEqual(['second', 'first']);
+        expect(Object.keys(DNA.getDefinition(BaseElement.prototype).properties ?? {})).toEqual(['first']);
     });
 
     it('should support classes without metadata', () => {
@@ -107,8 +109,29 @@ describe('Definition', () => {
         expect(observer).toHaveBeenCalledOnce();
     });
 
+    it('should return the collections of the definition with the deprecated getters', () => {
+        const TestElement = DNA.define('test-definition-10', class extends DNA.Component {});
+        const definition = DNA.getDefinition(TestElement.prototype);
+        const listener = vi.fn();
+        DNA.getListeners(TestElement.prototype).push(['click', null, listener]);
+        expect(DNA.getListeners(TestElement.prototype)).toBe(definition.listeners);
+        expect(DNA.getProperties(TestElement.prototype)).toBe(definition.properties);
+        expect(DNA.getObservers(TestElement.prototype)).toBe(definition.observers);
+        new TestElement().click();
+        expect(listener).toHaveBeenCalledOnce();
+    });
+
+    it('should not find the members of `Object.prototype` among the properties', () => {
+        const TestElement = DNA.define('test-definition-11', class extends DNA.Component {});
+        DNA.defineProperty(TestElement.prototype, 'title', {});
+        const element = new TestElement();
+        expect(DNA.getProperty(element, 'constructor' as 'title')).toBeUndefined();
+        expect(() => element.observe('toString' as 'title', vi.fn())).toThrow('Missing property toString');
+    });
+
     it('should throw if the component has not been finalized', () => {
         class TestElement extends DNA.Component {}
+        expect(() => DNA.getDefinition(TestElement.prototype)).toThrow('has not been finalized');
         expect(() => DNA.getProperties(TestElement.prototype)).toThrow('has not been finalized');
         expect(() => DNA.getObservers(TestElement.prototype)).toThrow('has not been finalized');
         expect(() => DNA.getListeners(TestElement.prototype)).toThrow('has not been finalized');

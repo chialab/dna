@@ -9,6 +9,7 @@ import {
     getPrototypeOf,
     hasOwn,
     isArray,
+    plainObject,
 } from './helpers';
 
 /**
@@ -236,13 +237,14 @@ export type Property<T extends ComponentInstance, P extends keyof T> = PropertyD
 
 /**
  * Retrieve all properties descriptors.
+ * @deprecated Use `getDefinition(prototype).properties` instead.
  * @param prototype The component prototype.
  * @returns A list of property descriptors.
  * @throws If the component has not been finalized.
  */
 export const getProperties = <T extends ComponentInstance>(prototype: T): PropertiesOf<T> => {
     const definition = getDefinition(prototype);
-    definition.properties ??= {} as PropertiesOf<T>;
+    definition.properties ??= plainObject<PropertiesOf<T>>();
     return definition.properties;
 };
 
@@ -433,8 +435,10 @@ const createPropertyDescriptor = <T extends ComponentInstance, P extends keyof T
             }
 
             const observers = getPropertyObservers(this as T, name);
-            for (let i = 0, len = observers.length; i < len; i++) {
-                observers[i].call(this, oldValue, computedNewValue, name as string);
+            if (observers) {
+                for (let i = 0, len = observers.length; i < len; i++) {
+                    observers[i].call(this, oldValue, computedNewValue, name as string);
+                }
             }
 
             if (event) {
@@ -472,8 +476,9 @@ export const defineProperty = <T extends ComponentInstance, P extends keyof T>(
     isStatic = false
 ): PropertyDescriptor => {
     const property = createProperty(propertyKey, declaration, symbolKey, isStatic);
-    const properties = getProperties(prototype);
-    properties[propertyKey] = property;
+    const definition = getDefinition(prototype);
+    definition.properties ??= plainObject<PropertiesOf<T>>();
+    definition.properties[propertyKey] = property;
     const finalDescriptor = createPropertyDescriptor(property);
     _defineProperty(prototype, propertyKey, finalDescriptor);
 
@@ -615,13 +620,14 @@ export function* decoratedObservers<T extends ComponentInstance, C extends Compo
 /**
  * Get component properties observers.
  * The returned map is the one used to set up the observers of new instances.
+ * @deprecated Use `getDefinition(prototype).observers` instead.
  * @param prototype The component prototype.
  * @returns The map of observers.
  * @throws If the component has not been finalized.
  */
 export const getObservers = <T extends ComponentInstance>(prototype: T): ObserversOf<T> => {
     const definition = getDefinition(prototype);
-    definition.observers ??= {} as ObserversOf<T>;
+    definition.observers ??= plainObject<ObserversOf<T>>();
     return definition.observers;
 };
 
@@ -636,47 +642,41 @@ export const defineObserver = <T extends ComponentInstance, P extends keyof T>(
     propertyKey: P,
     observer: PropertyObserver<T[P]>
 ): void => {
-    const observers = getObservers(element);
-    if (!observers[propertyKey]) {
-        observers[propertyKey] = [];
-    }
-    observers[propertyKey].push(observer);
+    const definition = getDefinition(element);
+    definition.observers ??= plainObject<ObserversOf<T>>();
+    definition.observers[propertyKey] ??= [];
+    definition.observers[propertyKey].push(observer);
 };
 
 /**
  * Get observers for an element property.
  * @param element The node.
  * @param propertyName The name of the property.
- * @returns A list of observers.
- * @throws If the property is not defined.
+ * @returns A list of observers, if any has been added.
  */
 const getPropertyObservers = <T extends ComponentInstance, P extends keyof T>(
     element: T,
     propertyName: P
-): ObserversOf<T>[P] => {
-    getProperty(element, propertyName, true);
-
-    const target = element as T & { [OBSERVERS_SYMBOL]?: ObserversOf<T> };
-    const observers = target[OBSERVERS_SYMBOL] ?? ({} as ObserversOf<T>);
-    target[OBSERVERS_SYMBOL] = observers;
-    if (!observers[propertyName]) {
-        observers[propertyName] = [];
-    }
-    return observers[propertyName];
-};
+): ObserversOf<T>[P] | undefined =>
+    (element as T & { [OBSERVERS_SYMBOL]?: ObserversOf<T> })[OBSERVERS_SYMBOL]?.[propertyName];
 
 /**
  * Add an observer for a property.
  * @param element The node context.
  * @param propertyName The name of the property to watch.
  * @param observer The observer function to add.
+ * @throws If the property is not defined.
  */
 export const addObserver = <T extends ComponentInstance, P extends keyof T>(
     element: T,
     propertyName: P,
     observer: PropertyObserver<T[P]>
 ): void => {
-    getPropertyObservers(element, propertyName).push(observer);
+    getProperty(element, propertyName, true);
+    const target = element as T & { [OBSERVERS_SYMBOL]?: ObserversOf<T> };
+    target[OBSERVERS_SYMBOL] ??= plainObject<ObserversOf<T>>();
+    target[OBSERVERS_SYMBOL][propertyName] ??= [];
+    target[OBSERVERS_SYMBOL][propertyName].push(observer);
 };
 
 /**
@@ -684,16 +684,18 @@ export const addObserver = <T extends ComponentInstance, P extends keyof T>(
  * @param element The node context.
  * @param propertyName The name of the watched property.
  * @param observer The observer function to remove.
+ * @throws If the property is not defined.
  */
 export const removeObserver = <T extends ComponentInstance, P extends keyof T>(
     element: T,
     propertyName: P,
     observer: PropertyObserver<T[P]>
 ): void => {
+    getProperty(element, propertyName, true);
     const observers = getPropertyObservers(element, propertyName);
-    const io = observers.indexOf(observer);
+    const io = observers?.indexOf(observer) ?? -1;
     if (io !== -1) {
-        observers.splice(io, 1);
+        observers?.splice(io, 1);
     }
 };
 

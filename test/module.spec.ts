@@ -31,6 +31,7 @@ describe(
             [DNA.dispatchEvent, 'dispatchEvent', 'function'],
             [DNA.dispatchAsyncEvent, 'dispatchAsyncEvent', 'function'],
             [DNA.defineProperty, 'defineProperty', 'function'],
+            [DNA.getDefinition, 'getDefinition', 'function'],
             [DNA.getProperty, 'getProperty', 'function'],
             [DNA.getProperties, 'getProperties', 'function'],
             [DNA.getListeners, 'getListeners', 'function'],

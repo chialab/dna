@@ -19,7 +19,7 @@ import {
 } from './events';
 import { uniqueId } from './factories';
 import type { HTML as HTMLNamespace } from './HTML';
-import { type Constructor, defineProperty, setPrototypeOf } from './helpers';
+import { type Constructor, defineProperty, plainObject, setPrototypeOf } from './helpers';
 import { afterHydration } from './hydration';
 import type { Template } from './JSX';
 import {
@@ -268,13 +268,10 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             } else {
                 element = this;
             }
-            element._initialProps = Object.getOwnPropertyNames(element).reduce(
-                (acc, key) => {
-                    acc[key as Extract<keyof this, string>] = element[key as Extract<keyof this, string>];
-                    return acc;
-                },
-                {} as Record<Extract<keyof this, string>, this[Extract<keyof this, string>]>
-            );
+            element._initialProps = Object.getOwnPropertyNames(element).reduce((acc, key) => {
+                acc[key as Extract<keyof this, string>] = element[key as Extract<keyof this, string>];
+                return acc;
+            }, plainObject<Record<Extract<keyof this, string>, this[Extract<keyof this, string>]>>());
 
             const realm = new Realm(element);
             defineProperty(element, 'realm', {

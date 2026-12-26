@@ -1,7 +1,7 @@
 import type { BehaviorOptions } from './behaviors';
 import type { ComponentConstructor, ComponentInstance } from './Component';
 import type { Listener } from './events';
-import { defineProperty, hasOwn } from './helpers';
+import { defineProperty, hasOwn, plainObject } from './helpers';
 import type { ObserversOf, PropertiesOf, PropertyDeclaration, PropertyObserver } from './property';
 
 /**
@@ -31,9 +31,21 @@ export interface Metadata {
  * Every collection is created when something is added to it.
  */
 export interface Definition<T extends ComponentInstance = ComponentInstance> {
+    /**
+     * The properties, by name.
+     */
     properties?: PropertiesOf<T>;
+    /**
+     * The observers of the properties, by property name.
+     */
     observers?: ObserversOf<T>;
+    /**
+     * The delegated event listeners.
+     */
     listeners?: Listener[];
+    /**
+     * The options of the decorated behaviors by field name, in order of connection.
+     */
     behaviors?: Map<PropertyKey, BehaviorOptions>;
 }
 
@@ -46,7 +58,7 @@ export const ensureMetadata = (target: object): Metadata => {
     // both the prototypes and the metadata objects inherit from the ones of the base class
     if (!hasOwn.call(target, METADATA_SYMBOL)) {
         defineProperty(target, METADATA_SYMBOL, {
-            value: {} satisfies Metadata,
+            value: plainObject<Metadata>(),
         });
     }
     return (target as { [METADATA_SYMBOL]: Metadata })[METADATA_SYMBOL];
@@ -73,12 +85,13 @@ export const getMetadata = <T extends ComponentInstance, C extends ComponentCons
  */
 export const createDefinition = (prototype: object): void => {
     defineProperty(prototype, DEFINITION_SYMBOL, {
-        value: {} satisfies Definition,
+        value: plainObject<Definition>(),
     });
 };
 
 /**
  * Get the definition of a component.
+ * It is the one used to set up new instances: a collection is missing if the component does not declare anything for it.
  * @param prototype The component prototype, or an instance.
  * @returns The definition of the component.
  * @throws If the component has not been finalized.
