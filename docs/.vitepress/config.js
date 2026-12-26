@@ -93,6 +93,10 @@ export default defineConfig({
                         link: '/guide/events',
                     },
                     {
+                        text: 'Behaviors',
+                        link: '/guide/behaviors',
+                    },
+                    {
                         text: 'Rendering',
                         link: '/guide/rendering',
                     },

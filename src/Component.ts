@@ -1,22 +1,29 @@
+import {
+    type Behavior,
+    type BehaviorOptions,
+    bindBehavior,
+    connectBehaviors,
+    disconnectBehaviors,
+    unbindBehavior,
+    updateBehaviors,
+} from './behaviors';
+import { getDefinition } from './definition';
 import * as Elements from './Elements';
 import {
     type DelegatedEventCallback,
     delegateEventListener,
     dispatchAsyncEvent,
     dispatchEvent,
-    getListeners,
     type ListenerConfig,
     undelegateEventListener,
 } from './events';
 import { uniqueId } from './factories';
 import type { HTML as HTMLNamespace } from './HTML';
-import { type Constructor, defineProperty, hasOwn, setPrototypeOf } from './helpers';
+import { type Constructor, defineProperty, hasOwn, plainObject, setPrototypeOf } from './helpers';
 import { afterHydration } from './hydration';
 import type { Template } from './JSX';
 import {
     addObserver,
-    getObservers,
-    getProperties,
     getProperty,
     getPropertyForAttribute,
     type PropertyConfig,
@@ -104,8 +111,11 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          * @returns The list of attributes to observe.
          */
         static get observedAttributes(): string[] {
-            const propertiesDescriptor = getProperties(this.prototype as ComponentInstance);
+            const { properties: propertiesDescriptor } = getDefinition(this.prototype as ComponentInstance);
             const attributes: string[] = [];
+            if (!propertiesDescriptor) {
+                return attributes;
+            }
             for (const key in propertiesDescriptor) {
                 const prop = propertiesDescriptor[key as keyof typeof propertiesDescriptor];
                 if (prop?.attribute && !prop.state) {
@@ -142,9 +152,16 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         };
 
         /**
-         * A flag to indicate if the component is collecting updates.
+         * The number of open collections of changes: while there are any, an update is only scheduled.
          */
         private _collectingUpdates = 0;
+
+        /**
+         * The number of updates in progress, from the render to the end of `updatedCallback`.
+         * Unlike a collection it does not hold back the updates, that can start while another one is running:
+         * it only makes the conditions of the behaviors wait for the last one.
+         */
+        private _updating = 0;
 
         /**
          * A flag to indicate if the component has a scheduled update.
@@ -251,13 +268,15 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             } else {
                 element = this;
             }
-            element._initialProps = Object.getOwnPropertyNames(element).reduce(
-                (acc, key) => {
-                    acc[key as Extract<keyof this, string>] = element[key as Extract<keyof this, string>];
-                    return acc;
-                },
-                {} as Record<Extract<keyof this, string>, this[Extract<keyof this, string>]>
-            );
+            // keep the values set before the upgrade, that are assigned on initialization
+            const { properties } = getDefinition(element);
+            for (const key in properties) {
+                if (hasOwn.call(element, key)) {
+                    element._initialProps ??=
+                        plainObject<Record<Extract<keyof this, string>, this[Extract<keyof this, string>]>>();
+                    element._initialProps[key] = element[key];
+                }
+            }
 
             const realm = new Realm(element);
             defineProperty(element, 'realm', {
@@ -281,15 +300,19 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
                 throw new Error('The component has already been initialized');
             }
 
+            const {
+                listeners: computedListeners,
+                observers: computedObservers,
+                properties: computedProperties,
+                behaviors: computedBehaviors,
+            } = getDefinition(this);
+
             // setup listeners
-            const computedListeners = getListeners(this);
-            for (let i = 0, len = computedListeners.length; i < len; i++) {
-                const [event, selector, callback, options] = computedListeners[i];
+            computedListeners?.forEach(([event, selector, callback, options]) => {
                 this.delegateEventListener(event, selector, callback.bind(this), options);
-            }
+            });
 
             // setup observers
-            const computedObservers = getObservers(this);
             for (const propertyKey in computedObservers) {
                 const observers = computedObservers[propertyKey];
                 for (const observer of observers) {
@@ -298,7 +321,6 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
             }
 
             // setup properties
-            const computedProperties = getProperties(this);
             for (const propertyKey in computedProperties) {
                 const property = computedProperties[propertyKey];
                 // the value assigned by the constructor or by a class field, through the setter of the property
@@ -326,6 +348,11 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
                 }
             }
             this._initialProps = undefined;
+
+            // setup behaviors
+            computedBehaviors?.forEach((options, propertyKey) => {
+                this.addBehavior(this[propertyKey as keyof this] as Behavior, options);
+            });
         }
 
         /**
@@ -367,7 +394,12 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
 
             if (!isConnected(this)) {
                 connect(this);
-                afterHydration(() => this.realm.initialize());
+                afterHydration(() => {
+                    this.realm.initialize();
+                    if (isConnected(this)) {
+                        connectBehaviors(this);
+                    }
+                });
             }
         }
 
@@ -376,7 +408,12 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          */
         disconnectedCallback() {
             disconnect(this);
-            this._resetRendering();
+            try {
+                // before the reset: a behavior can still find the rendered nodes
+                disconnectBehaviors(this);
+            } finally {
+                this._resetRendering();
+            }
         }
 
         /**
@@ -570,6 +607,31 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         }
 
         /**
+         * Bind a behavior to the lifecycle of the component.
+         * It is connected after the first render, each time the component is connected, and disconnected with it.
+         *
+         * @param behavior The behavior to bind.
+         * @param options The binding options.
+         * @returns The behavior.
+         */
+        addBehavior<B extends Behavior>(behavior: B, options: BehaviorOptions<this> = {}): B {
+            bindBehavior(this, behavior, options);
+            if (!isUpdating(this)) {
+                updateBehaviors(this);
+            }
+            return behavior;
+        }
+
+        /**
+         * Disconnect a behavior and unbind it from the component.
+         *
+         * @param behavior The behavior to unbind.
+         */
+        removeBehavior(behavior: Behavior) {
+            unbindBehavior(this, behavior);
+        }
+
+        /**
          * Render method of the Component.
          *
          * @returns The instances of the rendered Components and/or Nodes
@@ -614,16 +676,25 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
                 return;
             }
 
-            this.collectUpdatesStart();
+            this._updating++;
             try {
-                this.realm.requestUpdate(() => {
-                    internalRender(getRootContext(this, true), this.render());
-                });
+                this.collectUpdatesStart();
+                try {
+                    this.realm.requestUpdate(() => {
+                        internalRender(getRootContext(this, true), this.render());
+                    });
+                } finally {
+                    // a collection left open by an error would hold back every following update
+                    this.collectUpdatesEnd();
+                }
+                this.updatedCallback();
             } finally {
-                // a collection left open by an error would hold back every following update
-                this.collectUpdatesEnd();
+                this._updating--;
+                // after the callback, as on connection: a behavior can use what the callback prepared
+                if (!isUpdating(this)) {
+                    updateBehaviors(this);
+                }
             }
-            this.updatedCallback();
         }
 
         /**
@@ -640,10 +711,18 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         collectUpdatesEnd() {
             this._collectingUpdates--;
 
-            if (this._updateScheduled && this._collectingUpdates === 0) {
+            if (this._collectingUpdates !== 0) {
+                return false;
+            }
+            if (this._updateScheduled) {
                 this._updateScheduled = false;
-                this.requestUpdate();
+                if (!this.requestUpdate() && !isUpdating(this)) {
+                    updateBehaviors(this);
+                }
                 return true;
+            }
+            if (!isUpdating(this)) {
+                updateBehaviors(this);
             }
             return false;
         }
@@ -904,4 +983,14 @@ export const isInitialized = (element: ComponentInstance): boolean =>
  */
 const flagInitialized = (element: ComponentInstance): void => {
     (element as WithComponentProto<ComponentInstance>)[INITIALIZED_SYMBOL] = true;
+};
+
+/**
+ * Check if a component is collecting changes or is running an update, `updatedCallback` included.
+ * @param element The element to check.
+ * @returns True if the conditions of the behaviors will be evaluated at the end of the collection or of the update.
+ */
+export const isUpdating = (element: ComponentInstance): boolean => {
+    const { _collectingUpdates, _updating } = element as unknown as { _collectingUpdates: number; _updating: number };
+    return _collectingUpdates > 0 || _updating > 0;
 };
