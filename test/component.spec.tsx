@@ -2033,6 +2033,159 @@ describe(
             });
         });
 
+        describe('children moved elsewhere', () => {
+            const TestElement = DNA.define(
+                'test-component-moved-children',
+                class extends DNA.Component {
+                    render() {
+                        return (
+                            <div class="content">
+                                <slot />
+                            </div>
+                        );
+                    }
+                }
+            );
+            // it renders its children in the light DOM of another component
+            const TestWrapper = DNA.define(
+                'test-component-moved-wrapper',
+                class extends DNA.Component {
+                    static get properties() {
+                        return { wrapped: { type: Boolean } };
+                    }
+                    declare wrapped: boolean;
+
+                    render() {
+                        return this.wrapped ? (
+                            <test-component-moved-children>
+                                <slot />
+                            </test-component-moved-children>
+                        ) : (
+                            <p>
+                                <slot />
+                            </p>
+                        );
+                    }
+                }
+            );
+
+            let element: InstanceType<typeof TestElement>;
+            let other: HTMLElement;
+            let first: HTMLElement;
+            let second: HTMLElement;
+
+            beforeEach(() => {
+                element = new TestElement();
+                other = document.createElement('div');
+                other.appendChild(document.createElement('i'));
+                first = document.createElement('span');
+                second = document.createElement('b');
+                wrapper.append(element, other);
+                element.append(first, second);
+            });
+
+            const sibling = () => other.firstChild as HTMLElement;
+            const moves: [string, () => unknown][] = [
+                ['appendChild', () => other.appendChild(first)],
+                ['insertBefore', () => other.insertBefore(first, sibling())],
+                ['replaceChild', () => other.replaceChild(first, sibling())],
+                ['append', () => other.append(first)],
+                ['prepend', () => other.prepend(first)],
+                ['replaceChildren', () => other.replaceChildren(first)],
+                ['before', () => sibling().before(first)],
+                ['after', () => sibling().after(first)],
+                ['replaceWith', () => sibling().replaceWith(first)],
+                ['insertAdjacentElement', () => sibling().insertAdjacentElement('afterend', first)],
+            ];
+            if ('moveBefore' in Element.prototype) {
+                moves.push([
+                    'moveBefore',
+                    () => (other as HTMLElement & { moveBefore: Node['insertBefore'] }).moveBefore(first, sibling()),
+                ]);
+            }
+
+            it.each(moves)('should release a child moved with `%s`', (_name, move) => {
+                const callback = vi.spyOn(element, 'childListChangedCallback');
+                move();
+                expect(first.parentNode).toBe(other);
+                expect(callback).toHaveBeenCalledOnce();
+                expect(element.slotChildNodes).toEqual([second]);
+                expect(element.querySelector('.content')?.childNodes).toHaveLength(1);
+
+                element.prepend(first);
+                expect(other.contains(first)).toBe(false);
+                expect(element.slotChildNodes).toEqual([first, second]);
+                expect(Array.from(element.querySelector('.content')?.childNodes ?? [])).toEqual([first, second]);
+            });
+
+            it.skipIf(!('moveBefore' in Element.prototype))('should add a child with `moveBefore`', () => {
+                const node = sibling();
+                (element as unknown as { moveBefore: Node['insertBefore'] }).moveBefore(node, second);
+                expect(element.slotChildNodes).toEqual([first, node, second]);
+                expect(Array.from(element.querySelector('.content')?.childNodes ?? [])).toEqual([first, node, second]);
+            });
+
+            it('should release a child moved to a fragment or to an element out of the document', () => {
+                document.createDocumentFragment().append(first);
+                document.createElement('div').append(second);
+                expect(element.slotChildNodes).toEqual([]);
+                expect(element.querySelector('.content')?.childNodes).toHaveLength(0);
+            });
+
+            it('should release a child moved to another component', () => {
+                const target = new TestElement();
+                target.append(first);
+                expect(element.slotChildNodes).toEqual([second]);
+                wrapper.append(target);
+                expect(target.slotChildNodes).toEqual([first]);
+                target.append(second);
+                expect(element.slotChildNodes).toEqual([]);
+                expect(target.slotChildNodes).toEqual([first, second]);
+            });
+
+            it('should release a child moved inside another child', () => {
+                second.append(first);
+                expect(first.parentNode).toBe(second);
+                expect(element.slotChildNodes).toEqual([second]);
+
+                const target = new TestElement();
+                element.append(target);
+                target.append(second);
+                expect(element.slotChildNodes).toEqual([target]);
+                expect(target.slotChildNodes).toEqual([second]);
+                expect(second.parentElement).toBe(target.querySelector('.content'));
+            });
+
+            it('should keep the children when the native method throws', () => {
+                const container = document.createElement('div');
+                element.append(container);
+                const child = document.createElement('i');
+                container.append(child);
+                expect(() => child.append(container)).toThrow();
+                expect(element.slotChildNodes).toEqual([first, second, container]);
+            });
+
+            it('should keep the children passed to another component', () => {
+                const outer = new TestWrapper();
+                wrapper.append(outer);
+                outer.append(first, second);
+                for (const wrapped of [true, false, true]) {
+                    outer.wrapped = wrapped;
+                    expect(outer.slotChildNodes).toEqual([first, second]);
+                    const parent = outer.querySelector(wrapped ? '.content' : 'p');
+                    expect(Array.from(parent?.childNodes ?? [])).toEqual([first, second]);
+                }
+                const inner = outer.querySelector('test-component-moved-children') as InstanceType<typeof TestElement>;
+                inner.forceUpdate();
+                outer.remove();
+                wrapper.append(outer);
+                expect(outer.slotChildNodes).toEqual([first, second]);
+                other.append(first);
+                expect(outer.slotChildNodes).toEqual([second]);
+                expect(outer.contains(first)).toBe(false);
+            });
+        });
+
         describe('#insertBefore', () => {
             it('should insert and connect a child before another', () => {
                 const connectedCallback = vi.fn();
