@@ -2118,6 +2118,13 @@ describe(
                 expect(Array.from(element.querySelector('.content')?.childNodes ?? [])).toEqual([first, second]);
             });
 
+            it.skipIf(!('moveBefore' in Element.prototype))('should add a child with `moveBefore`', () => {
+                const node = sibling();
+                (element as unknown as { moveBefore: Node['insertBefore'] }).moveBefore(node, second);
+                expect(element.slotChildNodes).toEqual([first, node, second]);
+                expect(Array.from(element.querySelector('.content')?.childNodes ?? [])).toEqual([first, node, second]);
+            });
+
             it('should release a child moved to a fragment or to an element out of the document', () => {
                 document.createDocumentFragment().append(first);
                 document.createElement('div').append(second);

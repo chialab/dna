@@ -859,12 +859,11 @@ if (typeof Node !== 'undefined' && typeof Element !== 'undefined' && typeof Char
         ...insertBeforeDesc,
         value(node: Node, referenceNode: Node | null): Node {
             const realm = isComponent(this) ? this.realm : null;
-            if (realm?.open) {
-                const inserted = insertBeforeDesc.value?.call(this, node, referenceNode) || node;
-                releaseMovedNode(node);
-                return inserted;
+            if (realm && !realm.open) {
+                realm.insertBefore([node], referenceNode);
+                return node;
             }
-            const ownerRealm = getOwnerRealm(this);
+            const ownerRealm = realm ? null : getOwnerRealm(this);
             if (ownerRealm && !ownerRealm.open) {
                 ownerRealm.insertBefore([node], referenceNode);
                 return node;
@@ -878,7 +877,12 @@ if (typeof Node !== 'undefined' && typeof Element !== 'undefined' && typeof Char
     defineProperty(NodePrototype, 'removeChild', {
         ...removeChildDesc,
         value(child: Node): Node {
-            const ownerRealm = getOwnerRealm(this);
+            const realm = isComponent(this) ? this.realm : null;
+            if (realm && !realm.open) {
+                realm.removeChild(child);
+                return child;
+            }
+            const ownerRealm = realm ? null : getOwnerRealm(this);
             if (ownerRealm && !ownerRealm.open && getParentRealm(child) === ownerRealm) {
                 ownerRealm.removeChild(child);
                 return child;
@@ -887,39 +891,73 @@ if (typeof Node !== 'undefined' && typeof Element !== 'undefined' && typeof Char
         },
     });
 
-    // The other methods that insert nodes: a child of a component that is inserted elsewhere leaves its realm, like when
-    // it is removed before.
-    const patchInsertion = (prototype: Node, names: string[]) => {
-        for (const name of names) {
-            const desc = getOwnPropertyDescriptor(prototype, name);
-            if (!desc) {
-                // not all the browsers have `moveBefore`
-                continue;
-            }
-            defineProperty(prototype, name, {
-                ...desc,
-                value(this: Node, ...args: unknown[]) {
-                    const result = desc.value.apply(this, args);
-                    releaseMovedNodes(args);
-                    return result;
-                },
-            });
-        }
-    };
-
     // It is called for every node of a render: it does not go through a list of arguments.
     defineProperty(NodePrototype, 'appendChild', {
         ...appendChildDesc,
         value(node: Node): Node {
+            const realm = isComponent(this) ? this.realm : null;
+            if (realm && !realm.open) {
+                realm.append(node);
+                return node;
+            }
             const inserted = appendChildDesc.value?.call(this, node) || node;
             releaseMovedNode(node);
             return inserted;
         },
     });
 
-    patchInsertion(NodePrototype, ['replaceChild']);
-    patchInsertion(ElementPrototype, ['insertAdjacentElement']);
+    // The result of a method that does not work on the realm of the component, but around it.
+    const NATIVE = Symbol();
+
+    // The other methods that insert nodes. In a component they work on its realm. Elsewhere, a child of a component that
+    // is inserted leaves its realm, like when it is removed before.
+    const patchInsertion = <A extends unknown[]>(
+        prototype: Node,
+        name: string,
+        insert: (realm: Realm, ...args: A) => unknown
+    ) => {
+        const desc = getOwnPropertyDescriptor(prototype, name);
+        if (!desc) {
+            // not all the browsers have `moveBefore`
+            return;
+        }
+        defineProperty(prototype, name, {
+            ...desc,
+            value(this: Node, ...args: A) {
+                if (isComponent(this) && !this.realm.open) {
+                    const result = insert(this.realm, ...args);
+                    if (result !== NATIVE) {
+                        return result;
+                    }
+                }
+                const result = desc.value.apply(this, args);
+                releaseMovedNodes(args);
+                return result;
+            },
+        });
+    };
+    patchInsertion(NodePrototype, 'replaceChild', (realm, node: Node, child: Node) => {
+        realm.replaceChild([node], child);
+        return child;
+    });
+    patchInsertion(ElementPrototype, 'insertAdjacentElement', (realm, where: InsertPosition, element: Element) => {
+        if (where === 'afterbegin') {
+            realm.prepend(element);
+        } else if (where === 'beforeend') {
+            realm.append(element);
+        } else {
+            return NATIVE;
+        }
+        return element;
+    });
     for (const prototype of [ElementPrototype, Document.prototype, DocumentFragment.prototype]) {
-        patchInsertion(prototype, ['append', 'prepend', 'replaceChildren', 'moveBefore']);
+        patchInsertion(prototype, 'append', (realm, ...nodes: (Node | string)[]) => realm.append(...nodes));
+        patchInsertion(prototype, 'prepend', (realm, ...nodes: (Node | string)[]) => realm.prepend(...nodes));
+        patchInsertion(prototype, 'replaceChildren', (realm, ...nodes: (Node | string)[]) =>
+            realm.replaceChildren(...nodes)
+        );
+        patchInsertion(prototype, 'moveBefore', (realm, node: Node, child: Node | null) =>
+            realm.insertBefore([node], child)
+        );
     }
 }
