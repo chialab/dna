@@ -202,6 +202,40 @@ This method is invoked each time a property or state property is changed and the
 
 If the `render` method throws, the error reaches whoever requested the update and `updatedCallback` is not invoked. The component is rendered again at the next update.
 
+## `ready`
+
+A read-only property that is `true` while the component is connected and updates when its properties change: from `super.connectedCallback()`, just before the first render, to `super.disconnectedCallback()`.
+
+It is not the same as `isConnected`. When the component is written in the HTML of the page, the browser puts it in the document, then reads its attributes, and only after calls `connectedCallback`. While the attributes are read `isConnected` is already `true`, and `ready` is still `false`.
+
+Use it in an observer when `connectedCallback` handles the initial state, so that it is not handled twice:
+
+```ts
+import { Component, customElement, observe, property } from '@chialab/dna';
+
+@customElement('my-popup')
+export class MyPopup extends Component {
+	@property({ type: Boolean })
+	open = false;
+
+	connectedCallback() {
+		super.connectedCallback();
+		if (this.open) {
+			this.dispatchEvent('open');
+		}
+	}
+
+	@observe('open')
+	onOpenChange() {
+		if (this.ready) {
+			this.dispatchEvent(this.open ? 'open' : 'close');
+		}
+	}
+}
+```
+
+Call `super.connectedCallback()` first: before it, `ready` is `false`. When the page is hydrated, it becomes `true` once the hydration is complete.
+
 ## `rendering`
 
 A read-only property that is `true` while the component is rendering: from the call of the `render` method until its result has been written to the DOM. It is already `false` when `updatedCallback` is invoked.
