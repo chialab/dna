@@ -1,9 +1,17 @@
 import * as DNA from '@chialab/dna';
+import { isElement, isHTMLElement, isText } from '@chialab/dna/utils';
 import { describe, expect, it } from 'vitest';
 
 describe(
     'Component',
     () => {
+        it('should check the nodes without a DOM', () => {
+            for (const check of [isElement, isHTMLElement, isText]) {
+                expect(check(null)).toBe(false);
+                expect(check({})).toBe(false);
+            }
+        });
+
         it('should define a component', () => {
             expect(() => {
                 DNA.define(

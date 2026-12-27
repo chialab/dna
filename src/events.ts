@@ -1,7 +1,8 @@
 import type { ComponentConstructor, ComponentInstance } from './Component';
 import { ensureMetadata, getDefinition, getMetadata } from './definition';
 import { HTMLElement } from './Elements';
-import { type ClassElement, type Constructor, getOwnPropertyDescriptor, isElement, plainObject } from './helpers';
+import { type ClassElement, type Constructor, getOwnPropertyDescriptor, plainObject } from './helpers';
+import { isElement } from './utils';
 
 /**
  * A Symbol which contains all Node delegation.

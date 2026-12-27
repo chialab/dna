@@ -105,6 +105,10 @@ export default defineConfig({
                         link: '/guide/styling',
                     },
                     {
+                        text: 'Utilities',
+                        link: '/guide/utils',
+                    },
+                    {
                         text: 'Testing',
                         link: '/guide/testing',
                     },
