@@ -196,6 +196,16 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * Unlike `isConnected`, it is false while the attributes in the HTML of the page are read, before
+         * `connectedCallback`, so an observer can use it to leave the initial state to the connection.
+         * @returns True if the component is ready.
+         */
+        get ready(): boolean {
+            return this.realm.active;
+        }
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM, so
          * a listener can use it to ignore the events dispatched by the render itself.

@@ -58,6 +58,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -362,6 +368,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -670,6 +682,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -974,6 +992,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -1282,6 +1306,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -1586,6 +1616,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -1894,6 +1930,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -2198,6 +2240,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -2506,6 +2554,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -2810,6 +2864,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -3118,6 +3178,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -3422,6 +3488,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -3730,6 +3802,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -4034,6 +4112,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -4342,6 +4426,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -4646,6 +4736,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -4954,6 +5050,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -5258,6 +5360,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -5566,6 +5674,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -5870,6 +5984,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -6178,6 +6298,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -6482,6 +6608,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -6790,6 +6922,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -7094,6 +7232,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -7402,6 +7546,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -7706,6 +7856,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -8014,6 +8170,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -8318,6 +8480,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -8626,6 +8794,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -8930,6 +9104,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -9238,6 +9418,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -9542,6 +9728,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -9850,6 +10042,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -10154,6 +10352,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -10462,6 +10666,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -10766,6 +10976,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -11075,6 +11291,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -11379,6 +11601,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -11687,6 +11915,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -11993,6 +12227,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -12297,6 +12537,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -12606,6 +12852,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -12910,6 +13162,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -13218,6 +13476,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -13522,6 +13786,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -13830,6 +14100,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -14134,6 +14410,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -14442,6 +14724,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -14746,6 +15034,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -15054,6 +15348,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -15358,6 +15658,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -15666,6 +15972,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -15970,6 +16282,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -16278,6 +16596,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -16582,6 +16906,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -16890,6 +17220,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -17194,6 +17530,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -17502,6 +17844,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -17806,6 +18154,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -18114,6 +18468,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -18418,6 +18778,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -18726,6 +19092,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -19030,6 +19402,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -19338,6 +19716,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -19642,6 +20026,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.
@@ -19950,6 +20340,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -20256,6 +20652,12 @@ export declare namespace HTML {
         readonly realm: Realm;
 
         /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
+
+        /**
          * Whether the component is rendering.
          * It is true from the call of the `render` method until its result has been written to the DOM.
          */
@@ -20560,6 +20962,12 @@ export declare namespace HTML {
          * The realm instance of the component.
          */
         readonly realm: Realm;
+
+        /**
+         * Whether the component is ready: it has been connected, and it updates when its properties change.
+         * It is false while the attributes in the HTML of the page are read, before `connectedCallback`.
+         */
+        readonly ready: boolean;
 
         /**
          * Whether the component is rendering.

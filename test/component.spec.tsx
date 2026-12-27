@@ -2601,6 +2601,82 @@ describe(
             });
         });
 
+        describe('#ready', () => {
+            const states: [string, boolean, boolean][] = [];
+
+            @DNA.customElement('test-component-ready')
+            class TestElement extends DNA.Component {
+                @DNA.property({ type: Boolean })
+                open = false;
+
+                connectedCallback() {
+                    this.log('before');
+                    super.connectedCallback();
+                    this.log('connected');
+                }
+
+                disconnectedCallback() {
+                    super.disconnectedCallback();
+                    this.log('disconnected');
+                }
+
+                @DNA.observe('open')
+                onOpenChange() {
+                    this.log('open');
+                }
+
+                render() {
+                    this.log('render');
+                    return <slot />;
+                }
+
+                log(name: string) {
+                    states.push([name, this.isConnected, this.ready]);
+                }
+            }
+
+            beforeEach(() => {
+                states.length = 0;
+            });
+
+            it('should be false while the attributes of the page are read', () => {
+                wrapper.innerHTML = '<test-component-ready open></test-component-ready>';
+                const element = wrapper.firstElementChild as TestElement;
+                expect(states[0]).toEqual(['open', true, false]);
+                expect(states[1]).toEqual(['before', true, false]);
+                expect(states[2]).toEqual(['render', true, true]);
+                expect(states.at(-1)).toEqual(['connected', true, true]);
+                expect(element.ready).toBe(true);
+
+                states.length = 0;
+                element.open = false;
+                expect(states[0]).toEqual(['open', true, true]);
+            });
+
+            it('should be true from the connection to the disconnection', () => {
+                const element = new TestElement();
+                element.open = true;
+                expect(element.ready).toBe(false);
+                expect(states).toEqual([['open', false, false]]);
+                wrapper.appendChild(element);
+                expect(element.ready).toBe(true);
+                element.remove();
+                expect(element.ready).toBe(false);
+                expect(states.at(-1)).toEqual(['disconnected', false, false]);
+                wrapper.appendChild(element);
+                expect(element.ready).toBe(true);
+            });
+
+            it('should stay true when the contents are replaced', () => {
+                const element = new TestElement();
+                wrapper.appendChild(element);
+                element.innerHTML = '<span>Text</span>';
+                expect(element.ready).toBe(true);
+                element.textContent = 'Text';
+                expect(element.ready).toBe(true);
+            });
+        });
+
         describe('#rendering', () => {
             it('should be true only while the component renders', () => {
                 const states: [string, boolean][] = [];
