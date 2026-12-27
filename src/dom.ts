@@ -1,5 +1,5 @@
 /**
- * Utilities to work with the nodes, e.g. the ones slotted in a component.
+ * Helpers to work with the nodes, e.g. the ones slotted in a component.
  * This module does not import the runtime of the library, and can be loaded without a DOM.
  */
 
