@@ -1,5 +1,17 @@
 ## [3.17.1](https://github.com/chialab/dna/compare/v3.17.0...v3.17.1) (2022-05-24)
 
+## 4.14.0
+
+### Minor Changes
+
+- 01449b2: Components have a read-only `ready` property: it is true from `super.connectedCallback()` to `super.disconnectedCallback()`. Unlike `isConnected`, it is false while the attributes of a component written in the HTML of the page are read, so an observer can use it to leave the initial state to `connectedCallback`.
+
+### Patch Changes
+
+- dd0f76a: A child of a component leaves it when it is moved elsewhere with a native method, for example with `other.append(child)`. Before, the component did not notice it: the child stayed in its `slotChildNodes`, the component did not update, and adding the child back could leave it where it was. It happened with all the methods that insert a node, except when the child was removed first or was moved to another component.
+  
+  `moveBefore` called on a component adds the node to its children. Before, the node was inserted next to what the component renders.
+
 ## 4.13.1
 
 ### Patch Changes
