@@ -52,13 +52,6 @@ export const plainObject = <T = Record<string, unknown>>(): T => ({ __proto__: n
  */
 export const defineProperty: (typeof Object)['defineProperty'] = Object.defineProperty;
 
-/**
- * Check if a node is an Element.
- * @param node The node to check.
- * @returns True if the node is an Element.
- */
-export const isElement = (node: unknown): node is Element => (node as Node)?.nodeType === Node.ELEMENT_NODE;
-
 declare global {
     interface SymbolConstructor {
         readonly metadata: unique symbol;

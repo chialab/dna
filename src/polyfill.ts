@@ -1,6 +1,7 @@
 import type { CustomElement, CustomElementConstructor } from './CustomElement';
 import * as Elements from './Elements';
-import { getPrototypeOf, hasOwn, isElement, setPrototypeOf } from './helpers';
+import { getPrototypeOf, hasOwn, setPrototypeOf } from './helpers';
+import { isElement } from './utils';
 
 /**
  * Register a polyfill for Customized built-in elements.
