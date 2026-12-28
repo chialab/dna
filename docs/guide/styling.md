@@ -11,7 +11,7 @@ Always use a [style technique](#other-styling-techniques) that scopes your CSS r
 
 :::
 
-When a component is defined, its global styles are injected into the document `<head>` inside a `<style>` tag (or adopted if a `CSSStyleSheet` is used).
+When a component is defined, its global styles are injected into the document `<head>` inside a `<style>` tag, before the styles of the page: with the same specificity, the rules of the page win.
 
 ```tsx
 import { Component, customElement } from '@chialab/dna';
@@ -39,6 +39,17 @@ class Card extends Component {
 	static globalStyles = styles;
 }
 ```
+
+### Content Security Policy
+
+A policy without `'unsafe-inline'` in `style-src` blocks the `<style>` tags. When this happens, DNA adds the global styles to `document.adoptedStyleSheets`, which work with `style-src 'self'` too. There are some differences:
+
+- The browser reports one violation of the policy, for the first `<style>` tag that DNA tries to insert.
+- The adopted stylesheets come after all the styles of the page: with the same specificity, the rules of the component win. To override them, use a more specific selector, such as `body x-card`.
+- The `@import` rules are ignored.
+- The static `adoptedStyles` property of the component is empty.
+
+The [scoped styles](#scoped-styles) are `<style>` tags in the template of the component, so they still need `'unsafe-inline'`.
 
 ## Scoped styles
 

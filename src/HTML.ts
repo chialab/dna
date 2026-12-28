@@ -24,6 +24,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -336,6 +337,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -648,6 +650,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -960,6 +963,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -1272,6 +1276,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -1584,6 +1589,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -1896,6 +1902,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -2208,6 +2215,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -2520,6 +2528,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -2832,6 +2841,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -3144,6 +3154,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -3456,6 +3467,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -3768,6 +3780,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -4080,6 +4093,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -4392,6 +4406,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -4704,6 +4719,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -5016,6 +5032,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -5328,6 +5345,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -5640,6 +5658,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -5952,6 +5971,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -6264,6 +6284,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -6576,6 +6597,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -6888,6 +6910,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -7200,6 +7223,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -7512,6 +7536,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -7824,6 +7849,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -8136,6 +8162,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -8448,6 +8475,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -8760,6 +8788,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -9072,6 +9101,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -9384,6 +9414,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -9696,6 +9727,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -10008,6 +10040,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -10320,6 +10353,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -10632,6 +10666,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -10944,6 +10979,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -11257,6 +11293,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -11569,6 +11606,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -11881,6 +11919,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -12193,6 +12232,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -12505,6 +12545,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -12818,6 +12859,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -13130,6 +13172,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -13442,6 +13485,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -13754,6 +13798,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -14066,6 +14111,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -14378,6 +14424,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -14690,6 +14737,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -15002,6 +15050,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -15314,6 +15363,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -15626,6 +15676,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -15938,6 +15989,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -16250,6 +16302,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -16562,6 +16615,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -16874,6 +16928,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -17186,6 +17241,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -17498,6 +17554,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -17810,6 +17867,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -18122,6 +18180,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -18434,6 +18493,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -18746,6 +18806,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -19058,6 +19119,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -19370,6 +19432,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -19682,6 +19745,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -19994,6 +20058,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -20306,6 +20371,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -20618,6 +20684,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 
@@ -20930,6 +20997,7 @@ export declare namespace HTML {
         /**
          * The `<style>` elements created in the document head for the global styles of the component,
          * in the order of the `globalStyles` entries. It is set when the component is defined.
+         * It is empty if the Content Security Policy of the page blocks them: the document adopts the styles instead.
          */
         static readonly adoptedStyles: readonly HTMLStyleElement[];
 

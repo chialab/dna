@@ -1,6 +1,6 @@
 import _decorate from '@babel/runtime/helpers/decorate';
 import * as DNA from '@chialab/dna';
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type Mock, onTestFinished, vi } from 'vitest';
 
 describe(
     'Component',
@@ -3219,6 +3219,82 @@ describe(
                 expect(TestElement.adoptedStyles).toEqual([]);
                 expect(DNA.Component.adoptedStyles).toEqual([]);
             });
+
+            it('should insert the global styles before the ones of the page', () => {
+                const pageStyle = document.createElement('style');
+                pageStyle.textContent = 'test-component-global-styles-7 { color: blue; }';
+                document.head.append(pageStyle);
+                onTestFinished(() => pageStyle.remove());
+
+                @DNA.customElement('test-component-global-styles-7')
+                class TestElement extends DNA.Component {
+                    static globalStyles = 'test-component-global-styles-7 { color: red; }';
+                }
+
+                const element = new TestElement();
+                wrapper.appendChild(element);
+
+                expect(getComputedStyle(element).color).toBe('rgb(0, 0, 255)');
+            });
+
+            it.skipIf(typeof document === 'undefined' || !document.adoptedStyleSheets)(
+                'should apply the styles when the page blocks the inline ones',
+                async () => {
+                    const frame = document.createElement('iframe');
+                    frame.srcdoc = `
+                        <meta http-equiv="Content-Security-Policy" content="style-src 'self'">
+                        <script>
+                            window.violations = [];
+                            document.addEventListener('securitypolicyviolation', (event) => {
+                                window.violations.push(event.effectiveDirective);
+                            });
+                        </script>
+                        <script type="module">
+                            import { Component, define, h, render } from '${new URL('../src/index.ts', import.meta.url).href}';
+
+                            const sheet = new CSSStyleSheet();
+                            sheet.replaceSync('test-csp-1, test-csp-2 { display: block; }');
+                            window.first = class extends Component {
+                                static globalStyles = [sheet, 'test-csp-1 { color: red; }'];
+                            };
+                            window.second = class extends Component {
+                                static globalStyles = [sheet, 'test-csp-2 { color: blue; }'];
+                            };
+                            define('test-csp-1', window.first);
+                            define('test-csp-2', window.second);
+                            render(h('p', { style: 'color: red' }, 'Text'), document.querySelector('main'));
+                            window.loaded = true;
+                        </script>
+                        <test-csp-1></test-csp-1>
+                        <test-csp-2></test-csp-2>
+                        <main></main>
+                    `;
+                    document.body.appendChild(frame);
+                    onTestFinished(() => frame.remove());
+
+                    const frameWindow = frame.contentWindow as Window & {
+                        loaded?: boolean;
+                        violations: string[];
+                        first: typeof DNA.Component;
+                        second: typeof DNA.Component;
+                    };
+                    await vi.waitFor(() => expect(frameWindow.loaded).toBe(true), 5000);
+
+                    const { document: frameDocument } = frameWindow;
+                    const styleOf = (name: string) =>
+                        frameWindow.getComputedStyle(frameDocument.querySelector(name) as Element);
+                    expect(styleOf('test-csp-1').display).toBe('block');
+                    expect(styleOf('test-csp-1').color).toBe('rgb(255, 0, 0)');
+                    expect(styleOf('test-csp-2').display).toBe('block');
+                    expect(styleOf('test-csp-2').color).toBe('rgb(0, 0, 255)');
+                    expect(styleOf('main p').color).toBe('rgb(255, 0, 0)');
+                    expect(frameDocument.adoptedStyleSheets).toHaveLength(3);
+                    expect(frameDocument.querySelectorAll('style')).toHaveLength(0);
+                    expect(frameWindow.first.adoptedStyles).toEqual([]);
+                    expect(frameWindow.second.adoptedStyles).toEqual([]);
+                    await vi.waitFor(() => expect(frameWindow.violations).toHaveLength(1));
+                }
+            );
         });
     },
     10 * 1000

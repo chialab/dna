@@ -984,7 +984,12 @@ const setStyle = (node: HTMLElement, value: StyleValue, oldValue: StyleValue, is
         return;
     }
     if (typeof value === 'string' && (isNew || value === oldValue)) {
-        node.setAttribute('style', value);
+        if (node.style) {
+            // unlike the attribute, the CSSOM is not subject to the Content Security Policy
+            node.style.cssText = value;
+        } else {
+            node.setAttribute('style', value);
+        }
         return;
     }
 
