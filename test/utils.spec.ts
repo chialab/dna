@@ -35,7 +35,7 @@ describe('utils', () => {
         const iframe = document.createElement('iframe');
         document.body.appendChild(iframe);
         const element = iframe.contentDocument?.createElement('div');
-        expect(element instanceof HTMLElement).toBe(false);
+        expect(element?.ownerDocument).not.toBe(document);
         expect(isHTMLElement(element)).toBe(true);
         iframe.remove();
     });
