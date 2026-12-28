@@ -1,6 +1,6 @@
 import _decorate from '@babel/runtime/helpers/decorate';
 import * as DNA from '@chialab/dna';
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type Mock, onTestFinished, vi } from 'vitest';
 
 describe(
     'Component',
@@ -3218,6 +3218,91 @@ describe(
 
                 expect(TestElement.adoptedStyles).toEqual([]);
                 expect(DNA.Component.adoptedStyles).toEqual([]);
+            });
+
+            describe('nonce', () => {
+                /**
+                 * Load DNA in a page that allows only the inline styles with a nonce.
+                 * @param head The HTML of the head of the page.
+                 * @param setup The code to run before the component is defined.
+                 * @returns The computed styles of the component and of its scoped styles, and the blocked directives.
+                 */
+                const loadPage = async (head: string, setup = '') => {
+                    const frame = document.createElement('iframe');
+                    frame.srcdoc = `
+                        <meta http-equiv="Content-Security-Policy" content="style-src 'nonce-test'">
+                        ${head}
+                        <script>
+                            // count the coverage of the frame with the one of the page
+                            window.__VITEST_COVERAGE__ = window.parent.__VITEST_COVERAGE__;
+                            window.violations = [];
+                            document.addEventListener('securitypolicyviolation', (event) => {
+                                window.violations.push(event.effectiveDirective);
+                            });
+                        </script>
+                        <script type="module">
+                            import { Component, define, getNonce, h, setNonce } from '${new URL('../src/index.ts', import.meta.url).href}';
+
+                            ${setup}
+                            define('test-nonce', class extends Component {
+                                static globalStyles = 'test-nonce { color: red; }';
+
+                                render() {
+                                    return [
+                                        h('style', { nonce: getNonce() }, 'p { color: blue; }'),
+                                        h('p', { style: 'display: flex' }, 'Text'),
+                                    ];
+                                }
+                            });
+                            window.loaded = true;
+                        </script>
+                        <test-nonce></test-nonce>
+                    `;
+                    document.body.appendChild(frame);
+                    onTestFinished(() => frame.remove());
+
+                    const frameWindow = frame.contentWindow as Window & { loaded?: boolean; violations: string[] };
+                    await vi.waitFor(() => expect(frameWindow.loaded).toBe(true), 5000);
+                    // the violations are dispatched in a task
+                    await new Promise((resolve) => setTimeout(resolve, 50));
+
+                    const styleOf = (selector: string) =>
+                        frameWindow.getComputedStyle(frameWindow.document.querySelector(selector) as Element);
+                    return {
+                        host: styleOf('test-nonce').color,
+                        scoped: styleOf('test-nonce p').color,
+                        inline: styleOf('test-nonce p').display,
+                        violations: frameWindow.violations,
+                    };
+                };
+
+                const styled = {
+                    host: 'rgb(255, 0, 0)',
+                    scoped: 'rgb(0, 0, 255)',
+                    inline: 'flex',
+                    violations: [],
+                };
+
+                it('should use the nonce of the meta tag', async () => {
+                    expect(await loadPage('<meta property="csp-nonce" nonce="test">')).toEqual(styled);
+                    expect(await loadPage('<meta name="csp-nonce" content="test">')).toEqual(styled);
+                });
+
+                it('should use the configured nonce before the one of the meta tag', async () => {
+                    expect(await loadPage('<meta property="csp-nonce" nonce="other">', "setNonce('test');")).toEqual(
+                        styled
+                    );
+                });
+
+                it('should not set the nonce when the page does not have one', () => {
+                    @DNA.customElement('test-component-global-styles-7')
+                    class TestElement extends DNA.Component {
+                        static globalStyles = 'test-component-global-styles-7 { color: red; }';
+                    }
+
+                    expect(DNA.getNonce()).toBeUndefined();
+                    expect(TestElement.adoptedStyles[0].hasAttribute('nonce')).toBe(false);
+                });
             });
         });
     },

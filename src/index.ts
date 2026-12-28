@@ -108,6 +108,7 @@ export type {
     VTag,
 } from './JSX';
 export { type CompileOptions, compile, Fragment, h, html, jsx, jsxDEV, jsxs } from './JSX';
+export { getNonce, setNonce } from './nonce';
 export type { PropertyConfig, PropertyDeclaration, PropertyObserver } from './property';
 export {
     defineProperty,

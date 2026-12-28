@@ -1,3 +1,5 @@
+import { getNonce } from './nonce';
+
 /**
  * A cache for scoped CSS.
  */
@@ -78,6 +80,10 @@ export const css = (name: string, cssText: string): string => {
     const parser = new DOMParser();
     const doc = parser.parseFromString('<!DOCTYPE html><html lang="en"><body></body></html>', 'text/html');
     const style = doc.createElement('style');
+    const nonce = getNonce();
+    if (nonce) {
+        style.nonce = nonce;
+    }
     doc.head.appendChild(style);
     style.appendChild(doc.createTextNode(cssText));
 

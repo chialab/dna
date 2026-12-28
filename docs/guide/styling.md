@@ -40,6 +40,34 @@ class Card extends Component {
 }
 ```
 
+### Content Security Policy
+
+A policy without `'unsafe-inline'` in `style-src` blocks the `<style>` tags, unless they have the nonce of the page. DNA reads the nonce from the `csp-nonce` meta tag, the same one used by Vite:
+
+```html
+<meta
+    property="csp-nonce"
+    nonce="{RANDOM_NONCE}" />
+```
+
+The server must generate a new nonce for every response, and send the same value in the header: `Content-Security-Policy: style-src 'self' 'nonce-{RANDOM_NONCE}'`.
+
+If you cannot add the meta tag, set the nonce with `setNonce`. Call it before the components are defined, so from a module imported before them:
+
+```ts
+import { setNonce } from '@chialab/dna';
+
+setNonce(window.MY_NONCE);
+```
+
+The `<style>` tags in the templates do not get the nonce on their own, because a template can also contain HTML that comes from the users. Add it with `getNonce`:
+
+```tsx
+<style nonce={getNonce()}>{'h1 { color: cadetblue; }'}</style>;
+```
+
+A page without a server, which cannot have a nonce, needs `'unsafe-inline'`.
+
 ## Scoped styles
 
 DNA can render plain `<style>` tags in a template, but what about style encapsulation?

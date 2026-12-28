@@ -3,6 +3,7 @@ import { type ComponentConstructor, type ComponentInstance, isComponentConstruct
 import { createDefinition } from './definition';
 import { decoratedEvents, decoratedListeners, defineListener, type EventHandler, staticListeners } from './events';
 import { defineProperty as _defineProperty, type ClassDescriptor, getPrototypeOf, hasOwn } from './helpers';
+import { getNonce } from './nonce';
 import {
     decoratedObservers,
     decoratedPropertiesDeclarations,
@@ -188,6 +189,10 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
                     continue;
                 }
                 style = document.createElement('style');
+                const nonce = getNonce();
+                if (nonce) {
+                    style.nonce = nonce;
+                }
                 styleElements.set(entry, style);
                 if (typeof entry === 'string') {
                     style.textContent = entry;

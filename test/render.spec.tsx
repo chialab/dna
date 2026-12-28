@@ -1035,6 +1035,15 @@ describe(
                 expect(element.getAttribute('class')).toBe('test2');
             });
 
+            it('should set the style attribute of the elements without a style declaration', () => {
+                const element = DNA.render(
+                    DNA.h('unknown', { xmlns: 'http://example.com/unknown', style: 'color: red' }),
+                    wrapper
+                ) as Element;
+                expect(element.namespaceURI).toBe('http://example.com/unknown');
+                expect(element.getAttribute('style')).toBe('color: red');
+            });
+
             it('should remove the styles of the previous render when switching notation', () => {
                 const element = DNA.render(<div style="color: red;" />, wrapper) as HTMLDivElement;
                 expect(['rgb(255, 0, 0)', 'red']).toContain(window.getComputedStyle(element).color);
