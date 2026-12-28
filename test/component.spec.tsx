@@ -3244,6 +3244,8 @@ describe(
                     frame.srcdoc = `
                         <meta http-equiv="Content-Security-Policy" content="style-src 'self'">
                         <script>
+                            // count the coverage of the frame with the one of the page
+                            window.__VITEST_COVERAGE__ = window.parent.__VITEST_COVERAGE__;
                             window.violations = [];
                             document.addEventListener('securitypolicyviolation', (event) => {
                                 window.violations.push(event.effectiveDirective);
