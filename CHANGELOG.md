@@ -1,5 +1,11 @@
 ## [3.17.1](https://github.com/chialab/dna/compare/v3.17.0...v3.17.1) (2022-05-24)
 
+## 4.15.0
+
+### Minor Changes
+
+- 984cedf: Add the `@chialab/dna/utils` entry point, with the `isElement`, `isHTMLElement` and `isText` helpers. They check a node and narrow its type, for example in `this.childNodesBySlot().filter(isHTMLElement)`. The module does not load the rest of the library.
+
 ## 4.14.0
 
 ### Minor Changes
