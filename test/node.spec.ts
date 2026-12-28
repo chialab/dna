@@ -1,5 +1,5 @@
 import * as DNA from '@chialab/dna';
-import { isElement, isHTMLElement, isText } from '@chialab/dna/dom';
+import { isElement, isHTMLElement, isText } from '@chialab/dna/utils';
 import { describe, expect, it } from 'vitest';
 
 describe(

@@ -1,9 +1,9 @@
-import * as dom from '@chialab/dna/dom';
+import * as utils from '@chialab/dna/utils';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
-const { isElement, isHTMLElement, isText } = dom;
+const { isElement, isHTMLElement, isText } = utils;
 
-describe('dom', () => {
+describe('utils', () => {
     const div = document.createElement('div');
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     const text = document.createTextNode('text');
@@ -19,7 +19,7 @@ describe('dom', () => {
     ];
 
     it('should export only the helpers', () => {
-        expect(Object.keys(dom).sort()).toEqual(['isElement', 'isHTMLElement', 'isText']);
+        expect(Object.keys(utils).sort()).toEqual(['isElement', 'isHTMLElement', 'isText']);
     });
 
     it('should find the elements', () => {
@@ -28,7 +28,7 @@ describe('dom', () => {
 
     it('should find the HTML elements', () => {
         expect([div, svg, text, ...others].filter(isHTMLElement)).toEqual([div]);
-        expect(isHTMLElement(document.createElement('test-dom-unknown'))).toBe(true);
+        expect(isHTMLElement(document.createElement('test-utils-unknown'))).toBe(true);
     });
 
     it('should find the HTML elements of another document', () => {

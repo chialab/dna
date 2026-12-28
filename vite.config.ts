@@ -21,7 +21,7 @@ export default defineConfig({
             entry: {
                 dna: 'src/index.ts',
                 'jsx-runtime': 'src/jsx-runtime.ts',
-                dom: 'src/dom.ts',
+                utils: 'src/utils.ts',
             },
             formats: ['es'],
         },
@@ -40,7 +40,7 @@ export default defineConfig({
         alias: {
             '@chialab/dna/jsx-runtime': fileURLToPath(new URL('./src/jsx-runtime.ts', import.meta.url)),
             '@chialab/dna/jsx-dev-runtime': fileURLToPath(new URL('./src/jsx-runtime.ts', import.meta.url)),
-            '@chialab/dna/dom': fileURLToPath(new URL('./src/dom.ts', import.meta.url)),
+            '@chialab/dna/utils': fileURLToPath(new URL('./src/utils.ts', import.meta.url)),
             '@chialab/dna': fileURLToPath(new URL('./src/index.ts', import.meta.url)),
         },
     },

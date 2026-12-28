@@ -1,9 +1,9 @@
-# DOM helpers
+# Utils
 
-The `@chialab/dna/dom` module has small helpers to work with nodes. It does not load the rest of the library, so it can also be used in code that does not define components, and outside of the browser.
+The `@chialab/dna/utils` module has small helpers to work with nodes. It does not load the rest of the library, so it can also be used in code that does not define components, and outside of the browser.
 
 ```ts
-import { isElement, isHTMLElement, isText } from '@chialab/dna/dom';
+import { isElement, isHTMLElement, isText } from '@chialab/dna/utils';
 ```
 
 | Helper          | Type of the node | `true` for                                                                           |
@@ -16,7 +16,7 @@ They accept any value and narrow its type, so no cast is needed. For example, `c
 
 ```ts
 import { Component, customElement } from '@chialab/dna';
-import { isHTMLElement } from '@chialab/dna/dom';
+import { isHTMLElement } from '@chialab/dna/utils';
 
 @customElement('my-menu')
 export class MyMenu extends Component {
