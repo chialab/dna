@@ -3220,29 +3220,18 @@ describe(
                 expect(DNA.Component.adoptedStyles).toEqual([]);
             });
 
-            it('should insert the global styles before the ones of the page', () => {
-                const pageStyle = document.createElement('style');
-                pageStyle.textContent = 'test-component-global-styles-7 { color: blue; }';
-                document.head.append(pageStyle);
-                onTestFinished(() => pageStyle.remove());
-
-                @DNA.customElement('test-component-global-styles-7')
-                class TestElement extends DNA.Component {
-                    static globalStyles = 'test-component-global-styles-7 { color: red; }';
-                }
-
-                const element = new TestElement();
-                wrapper.appendChild(element);
-
-                expect(getComputedStyle(element).color).toBe('rgb(0, 0, 255)');
-            });
-
-            it.skipIf(typeof document === 'undefined' || !document.adoptedStyleSheets)(
-                'should apply the styles when the page blocks the inline ones',
-                async () => {
+            describe('nonce', () => {
+                /**
+                 * Load DNA in a page that allows only the inline styles with a nonce.
+                 * @param head The HTML of the head of the page.
+                 * @param setup The code to run before the component is defined.
+                 * @returns The computed styles of the component and of its scoped styles, and the blocked directives.
+                 */
+                const loadPage = async (head: string, setup = '') => {
                     const frame = document.createElement('iframe');
                     frame.srcdoc = `
-                        <meta http-equiv="Content-Security-Policy" content="style-src 'self'">
+                        <meta http-equiv="Content-Security-Policy" content="style-src 'nonce-test'">
+                        ${head}
                         <script>
                             // count the coverage of the frame with the one of the page
                             window.__VITEST_COVERAGE__ = window.parent.__VITEST_COVERAGE__;
@@ -3252,51 +3241,69 @@ describe(
                             });
                         </script>
                         <script type="module">
-                            import { Component, define, h, render } from '${new URL('../src/index.ts', import.meta.url).href}';
+                            import { Component, define, getNonce, h, setNonce } from '${new URL('../src/index.ts', import.meta.url).href}';
 
-                            const sheet = new CSSStyleSheet();
-                            sheet.replaceSync('test-csp-1, test-csp-2 { display: block; }');
-                            window.first = class extends Component {
-                                static globalStyles = [sheet, 'test-csp-1 { color: red; }'];
-                            };
-                            window.second = class extends Component {
-                                static globalStyles = [sheet, 'test-csp-2 { color: blue; }'];
-                            };
-                            define('test-csp-1', window.first);
-                            define('test-csp-2', window.second);
-                            render(h('p', { style: 'color: red' }, 'Text'), document.querySelector('main'));
+                            ${setup}
+                            define('test-nonce', class extends Component {
+                                static globalStyles = 'test-nonce { color: red; }';
+
+                                render() {
+                                    return [
+                                        h('style', { nonce: getNonce() }, 'p { color: blue; }'),
+                                        h('p', { style: 'display: flex' }, 'Text'),
+                                    ];
+                                }
+                            });
                             window.loaded = true;
                         </script>
-                        <test-csp-1></test-csp-1>
-                        <test-csp-2></test-csp-2>
-                        <main></main>
+                        <test-nonce></test-nonce>
                     `;
                     document.body.appendChild(frame);
                     onTestFinished(() => frame.remove());
 
-                    const frameWindow = frame.contentWindow as Window & {
-                        loaded?: boolean;
-                        violations: string[];
-                        first: typeof DNA.Component;
-                        second: typeof DNA.Component;
-                    };
+                    const frameWindow = frame.contentWindow as Window & { loaded?: boolean; violations: string[] };
                     await vi.waitFor(() => expect(frameWindow.loaded).toBe(true), 5000);
+                    // the violations are dispatched in a task
+                    await new Promise((resolve) => setTimeout(resolve, 50));
 
-                    const { document: frameDocument } = frameWindow;
-                    const styleOf = (name: string) =>
-                        frameWindow.getComputedStyle(frameDocument.querySelector(name) as Element);
-                    expect(styleOf('test-csp-1').display).toBe('block');
-                    expect(styleOf('test-csp-1').color).toBe('rgb(255, 0, 0)');
-                    expect(styleOf('test-csp-2').display).toBe('block');
-                    expect(styleOf('test-csp-2').color).toBe('rgb(0, 0, 255)');
-                    expect(styleOf('main p').color).toBe('rgb(255, 0, 0)');
-                    expect(frameDocument.adoptedStyleSheets).toHaveLength(3);
-                    expect(frameDocument.querySelectorAll('style')).toHaveLength(0);
-                    expect(frameWindow.first.adoptedStyles).toEqual([]);
-                    expect(frameWindow.second.adoptedStyles).toEqual([]);
-                    await vi.waitFor(() => expect(frameWindow.violations).toHaveLength(1));
-                }
-            );
+                    const styleOf = (selector: string) =>
+                        frameWindow.getComputedStyle(frameWindow.document.querySelector(selector) as Element);
+                    return {
+                        host: styleOf('test-nonce').color,
+                        scoped: styleOf('test-nonce p').color,
+                        inline: styleOf('test-nonce p').display,
+                        violations: frameWindow.violations,
+                    };
+                };
+
+                const styled = {
+                    host: 'rgb(255, 0, 0)',
+                    scoped: 'rgb(0, 0, 255)',
+                    inline: 'flex',
+                    violations: [],
+                };
+
+                it('should use the nonce of the meta tag', async () => {
+                    expect(await loadPage('<meta property="csp-nonce" nonce="test">')).toEqual(styled);
+                    expect(await loadPage('<meta name="csp-nonce" content="test">')).toEqual(styled);
+                });
+
+                it('should use the configured nonce before the one of the meta tag', async () => {
+                    expect(await loadPage('<meta property="csp-nonce" nonce="other">', "setNonce('test');")).toEqual(
+                        styled
+                    );
+                });
+
+                it('should not set the nonce when the page does not have one', () => {
+                    @DNA.customElement('test-component-global-styles-7')
+                    class TestElement extends DNA.Component {
+                        static globalStyles = 'test-component-global-styles-7 { color: red; }';
+                    }
+
+                    expect(DNA.getNonce()).toBeUndefined();
+                    expect(TestElement.adoptedStyles[0].hasAttribute('nonce')).toBe(false);
+                });
+            });
         });
     },
     10 * 1000

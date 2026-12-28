@@ -11,7 +11,7 @@ Always use a [style technique](#other-styling-techniques) that scopes your CSS r
 
 :::
 
-When a component is defined, its global styles are injected into the document `<head>` inside a `<style>` tag, before the styles of the page: with the same specificity, the rules of the page win.
+When a component is defined, its global styles are injected into the document `<head>` inside a `<style>` tag (or adopted if a `CSSStyleSheet` is used).
 
 ```tsx
 import { Component, customElement } from '@chialab/dna';
@@ -42,14 +42,31 @@ class Card extends Component {
 
 ### Content Security Policy
 
-A policy without `'unsafe-inline'` in `style-src` blocks the `<style>` tags. When this happens, DNA adds the global styles to `document.adoptedStyleSheets`, which work with `style-src 'self'` too. There are some differences:
+A policy without `'unsafe-inline'` in `style-src` blocks the `<style>` tags, unless they have the nonce of the page. DNA reads the nonce from the `csp-nonce` meta tag, the same one used by Vite:
 
-- The browser reports one violation of the policy, for the first `<style>` tag that DNA tries to insert.
-- The adopted stylesheets come after all the styles of the page: with the same specificity, the rules of the component win. To override them, use a more specific selector, such as `body x-card`.
-- The `@import` rules are ignored.
-- The static `adoptedStyles` property of the component is empty.
+```html
+<meta
+    property="csp-nonce"
+    nonce="{RANDOM_NONCE}" />
+```
 
-The [scoped styles](#scoped-styles) are `<style>` tags in the template of the component, so they still need `'unsafe-inline'`.
+The server must generate a new nonce for every response, and send the same value in the header: `Content-Security-Policy: style-src 'self' 'nonce-{RANDOM_NONCE}'`.
+
+If you cannot add the meta tag, set the nonce with `setNonce`. Call it before the components are defined, so from a module imported before them:
+
+```ts
+import { setNonce } from '@chialab/dna';
+
+setNonce(window.MY_NONCE);
+```
+
+The `<style>` tags in the templates do not get the nonce on their own, because a template can also contain HTML that comes from the users. Add it with `getNonce`:
+
+```tsx
+<style nonce={getNonce()}>{'h1 { color: cadetblue; }'}</style>;
+```
+
+A page without a server, which cannot have a nonce, needs `'unsafe-inline'`.
 
 ## Scoped styles
 

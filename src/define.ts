@@ -3,6 +3,7 @@ import { type ComponentConstructor, type ComponentInstance, isComponentConstruct
 import { createDefinition } from './definition';
 import { decoratedEvents, decoratedListeners, defineListener, type EventHandler, staticListeners } from './events';
 import { defineProperty as _defineProperty, type ClassDescriptor, getPrototypeOf, hasOwn } from './helpers';
+import { getNonce } from './nonce';
 import {
     decoratedObservers,
     decoratedPropertiesDeclarations,
@@ -79,76 +80,9 @@ function finalize<T extends ComponentInstance, C extends ComponentConstructor<T>
 let stylePosition: Comment | null = null;
 
 /**
- * The `<style>` elements created for the global styles.
+ * A set of references to global stylesheets that have been adopted.
  */
 const styleElements = new Map<string | CSSStyleSheet, HTMLStyleElement>();
-
-/**
- * The stylesheets adopted by the document for the global styles, where the page blocks the `<style>` elements.
- */
-const adoptedSheets = new Map<string | CSSStyleSheet, CSSStyleSheet>();
-
-/**
- * The Content Security Policy of the page blocks the `<style>` elements.
- */
-let inlineStylesBlocked = false;
-
-/**
- * Get the CSS text of a global style.
- * @param entry The CSS string or the stylesheet.
- * @returns The CSS text.
- */
-const getStyleText = (entry: string | CSSStyleSheet): string =>
-    typeof entry === 'string'
-        ? entry
-        : Array.from(entry.cssRules ?? [])
-              .map((rule) => rule.cssText)
-              .join('\n');
-
-/**
- * Insert a global style in the document head, before the styles of the page.
- * @param entry The CSS string or the stylesheet.
- * @returns The `<style>` element, or `null` if the page blocks it.
- */
-const insertStyleElement = (entry: string | CSSStyleSheet): HTMLStyleElement | null => {
-    if (!stylePosition) {
-        stylePosition = document.createComment('dna');
-        document.head.prepend(stylePosition);
-    }
-
-    let style = styleElements.get(entry);
-    if (!style) {
-        style = document.createElement('style');
-        style.textContent = getStyleText(entry);
-    }
-    if (!style.isConnected) {
-        document.head.insertBefore(style, stylePosition);
-        if (!style.sheet && document.adoptedStyleSheets) {
-            style.remove();
-            return null;
-        }
-    }
-    styleElements.set(entry, style);
-
-    return style;
-};
-
-/**
- * Add a global style to the stylesheets adopted by the document, which are not subject to `style-src`.
- * They follow the styles of the page in the cascade, so they are used only where `<style>` elements are blocked.
- * @param entry The CSS string or the stylesheet.
- */
-const adoptStyleSheet = (entry: string | CSSStyleSheet) => {
-    let sheet = adoptedSheets.get(entry);
-    if (!sheet) {
-        sheet = new CSSStyleSheet();
-        sheet.replaceSync(getStyleText(entry));
-        adoptedSheets.set(entry, sheet);
-    }
-    if (!document.adoptedStyleSheets.includes(sheet)) {
-        document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-    }
-};
 
 /**
  * Define a component class.
@@ -238,15 +172,37 @@ export function define<T extends ComponentInstance, C extends ComponentConstruct
     }
 
     const styles: HTMLStyleElement[] = [];
-    if (typeof document !== 'undefined' && Component.globalStyles) {
-        const entries = Array.isArray(Component.globalStyles) ? Component.globalStyles : [Component.globalStyles];
-        for (const entry of entries) {
-            const style = inlineStylesBlocked ? null : insertStyleElement(entry);
-            if (style) {
+    if (typeof document !== 'undefined') {
+        if (Component.globalStyles) {
+            if (!stylePosition) {
+                stylePosition = document.createComment('dna');
+                document.head.prepend(stylePosition);
+            }
+            const entries = Array.isArray(Component.globalStyles) ? Component.globalStyles : [Component.globalStyles];
+            for (const entry of entries) {
+                let style = styleElements.get(entry);
+                if (style) {
+                    if (!style.isConnected) {
+                        document.head.insertBefore(style, stylePosition);
+                    }
+                    styles.push(style);
+                    continue;
+                }
+                style = document.createElement('style');
+                const nonce = getNonce();
+                if (nonce) {
+                    style.nonce = nonce;
+                }
+                styleElements.set(entry, style);
+                if (typeof entry === 'string') {
+                    style.textContent = entry;
+                } else {
+                    style.textContent = Array.from(entry.cssRules ?? [])
+                        .map((rule) => rule.cssText)
+                        .join('\n');
+                }
+                document.head.insertBefore(style, stylePosition);
                 styles.push(style);
-            } else {
-                inlineStylesBlocked = true;
-                adoptStyleSheet(entry);
             }
         }
     }

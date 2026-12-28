@@ -38,6 +38,8 @@ describe(
             [DNA.getObservers, 'getObservers', 'function'],
             [DNA.property, 'property', 'function'],
             [DNA.state, 'state', 'function'],
+            [DNA.getNonce, 'getNonce', 'function'],
+            [DNA.setNonce, 'setNonce', 'function'],
             [DNA.observe, 'observe', 'function'],
             [DNA.behavior, 'behavior', 'function'],
             [DNA.listen, 'listen', 'function'],
