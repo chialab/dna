@@ -272,6 +272,22 @@ class Paginator extends Component {
 
 :::
 
+### Listening to typed events
+
+`addEventListener` and `removeEventListener` read the type of the event from the `on<event name>` property of the component:
+
+```ts
+const paginator = new Paginator();
+
+paginator.addEventListener('next', (event) => {
+	console.log(event.detail); // The event is a CustomEvent<number>
+});
+```
+
+The native events keep their types, and a name without a property gets a plain `Event`. The name comes from the property, so a different `eventName` passed to `@fires` is not recognized.
+
+In the methods of the component itself, where the element is `this`, its custom events are typed as `Event | CustomEvent<number>`: use the [`listen` decorator](#declarative-listeners) instead, where the method declares the type of its event.
+
 ### Retrieving the event type in listener
 
 When a component event property is typed with `EventHandler`, the type of the event can be inferred from the property name using `EventType`.
@@ -285,7 +301,7 @@ class Paginator extends Component {
 	onnext: EventHandler<CustomEvent<number>>;
 }
 
-document.addEventListener('next', (event: EventType<Paginator, 'next'>) => {
+document.addEventListener('next', (event: EventType<Paginator, 'onnext'>) => {
 	console.log(event.detail); // Type is inferred as CustomEvent<number>
 });
 ```
