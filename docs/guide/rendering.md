@@ -773,7 +773,7 @@ In this example, once the last `<option>` element has been created, it never cha
 
 ## Use unique IDs
 
-Sometimes, you may need to generate unique IDs for your component instances, for example when associating form fields with their labels. DNA provides a `getUniqueId` utility function that can be used to generate such IDs.
+Sometimes, you may need to generate unique IDs for your component instances, for example when associating form fields with their labels. The `getComposedId` method of the component composes them from its `id`.
 
 ```tsx
 import { Component, customElement, property } from '@chialab/dna';
@@ -784,12 +784,12 @@ class MenuButton extends Component {
 		return (
 			<>
 				<button
-					aria-controls={this.getUniqueId('menu')}
+					aria-controls={this.getComposedId('menu')}
 					aria-haspopup="menu">
 					Menu
 				</button>
 				<ul
-					id={this.getUniqueId('menu')}
+					id={this.getComposedId('menu')}
 					role="menu">
 					<li role="menuitem">Item 1</li>
 					<li role="menuitem">Item 2</li>
@@ -801,4 +801,8 @@ class MenuButton extends Component {
 }
 ```
 
-When the component has an `id`, the IDs with a suffix start with it, so the page can refer to the elements of the template. In `<x-menu-button id="file">` the ID of the menu is `file-menu`. The component renders again when its `id` changes. Without an `id`, or without a suffix, the ID is generated with the name of the tag and a counter, for example `x-menu-button-1-menu`.
+In `<x-menu-button id="file">` the ID of the menu is `file-menu`, so the page can refer to it. When the component does not have an `id`, it is generated with the name of the tag and a counter, for example `x-menu-button-1-menu`. The component renders again when its `id` changes.
+
+Without a suffix, `getComposedId()` returns the `id` of the component, if any: do not use it for an element of the template.
+
+The `getUniqueId` method, that always generates the ID, is deprecated.

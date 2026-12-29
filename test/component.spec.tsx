@@ -2677,18 +2677,14 @@ describe(
             expect(otherChildDiv.id).toBe('test-component-73-2-child');
         });
 
-        it('#getUniqueId should start with the id of the component', () => {
+        it('#getComposedId', () => {
             const render = vi.fn();
             const TestElement = DNA.define(
-                'test-component-unique-id-1',
+                'test-component-composed-id-1',
                 class extends DNA.Component {
                     render() {
                         render();
-                        return (
-                            <div id={this.getUniqueId()}>
-                                <div id={this.getUniqueId('child', 'inner')}>Test</div>
-                            </div>
-                        );
+                        return <div id={this.getComposedId('child', 'inner')}>Test</div>;
                     }
                 }
             );
@@ -2696,21 +2692,20 @@ describe(
             const element = new TestElement();
             element.id = 'crew';
             wrapper.appendChild(element);
-            const parentDiv = element.childNodes[0] as HTMLDivElement;
-            const childDiv = parentDiv.childNodes[0] as HTMLDivElement;
+            const child = element.childNodes[0] as HTMLDivElement;
             expect(render).toHaveBeenCalledTimes(1);
-            expect(parentDiv.id).toBe('test-component-unique-id-1-1');
-            expect(childDiv.id).toBe('crew-child-inner');
+            expect(child.id).toBe('crew-child-inner');
+            expect(element.getComposedId()).toBe('crew');
+            expect(element.getUniqueId('child')).toBe('test-component-composed-id-1-1-child');
 
             element.id = 'mission';
-            expect(childDiv.id).toBe('mission-child-inner');
-            expect(element.getUniqueId('child', 'inner')).toBe('mission-child-inner');
+            expect(child.id).toBe('mission-child-inner');
             element.setAttribute('id', 'mission');
             expect(render).toHaveBeenCalledTimes(2);
 
             element.removeAttribute('id');
-            expect(childDiv.id).toBe('test-component-unique-id-1-1-child-inner');
-            expect(parentDiv.id).toBe('test-component-unique-id-1-1');
+            expect(child.id).toBe('test-component-composed-id-1-1-child-inner');
+            expect(element.getComposedId()).toBe('test-component-composed-id-1-1');
         });
 
         describe('#forceUpdate', () => {
