@@ -2118,6 +2118,26 @@ describe(
                 expect(Array.from(element.querySelector('.content')?.childNodes ?? [])).toEqual([first, second]);
             });
 
+            it.each<[string, () => unknown]>([
+                ['append', () => other.append(first, second)],
+                ['prepend', () => other.prepend(first, second)],
+                ['replaceChildren', () => other.replaceChildren(first, second)],
+                ['before', () => sibling().before(first, second)],
+                ['after', () => sibling().after(first, second)],
+                ['replaceWith', () => sibling().replaceWith(first, second)],
+            ])('should release the children moved together with `%s`', (_name, move) => {
+                const last = document.createElement('u');
+                element.append(last);
+                const callback = vi.spyOn(element, 'childListChangedCallback');
+                move();
+                expect(first.parentNode).toBe(other);
+                expect(second.parentNode).toBe(other);
+                expect(first.nextSibling).toBe(second);
+                expect(callback).toHaveBeenCalledOnce();
+                expect(element.slotChildNodes).toEqual([last]);
+                expect(Array.from(element.querySelector('.content')?.childNodes ?? [])).toEqual([last]);
+            });
+
             it.skipIf(!('moveBefore' in Element.prototype))('should add a child with `moveBefore`', () => {
                 const node = sibling();
                 (element as unknown as { moveBefore: Node['insertBefore'] }).moveBefore(node, second);

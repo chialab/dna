@@ -70,6 +70,15 @@ const nativeParentNode = typeof Node !== 'undefined' ? getOwnPropertyDescriptors
 const nativeAppendChild = typeof Node !== 'undefined' ? Node.prototype.appendChild : undefined;
 
 /**
+ * Get the parent of a node in the document, also when it is the child of a component that is not connected.
+ * @param node The node.
+ * @returns The parent node, or null.
+ */
+export function getNativeParent(node: Node): Node | null {
+    return nativeParentNode?.get ? nativeParentNode.get.call(node) : node.parentNode;
+}
+
+/**
  * Append a node without checking the realm it belongs to.
  * @param parent The parent node.
  * @param node The node to append.
@@ -91,12 +100,12 @@ function appendNode(parent: Node, node: Node): void {
  * @returns Whether the node is the component or is in its rendered tree.
  */
 function isRenderedBy(node: Node | null, realm: Realm): boolean {
-    let current: Node | null | undefined = node;
+    let current = node;
     while (current && current !== realm.node) {
         if (getParentRealm(current) === realm) {
             return false;
         }
-        current = nativeParentNode?.get?.call(current) as Node | null | undefined;
+        current = getNativeParent(current);
     }
     return !!current;
 }
@@ -113,7 +122,7 @@ function releaseMovedNode(node: Node): void {
         // an open realm is moving its own nodes
         return;
     }
-    const parent = nativeParentNode?.get?.call(node) as Node | null | undefined;
+    const parent = getNativeParent(node);
     if (!parent || getOwnerRealm(parent)?.updating || (isComponent(parent) && parent.realm.updating)) {
         // a component can render the children it has received from another one
         return;
@@ -128,10 +137,19 @@ function releaseMovedNode(node: Node): void {
  * @param nodes The arguments of a native method. The ones that are not nodes are ignored.
  */
 function releaseMovedNodes(nodes: unknown[]): void {
-    for (const node of nodes) {
-        if (node && typeof node === 'object') {
-            releaseMovedNode(node as Node);
-        }
+    const movedNodes = nodes.filter((node): node is Node => !!node && typeof node === 'object');
+    const realms = new Set(movedNodes.map(getParentRealm).filter((realm) => !!realm));
+    // a component renders again when a child is released: it has to wait for all of them, or it would take back the
+    // ones that still belong to it
+    realms.forEach((realm) => {
+        realm.collectChangesStart();
+    });
+    try {
+        movedNodes.forEach(releaseMovedNode);
+    } finally {
+        realms.forEach((realm) => {
+            realm.collectChangesEnd();
+        });
     }
 }
 

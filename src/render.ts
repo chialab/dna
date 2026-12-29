@@ -26,6 +26,7 @@ import {
     type TreeProperties,
 } from './JSX';
 import { getProperty } from './property';
+import { getNativeParent } from './Realm';
 
 /**
  * The type of a hook state.
@@ -1382,6 +1383,27 @@ const indexOfContext = (children: Context[], context: Context) => {
 };
 
 /**
+ * Find the node to insert before, among the children of a parent from a position on.
+ * A node the renderer does not own can be moved elsewhere by the page, while the list still holds its context until
+ * the render drops it: such a node is not in the parent any more, and nothing can be inserted before it.
+ * @param parentContext The parent context.
+ * @param index The position to start from.
+ * @returns The node, or `null` to insert at the end.
+ */
+const getAnchor = (parentContext: Context, index: number): Node | null => {
+    const parentNode = parentContext.node;
+    const children = parentContext.children ?? [];
+    const slotChildNodes = isComponent(parentNode) && !parentContext.shadow ? parentNode.slotChildNodes : null;
+    for (let i = index; i < children.length; i++) {
+        const { node } = children[i];
+        if (slotChildNodes ? slotChildNodes.includes(node) : getNativeParent(node) === parentNode) {
+            return node;
+        }
+    }
+    return null;
+};
+
+/**
  * Remove a node from the render tree.
  * @param parentContext The parent context.
  * @param childContext The child context to remove.
@@ -1484,7 +1506,7 @@ const insertNode = (parentContext: Context, childContext: Context, rootContext: 
             parentContext.node.appendChild(childContext.node);
             parentContext.children.push(childContext);
         } else {
-            parentContext.node.insertBefore(childContext.node, parentContext.children[pos].node);
+            parentContext.node.insertBefore(childContext.node, getAnchor(parentContext, pos));
             parentContext.children.splice(pos, 0, childContext);
         }
         childContext.index = pos;
@@ -1607,7 +1629,7 @@ const reconcileNodes = (parentContext: Context, start: number, end: number) => {
     // already in its final position and can be used as the anchor of the insertion
     const sequence = getSequence(positions);
     let cursor = sequence.length - 1;
-    let anchor = currentChildren[last]?.node ?? null;
+    let anchor = getAnchor(parentContext, last);
     for (let i = count - 1; i >= 0; i--) {
         const childContext = currentChildren[start + i];
         if (cursor >= 0 && sequence[cursor] === i) {
