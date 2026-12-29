@@ -100,6 +100,41 @@ describe('typings', () => {
         expectTypeOf(element.focus).toEqualTypeOf<(options?: FocusOptions) => void>();
     });
 
+    test('should have component members in every builtin element', () => {
+        class TestElement extends HTML.Anchor {
+            count = 1;
+
+            override connectedCallback() {
+                super.connectedCallback();
+                this.addBehavior({ connect: () => undefined, disconnect: () => undefined });
+            }
+
+            override stateChangedCallback<P extends keyof this>(
+                propertyName: P,
+                oldValue: this[P] | undefined,
+                newValue: this[P]
+            ) {
+                super.stateChangedCallback(propertyName, oldValue, newValue);
+            }
+        }
+
+        const element = new TestElement();
+        expectTypeOf(element.href).toEqualTypeOf<string>();
+        expectTypeOf(element.assign({})).toEqualTypeOf<TestElement>();
+        expectTypeOf(element.getInnerPropertyValue('count')).toEqualTypeOf<number>();
+        // @ts-expect-error The value must have the type of the property.
+        element.setInnerPropertyValue('count', 'one');
+        // @ts-expect-error The node must be an anchor.
+        expectTypeOf(new HTML.Anchor(document.createElement('div'))).toExtend<HTMLAnchorElement>();
+    });
+
+    test('should keep the static members of the track element', () => {
+        expectTypeOf(HTML.Track.NONE).toEqualTypeOf<0>();
+        expectTypeOf(HTML.Track.LOADING).toEqualTypeOf<1>();
+        expectTypeOf(HTML.Track.LOADED).toEqualTypeOf<2>();
+        expectTypeOf(HTML.Track.ERROR).toEqualTypeOf<3>();
+    });
+
     test('should add custom properties', () => {
         @customElement('x-test')
         class TestElement extends Component {
