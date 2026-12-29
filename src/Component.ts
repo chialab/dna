@@ -17,7 +17,7 @@ import {
     type ListenerConfig,
     undelegateEventListener,
 } from './events';
-import { uniqueId } from './factories';
+import { composedId, uniqueId } from './factories';
 import type { HTML as HTMLNamespace } from './HTML';
 import { type Constructor, defineProperty, hasOwn, plainObject, setPrototypeOf } from './helpers';
 import { afterHydration } from './hydration';
@@ -112,13 +112,14 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          */
         static get observedAttributes(): string[] {
             const { properties: propertiesDescriptor } = getDefinition(this.prototype as ComponentInstance);
-            const attributes: string[] = [];
+            // the ids composed for the template start with the one of the component
+            const attributes: string[] = ['id'];
             if (!propertiesDescriptor) {
                 return attributes;
             }
             for (const key in propertiesDescriptor) {
                 const prop = propertiesDescriptor[key as keyof typeof propertiesDescriptor];
-                if (prop?.attribute && !prop.state) {
+                if (prop?.attribute && !prop.state && !attributes.includes(prop.attribute)) {
                     attributes.push(prop.attribute);
                 }
             }
@@ -443,6 +444,9 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         attributeChangedCallback(attributeName: string, oldValue: null | string, newValue: string | null) {
             const property = getPropertyForAttribute(this, attributeName);
             if (!property) {
+                if (attributeName === 'id' && oldValue !== newValue) {
+                    this.requestUpdate();
+                }
                 return;
             }
 
@@ -756,9 +760,19 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          * Generate a unique ID for the component instance.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
+         * @deprecated Use `getComposedId` instead.
          */
         getUniqueId(...suffixex: string[]): string {
             return uniqueId(this, ...suffixex);
+        }
+
+        /**
+         * Compose an ID with the `id` of the component, or with a generated one when the component does not have it.
+         * @param suffixes A list of suffixes to append to the ID.
+         * @returns The `id` of the component, or the generated one, followed by the suffixes.
+         */
+        getComposedId(...suffixes: string[]): string {
+            return composedId(this, ...suffixes);
         }
 
         /**

@@ -25,3 +25,13 @@ export function uniqueId(context: Node, ...suffixex: (string | null | undefined)
     }
     return id;
 }
+
+/**
+ * Compose an identifier with the `id` of an element, or with a generated one when the element does not have it.
+ * @param context The element to use as context.
+ * @param suffixes A list of suffixes to append to the ID.
+ * @returns The `id` of the element, or the generated one, followed by the suffixes.
+ */
+export function composedId(context: Element, ...suffixes: (string | null | undefined)[]): string {
+    return [context.id || uniqueId(context), ...suffixes].filter(Boolean).join('-');
+}

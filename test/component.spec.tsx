@@ -2677,6 +2677,37 @@ describe(
             expect(otherChildDiv.id).toBe('test-component-73-2-child');
         });
 
+        it('#getComposedId', () => {
+            const render = vi.fn();
+            const TestElement = DNA.define(
+                'test-component-composed-id-1',
+                class extends DNA.Component {
+                    render() {
+                        render();
+                        return <div id={this.getComposedId('child', 'inner')}>Test</div>;
+                    }
+                }
+            );
+
+            const element = new TestElement();
+            element.id = 'crew';
+            wrapper.appendChild(element);
+            const child = element.childNodes[0] as HTMLDivElement;
+            expect(render).toHaveBeenCalledTimes(1);
+            expect(child.id).toBe('crew-child-inner');
+            expect(element.getComposedId()).toBe('crew');
+            expect(element.getUniqueId('child')).toBe('test-component-composed-id-1-1-child');
+
+            element.id = 'mission';
+            expect(child.id).toBe('mission-child-inner');
+            element.setAttribute('id', 'mission');
+            expect(render).toHaveBeenCalledTimes(2);
+
+            element.removeAttribute('id');
+            expect(child.id).toBe('test-component-composed-id-1-1-child-inner');
+            expect(element.getComposedId()).toBe('test-component-composed-id-1-1');
+        });
+
         describe('#forceUpdate', () => {
             it('should render again after an error in the render method', () => {
                 const updatedCallback = vi.fn();

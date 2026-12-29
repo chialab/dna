@@ -52,7 +52,7 @@ describe('Definition', () => {
 
     it('should use what is added to an empty definition', () => {
         const TestElement = DNA.define('test-definition-9', class extends DNA.Component {});
-        expect(TestElement.observedAttributes).toEqual([]);
+        expect(TestElement.observedAttributes).toEqual(['id']);
         expect(DNA.getProperty(new TestElement(), 'title')).toBeUndefined();
         expect(DNA.getDefinition(TestElement.prototype)).toEqual({});
 
