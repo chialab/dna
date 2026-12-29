@@ -112,13 +112,14 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          */
         static get observedAttributes(): string[] {
             const { properties: propertiesDescriptor } = getDefinition(this.prototype as ComponentInstance);
-            const attributes: string[] = [];
+            // the ids generated for the template start with the one of the component
+            const attributes: string[] = ['id'];
             if (!propertiesDescriptor) {
                 return attributes;
             }
             for (const key in propertiesDescriptor) {
                 const prop = propertiesDescriptor[key as keyof typeof propertiesDescriptor];
-                if (prop?.attribute && !prop.state) {
+                if (prop?.attribute && !prop.state && !attributes.includes(prop.attribute)) {
                     attributes.push(prop.attribute);
                 }
             }
@@ -443,6 +444,9 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
         attributeChangedCallback(attributeName: string, oldValue: null | string, newValue: string | null) {
             const property = getPropertyForAttribute(this, attributeName);
             if (!property) {
+                if (attributeName === 'id' && oldValue !== newValue) {
+                    this.requestUpdate();
+                }
                 return;
             }
 
@@ -754,11 +758,14 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
         getUniqueId(...suffixex: string[]): string {
-            return uniqueId(this, ...suffixex);
+            const suffix = suffixex.filter(Boolean).join('-');
+            // without a suffix it would be the same id of the component
+            return this.id && suffix ? `${this.id}-${suffix}` : uniqueId(this, ...suffixex);
         }
 
         /**

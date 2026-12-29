@@ -2677,6 +2677,42 @@ describe(
             expect(otherChildDiv.id).toBe('test-component-73-2-child');
         });
 
+        it('#getUniqueId should start with the id of the component', () => {
+            const render = vi.fn();
+            const TestElement = DNA.define(
+                'test-component-unique-id-1',
+                class extends DNA.Component {
+                    render() {
+                        render();
+                        return (
+                            <div id={this.getUniqueId()}>
+                                <div id={this.getUniqueId('child', 'inner')}>Test</div>
+                            </div>
+                        );
+                    }
+                }
+            );
+
+            const element = new TestElement();
+            element.id = 'crew';
+            wrapper.appendChild(element);
+            const parentDiv = element.childNodes[0] as HTMLDivElement;
+            const childDiv = parentDiv.childNodes[0] as HTMLDivElement;
+            expect(render).toHaveBeenCalledTimes(1);
+            expect(parentDiv.id).toBe('test-component-unique-id-1-1');
+            expect(childDiv.id).toBe('crew-child-inner');
+
+            element.id = 'mission';
+            expect(childDiv.id).toBe('mission-child-inner');
+            expect(element.getUniqueId('child', 'inner')).toBe('mission-child-inner');
+            element.setAttribute('id', 'mission');
+            expect(render).toHaveBeenCalledTimes(2);
+
+            element.removeAttribute('id');
+            expect(childDiv.id).toBe('test-component-unique-id-1-1-child-inner');
+            expect(parentDiv.id).toBe('test-component-unique-id-1-1');
+        });
+
         describe('#forceUpdate', () => {
             it('should render again after an error in the render method', () => {
                 const updatedCallback = vi.fn();

@@ -800,3 +800,5 @@ class MenuButton extends Component {
 	}
 }
 ```
+
+When the component has an `id`, the IDs with a suffix start with it, so the page can refer to the elements of the template. In `<x-menu-button id="file">` the ID of the menu is `file-menu`. The component renders again when its `id` changes. Without an `id`, or without a suffix, the ID is generated with the name of the tag and a counter, for example `x-menu-button-1-menu`.

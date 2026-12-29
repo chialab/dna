@@ -312,6 +312,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -624,6 +625,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -936,6 +938,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -1248,6 +1251,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -1560,6 +1564,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -1872,6 +1877,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -2184,6 +2190,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -2496,6 +2503,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -2808,6 +2816,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -3120,6 +3129,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -3432,6 +3442,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -3744,6 +3755,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -4056,6 +4068,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -4368,6 +4381,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -4680,6 +4694,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -4992,6 +5007,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -5304,6 +5320,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -5616,6 +5633,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -5928,6 +5946,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -6240,6 +6259,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -6552,6 +6572,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -6864,6 +6885,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -7176,6 +7198,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -7488,6 +7511,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -7800,6 +7824,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -8112,6 +8137,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -8424,6 +8450,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -8736,6 +8763,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -9048,6 +9076,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -9360,6 +9389,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -9672,6 +9702,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -9984,6 +10015,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -10296,6 +10328,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -10608,6 +10641,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -10920,6 +10954,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -11232,6 +11267,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -11545,6 +11581,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -11857,6 +11894,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -12169,6 +12207,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -12481,6 +12520,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -12793,6 +12833,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -13106,6 +13147,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -13418,6 +13460,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -13730,6 +13773,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -14042,6 +14086,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -14354,6 +14399,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -14666,6 +14712,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -14978,6 +15025,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -15290,6 +15338,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -15602,6 +15651,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -15914,6 +15964,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -16226,6 +16277,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -16538,6 +16590,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -16850,6 +16903,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -17162,6 +17216,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -17474,6 +17529,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -17786,6 +17842,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -18098,6 +18155,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -18410,6 +18468,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -18722,6 +18781,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -19034,6 +19094,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -19346,6 +19407,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -19658,6 +19720,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -19970,6 +20033,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -20282,6 +20346,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -20594,6 +20659,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -20906,6 +20972,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
@@ -21218,6 +21285,7 @@ export declare namespace HTML {
 
         /**
          * Generate a unique ID for the component instance.
+         * With a suffix, it starts with the `id` of the component, if any: `<id>-<suffix>`.
          * @param suffixex A list of suffixes to append to the generated ID.
          * @return A unique identifier string.
          */
