@@ -450,6 +450,168 @@ describe('Behaviors', () => {
         });
     });
 
+    describe('update', () => {
+        const createUpdatable = (name = 'test', update?: () => void) =>
+            Object.assign(createBehavior(log, name), {
+                update: vi.fn(() => {
+                    log.push(`${name}:update`);
+                    update?.();
+                }),
+            });
+
+        it('should run after every render, but not after the one that connects', () => {
+            @DNA.customElement('test-behaviors-update-1')
+            class TestElement extends DNA.Component {
+                @DNA.property({ type: Number })
+                value = 0;
+
+                @DNA.property({ type: Number, update: false })
+                silent = 0;
+
+                @DNA.behavior()
+                test = createUpdatable('test', () => log.push(this.textContent ?? ''));
+
+                updatedCallback() {
+                    super.updatedCallback();
+                    log.push('updatedCallback');
+                }
+
+                render() {
+                    return <span>{this.value}</span>;
+                }
+            }
+
+            const element = new TestElement();
+            wrapper.append(element);
+            expect(log).toEqual(['updatedCallback', 'test:connect']);
+
+            log.length = 0;
+            element.value = 1;
+            expect(log).toEqual(['updatedCallback', 'test:update', '1']);
+
+            log.length = 0;
+            element.silent = 1;
+            expect(log).toEqual([]);
+
+            element.assign({ value: 2, silent: 2 });
+            expect(log).toEqual(['updatedCallback', 'test:update', '2']);
+
+            log.length = 0;
+            element.remove();
+            element.value = 3;
+            expect(log).toEqual(['test:disconnect']);
+
+            log.length = 0;
+            wrapper.append(element);
+            expect(log).toEqual(['updatedCallback', 'test:connect']);
+        });
+
+        it('should run only while the condition is true', () => {
+            @DNA.customElement('test-behaviors-update-2')
+            class TestElement extends DNA.Component {
+                @DNA.property({ type: Boolean })
+                open = false;
+
+                @DNA.behavior({ when: (host: TestElement) => host.open })
+                test = createUpdatable();
+            }
+
+            const element = new TestElement();
+            wrapper.append(element);
+            element.requestUpdate();
+            expect(log).toEqual([]);
+
+            element.open = true;
+            expect(log).toEqual(['test:connect']);
+
+            element.requestUpdate();
+            expect(log).toEqual(['test:connect', 'test:update']);
+
+            element.open = false;
+            expect(log).toEqual(['test:connect', 'test:update', 'test:disconnect']);
+        });
+
+        it('should run for a render forced while the changes are collected', () => {
+            @DNA.customElement('test-behaviors-update-3')
+            class TestElement extends DNA.Component {
+                @DNA.behavior()
+                test = createUpdatable();
+            }
+
+            const element = new TestElement();
+            wrapper.append(element);
+            element.collectUpdatesStart();
+            element.forceUpdate();
+            expect(element.test.update).not.toHaveBeenCalled();
+            element.collectUpdatesEnd();
+            expect(element.test.update).toHaveBeenCalledOnce();
+        });
+
+        it('should support behaviors that change the state', () => {
+            @DNA.customElement('test-behaviors-update-4')
+            class TestElement extends DNA.Component {
+                @DNA.state({ type: Number })
+                size = 0;
+
+                @DNA.behavior()
+                test = createUpdatable('test', () => {
+                    this.size = 2;
+                });
+
+                render() {
+                    return <span>{this.size}</span>;
+                }
+            }
+
+            const element = new TestElement();
+            wrapper.append(element);
+            element.requestUpdate();
+            expect(element.textContent).toBe('2');
+            expect(element.test.update).toHaveBeenCalledTimes(2);
+        });
+
+        it('should update the others if a behavior throws', () => {
+            @DNA.customElement('test-behaviors-update-5')
+            class TestElement extends DNA.Component {
+                @DNA.behavior()
+                first = createUpdatable('first', () => {
+                    throw new Error('update error');
+                });
+
+                @DNA.behavior()
+                second = createUpdatable('second');
+            }
+
+            const element = new TestElement();
+            wrapper.append(element);
+            expect(() => element.requestUpdate()).toThrow('update error');
+            expect(element.second.update).toHaveBeenCalledOnce();
+        });
+
+        it('should not run after a render that throws', () => {
+            @DNA.customElement('test-behaviors-update-6')
+            class TestElement extends DNA.Component {
+                broken = false;
+
+                @DNA.behavior()
+                test = createUpdatable();
+
+                render() {
+                    if (this.broken) {
+                        throw new Error('render error');
+                    }
+                    return <span />;
+                }
+            }
+
+            const element = new TestElement();
+            wrapper.append(element);
+            element.broken = true;
+            expect(() => element.requestUpdate()).toThrow('render error');
+            expect(element.test.update).not.toHaveBeenCalled();
+        });
+    });
+
     describe('eager', () => {
         const define = (name: string, eager: boolean | undefined) => {
             @DNA.customElement(name)
