@@ -4,6 +4,7 @@ import {
     bindBehavior,
     connectBehaviors,
     disconnectBehaviors,
+    markRendered,
     unbindBehavior,
     updateBehaviors,
 } from './behaviors';
@@ -694,6 +695,7 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
                     this._closeCollection();
                 }
                 this.updatedCallback();
+                markRendered(this);
             } finally {
                 // after the callback, as on connection: a behavior can use what the callback prepared
                 if (!isCollectingUpdates(this)) {

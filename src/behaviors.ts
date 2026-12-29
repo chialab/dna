@@ -16,6 +16,11 @@ export interface Behavior {
      * Stop the behavior and release its resources.
      */
     disconnect(): unknown;
+    /**
+     * Read again the values of the component and the rendered nodes.
+     * It is called after every render of the component, while the behavior is connected.
+     */
+    update?(): unknown;
 }
 
 /**
@@ -64,6 +69,10 @@ interface BehaviorsState {
      * Whether the component is connected and rendered, so its behaviors can be connected.
      */
     ready: boolean;
+    /**
+     * Whether the component has rendered since the last evaluation of the conditions.
+     */
+    rendered?: boolean;
 }
 
 /**
@@ -117,20 +126,37 @@ const toggle = (binding: Binding, active: boolean): void => {
 };
 
 /**
+ * Mark a component as rendered: its connected behaviors are updated with the next evaluation of the conditions.
+ * @param element The component instance.
+ */
+export const markRendered = (element: ComponentInstance): void => {
+    ensureState(element).rendered = true;
+};
+
+/**
  * Connect and disconnect the behaviors of a connected component according to their conditions.
+ * After a render, the ones that were already connected are updated.
  * @param element The component instance.
  */
 export const updateBehaviors = (element: ComponentInstance): void => {
     const state = (element as ComponentInstance & { [BEHAVIORS_SYMBOL]?: BehaviorsState })[BEHAVIORS_SYMBOL];
-    const bindings = state?.bindings;
-    if (!state?.ready || !bindings) {
+    if (!state) {
+        return;
+    }
+    const { bindings, rendered } = state;
+    state.rendered = false;
+    if (!state.ready || !bindings) {
         return;
     }
     forEachBinding([...bindings], (binding) => {
         // a previous behavior may have disconnected the component, or removed this one
         if (state.ready && bindings.includes(binding)) {
             const { when } = binding.options;
+            const { active } = binding;
             toggle(binding, !when || !!when.call(element, element));
+            if (rendered && active && binding.active) {
+                binding.behavior.update?.();
+            }
         }
     });
 };

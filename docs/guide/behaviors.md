@@ -19,6 +19,8 @@ export interface Behavior {
 - `disconnect` **undoes everything** that `connect` did: listeners, observers, timers, attributes.
 - It can be **connected again**, because a component can be removed from the page and added back.
 
+A behavior can also have an `update` method, that DNA calls [after every render](#update-after-the-render).
+
 DNA does not provide behaviors, it binds them to the lifecycle. The contract does not depend on DNA, so the same behavior can be used with any element, and libraries that follow it can be used as they are.
 
 ## Write a behavior
@@ -126,6 +128,32 @@ The behavior only changes the state: the view follows from the render. There is 
 
 The field must not be private (`#field`): the component has to read it. In TypeScript it can be `protected` or `private`.
 
+## Update after the render
+
+Some behaviors depend on values that change while they are connected: the nodes to observe, the attributes to write on the component. Give them an `update` method, and DNA calls it after every render of the component:
+
+```ts
+export function labelBehavior(element: HTMLElement, options: { label(): string }): Behavior {
+	const update = () => {
+		element.setAttribute('aria-label', options.label());
+	};
+
+	return {
+		connect: update,
+		update,
+		disconnect() {
+			element.removeAttribute('aria-label');
+		},
+	};
+}
+```
+
+- It is called after `updatedCallback`, only while the behavior is connected. It is not called for the render that connects it: `connect` already reads the current values.
+- The changes made together with `assign` render once, so they call it once. The properties with `update: false` do not render, and do not call it.
+- It runs often: compare the new values with the previous ones, and do nothing if they are the same. As with `updatedCallback`, a change of the state without a condition starts an infinite loop.
+
+For a change that does not render, call `update` on the behavior yourself.
+
 ## Connect on a condition
 
 With the `when` option the behavior is connected only while the condition is true:
@@ -170,7 +198,7 @@ When a behavior is disconnected during an interaction, such as a drag, it should
 
 `connect` and `disconnect` are not awaited. If a behavior starts something asynchronous, it must handle a disconnection that happens in the meantime.
 
-If a behavior throws, the others are still connected or disconnected, then the first error is thrown.
+If a behavior throws, the others are still connected, updated or disconnected, then the first error is thrown.
 
 ## Override a behavior
 
