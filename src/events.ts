@@ -545,9 +545,9 @@ export type EventName<T> =
     keyof HTMLElementEventMap | { [P in keyof T]: P extends `on${infer N}` ? N : never }[keyof T] | (string & {});
 
 /**
- * The type of a native event, `Event` when the name is not a native one.
+ * The type of a native event, also of the media elements, `Event` when the name is not a native one.
  */
-type NativeEvent<K extends string> = K extends keyof HTMLElementEventMap ? HTMLElementEventMap[K] : Event;
+type NativeEvent<K extends string> = K extends keyof HTMLVideoElementEventMap ? HTMLVideoElementEventMap[K] : Event;
 
 /**
  * The event of a handler. `Event` is ignored: it is there for the handlers that override a native one.

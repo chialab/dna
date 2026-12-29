@@ -282,15 +282,20 @@ describe('typings', () => {
     });
 
     test('should keep the types of the native events in listeners', () => {
-        type NativeEvents<T extends HTMLElement> = {
-            [K in keyof HTMLElementEventMap]: EventByName<T, K>;
+        type NativeEvents<T extends HTMLElement, Events = HTMLElementEventMap> = {
+            [K in keyof Events & string]: EventByName<T, K>;
         };
 
         const element = new (class extends Component {})();
-        const video = new (class extends HTML.Video {})();
+        const video = new (class extends HTML.Video {
+            connectedCallback(): void {
+                super.connectedCallback();
+                this.addEventListener('enterpictureinpicture', (event) => event.pictureInPictureWindow);
+            }
+        })();
         expectTypeOf<NativeEvents<typeof element>>().toEqualTypeOf<HTMLElementEventMap>();
-        expectTypeOf<NativeEvents<typeof video>>().toEqualTypeOf<HTMLElementEventMap>();
-        video.addEventListener('enterpictureinpicture', (event) => expectTypeOf(event).toExtend<Event>());
+        expectTypeOf<NativeEvents<typeof video, HTMLVideoElementEventMap>>().toEqualTypeOf<HTMLVideoElementEventMap>();
+        video.addEventListener('encrypted', (event) => expectTypeOf(event).toEqualTypeOf<MediaEncryptedEvent>());
     });
 
     describe('JSX', () => {
