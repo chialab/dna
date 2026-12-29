@@ -748,6 +748,31 @@ Now the resulting DOM would be:
 </dialog>
 ```
 
+### Copy a component
+
+Copying a rendered component with `cloneNode(true)`, or an element that contains one, is **not supported**. The nodes of the template are in the page together with the slotted children, so the copy takes all of them as its children, and renders the template again around them:
+
+```html
+<!-- the component -->
+<my-card><div class="card"><p>Text</p></div></my-card>
+
+<!-- its copy -->
+<my-card><div class="card"><div class="card"><p>Text</p></div></div></my-card>
+```
+
+The same happens when the `innerHTML` of a rendered component is used to create another one. Keep the markup in a `<template>`, where the components are not rendered yet, and copy its content:
+
+```html
+<template id="card">
+	<my-card><p>Text</p></my-card>
+</template>
+```
+
+```ts
+const template = document.querySelector<HTMLTemplateElement>('#card')!;
+document.body.append(document.importNode(template.content, true));
+```
+
 ## Keyed elements
 
 DNA optimizes rendering re-using elements when possible, comparing the tag name for elements, content for text nodes and constructor for components. Sometimes, you may prefer re-create a node instead of reusing the previous one. In this cases, you can use the `key` attribute to define an unique slug for the component that will be used for comparisons.
