@@ -350,6 +350,64 @@ describe(
                 expect(ul.childNodes).toHaveLength(3);
             });
 
+            it('should render the elements after a list when one of its nodes is moved elsewhere', () => {
+                const List = DNA.define(
+                    'test-render-moved-ref',
+                    class extends DNA.Component {
+                        render() {
+                            return (
+                                <ul>
+                                    {this.childNodesBySlot().map((node) => (
+                                        <li ref={node as HTMLElement} />
+                                    ))}
+                                    <li class="last" />
+                                </ul>
+                            );
+                        }
+                    }
+                );
+                const list = new List();
+                const nodes = [1, 2, 3].map(() => document.createElement('li'));
+                list.append(...nodes);
+                const other = document.createElement('ul');
+                wrapper.append(list, other);
+                const ul = list.querySelector('ul') as HTMLElement;
+
+                nodes.forEach((node, index) => {
+                    expect(() => other.append(node)).not.toThrow();
+                    expect(Array.from(ul.children)).toEqual([...nodes.slice(index + 1), ul.querySelector('.last')]);
+                    expect(ul.querySelectorAll('.last')).toHaveLength(1);
+                });
+                expect(Array.from(other.children)).toEqual(nodes);
+
+                list.append(...nodes);
+                expect(Array.from(ul.children)).toEqual([...nodes, ul.querySelector('.last')]);
+                expect(other.children).toHaveLength(0);
+            });
+
+            it('should reorder a fragment when the node that follows it is moved elsewhere', () => {
+                let rotate: ((value: boolean) => unknown) | undefined;
+                const Items = () => {
+                    const [rotated, setRotated] = DNA.useState(false);
+                    rotate = setRotated;
+                    return (rotated ? ['b', 'c', 'a'] : ['a', 'b', 'c']).map((key) => <li key={key}>{key}</li>);
+                };
+                const node = document.createElement('li');
+                const list = DNA.render(
+                    <ul>
+                        <Items />
+                        <li ref={node} />
+                        <li>last</li>
+                    </ul>,
+                    wrapper
+                ) as HTMLElement;
+                const other = document.createElement('ul');
+                other.append(node);
+                expect(() => rotate?.(true)).not.toThrow();
+                expect(Array.from(list.children, (item) => item.textContent)).toEqual(['b', 'c', 'a', 'last']);
+                expect(node.parentNode).toBe(other);
+            });
+
             it('should remove nodes inside component', () => {
                 const Parent = DNA.define(
                     'test-render-14',
