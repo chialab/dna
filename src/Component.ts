@@ -17,7 +17,7 @@ import {
     type ListenerConfig,
     undelegateEventListener,
 } from './events';
-import { getComposedId, getUniqueId } from './factories';
+import { composedId, uniqueId } from './factories';
 import type { HTML as HTMLNamespace } from './HTML';
 import { type Constructor, defineProperty, hasOwn, plainObject, setPrototypeOf } from './helpers';
 import { afterHydration } from './hydration';
@@ -763,7 +763,7 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          * @deprecated Use `getComposedId` instead.
          */
         getUniqueId(...suffixex: string[]): string {
-            return getUniqueId(this, ...suffixex);
+            return uniqueId(this, ...suffixex);
         }
 
         /**
@@ -772,7 +772,7 @@ export const extend = <T extends HTMLElement, C extends Constructor<HTMLElement>
          * @returns The `id` of the component, or the generated one, followed by the suffixes.
          */
         getComposedId(...suffixes: string[]): string {
-            return getComposedId(this, ...suffixes);
+            return composedId(this, ...suffixes);
         }
 
         /**

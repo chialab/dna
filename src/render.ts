@@ -1,7 +1,7 @@
 import { type ComponentConstructor, type ComponentInstance, isComponent } from './Component';
 import { css } from './css';
 import type { HTMLTagNameMap } from './Elements';
-import { getUniqueId } from './factories';
+import { uniqueId } from './factories';
 import {
     getOwnPropertyDescriptor,
     getPropertyDescriptor,
@@ -480,7 +480,7 @@ export class Context {
      */
     useId(suffix?: string): string {
         const ref = this.node;
-        return this.useMemo(() => getUniqueId(ref, `${this.hookIndex}`, suffix), [this.hookIndex, suffix]);
+        return this.useMemo(() => uniqueId(ref, `${this.hookIndex}`, suffix), [this.hookIndex, suffix]);
     }
 
     /**

@@ -6,7 +6,7 @@ const ids = new WeakMap<Node, string>();
  * @param context The HTMLElement or FunctionComponent to use as context for generating the unique ID.
  * @returns A unique identifier string.
  */
-export function getUniqueId(context: Node, ...suffixex: (string | null | undefined)[]): string {
+export function uniqueId(context: Node, ...suffixex: (string | null | undefined)[]): string {
     let id: string;
     if (!ids.has(context)) {
         const tag =
@@ -32,6 +32,6 @@ export function getUniqueId(context: Node, ...suffixex: (string | null | undefin
  * @param suffixes A list of suffixes to append to the ID.
  * @returns The `id` of the element, or the generated one, followed by the suffixes.
  */
-export function getComposedId(context: Element, ...suffixes: (string | null | undefined)[]): string {
-    return [context.id || getUniqueId(context), ...suffixes].filter(Boolean).join('-');
+export function composedId(context: Element, ...suffixes: (string | null | undefined)[]): string {
+    return [context.id || uniqueId(context), ...suffixes].filter(Boolean).join('-');
 }
