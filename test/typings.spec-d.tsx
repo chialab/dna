@@ -16,6 +16,7 @@ import {
     type StateAction,
 } from '@chialab/dna';
 import { describe, expectTypeOf, test } from 'vitest';
+import type { EventByName } from '../src/events';
 
 describe('typings', () => {
     test('should have correct type for custom element', () => {
@@ -198,6 +199,63 @@ describe('typings', () => {
         expectTypeOf(element.customEventTypeStrict).toEqualTypeOf<CustomEvent<boolean>>();
         expectTypeOf(element.closeEventTypeStrict).toEqualTypeOf<CustomEvent<boolean>>();
         expectTypeOf(element.errorEventTypeStrict).toEqualTypeOf<CustomEvent<boolean>>();
+    });
+
+    test('should infer the type of the events in listeners', () => {
+        class TestElement extends Component {
+            @fires()
+            oncustomevent?: EventHandler<CustomEvent<boolean>>;
+
+            @fires()
+            onclose: EventHandler<CustomEvent<number>, true>;
+
+            @fires()
+            onerror: EventHandler<CustomEvent<string>, true, true>;
+
+            connectedCallback(): void {
+                super.connectedCallback();
+                this.addEventListener('click', (event) => event.clientX);
+                this.addEventListener('focusin', (event) => event.relatedTarget);
+                this.addEventListener('keydown', this.onKeyDown);
+                this.removeEventListener('keydown', this.onKeyDown);
+            }
+
+            private onKeyDown = (event: KeyboardEvent) => event.key;
+        }
+
+        const element = new TestElement();
+        element.addEventListener('customevent', function (event) {
+            expectTypeOf(this).toEqualTypeOf<TestElement>();
+            expectTypeOf(event).toEqualTypeOf<CustomEvent<boolean>>();
+        });
+        element.addEventListener('close', (event) => expectTypeOf(event).toEqualTypeOf<CustomEvent<number>>());
+        element.addEventListener('error', (event) => expectTypeOf(event).toEqualTypeOf<CustomEvent<string>>());
+        element.addEventListener('click', (event) => expectTypeOf(event).toEqualTypeOf<PointerEvent>());
+        element.addEventListener('focusin', (event) => expectTypeOf(event).toEqualTypeOf<FocusEvent>());
+        element.addEventListener('unknown', (event) => expectTypeOf(event).toEqualTypeOf<Event>());
+        element.addEventListener('type' as string, (event) => expectTypeOf(event).toEqualTypeOf<Event>());
+        element.addEventListener('customevent', { handleEvent: (event) => event.type });
+
+        const listener = (event: CustomEvent<boolean>) => event.detail;
+        element.addEventListener('customevent', listener, { once: true });
+        element.removeEventListener('customevent', listener);
+        // @ts-expect-error the detail of the event is a boolean
+        element.addEventListener('customevent', (event: CustomEvent<string>) => event.detail);
+
+        const node = element as TestElement | HTMLElement;
+        node.addEventListener('click', (event) => expectTypeOf(event).toEqualTypeOf<PointerEvent>());
+    });
+
+    test('should keep the types of the native events in listeners', () => {
+        type NativeEvents<T extends HTMLElement> = {
+            [K in keyof HTMLElementEventMap]: EventByName<T, K>;
+        };
+
+        const element = new (class extends Component {})();
+        const video = new (class extends HTML.Video {})();
+        expectTypeOf<NativeEvents<typeof element>>().toEqualTypeOf<HTMLElementEventMap>();
+        expectTypeOf<NativeEvents<typeof video>>().toEqualTypeOf<HTMLElementEventMap>();
+        video.addEventListener('enterpictureinpicture', (event) => expectTypeOf(event).toExtend<Event>());
     });
 
     describe('JSX', () => {

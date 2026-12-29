@@ -1,5 +1,5 @@
 import type { Behavior, BehaviorOptions } from './behaviors';
-import type { DelegatedEventCallback, ListenerConfig } from './events';
+import type { DelegatedEventCallback, EventByName, EventName, ListenerConfig } from './events';
 import type { Template as JSXTemplate } from './JSX';
 import type { PropertyConfig, PropertyObserver } from './property';
 import type { Realm } from './Realm';
@@ -183,6 +183,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -505,6 +556,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -823,6 +925,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -1145,6 +1298,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -1463,6 +1667,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -1785,6 +2040,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -2103,6 +2409,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -2425,6 +2782,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -2743,6 +3151,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -3065,6 +3524,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -3383,6 +3893,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -3705,6 +4266,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -4023,6 +4635,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -4345,6 +5008,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -4663,6 +5377,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -4985,6 +5750,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -5303,6 +6119,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -5625,6 +6492,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -5943,6 +6861,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -6265,6 +7234,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -6583,6 +7603,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -6905,6 +7976,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -7223,6 +8345,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -7545,6 +8718,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -7863,6 +9087,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -8185,6 +9460,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -8503,6 +9829,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -8825,6 +10202,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -9143,6 +10571,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -9465,6 +10944,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -9783,6 +11313,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -10105,6 +11686,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -10423,6 +12055,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -10745,6 +12428,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -11065,6 +12799,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -11383,6 +13168,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -11706,6 +13542,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -12024,6 +13911,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -12346,6 +14284,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -12666,6 +14655,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -12984,6 +15024,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -13307,6 +15398,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -13625,6 +15767,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -13947,6 +16140,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -14265,6 +16509,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -14587,6 +16882,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -14905,6 +17251,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -15227,6 +17624,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -15545,6 +17993,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -15867,6 +18366,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -16185,6 +18735,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -16507,6 +19108,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -16825,6 +19477,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -17147,6 +19850,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -17465,6 +20219,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -17787,6 +20592,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -18105,6 +20961,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -18427,6 +21334,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -18745,6 +21703,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -19067,6 +22076,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -19385,6 +22445,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -19707,6 +22818,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -20025,6 +23187,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -20347,6 +23560,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -20665,6 +23929,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.
@@ -20987,6 +24302,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -21307,6 +24673,57 @@ export declare namespace HTML {
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
 
         /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
+
+        /**
          * Dispatch a custom Event.
          *
          * @param event The event to dispatch or the name of the synthetic event to create.
@@ -21625,6 +25042,57 @@ export declare namespace HTML {
          * @param observer The callback function to remove
          */
         unobserve<P extends keyof this>(propertyName: P, observer: PropertyObserver<this[P]>): void;
+
+        /**
+         * Add a listener for an event of the component.
+         * The type of the event comes from the `on…` property of the component, or from the native events.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to trigger when the event is fired.
+         * @param options The options of the listener.
+         */
+        addEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+        addEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | AddEventListenerOptions
+        ): void;
+
+        /**
+         * Remove a listener added with `addEventListener`.
+         *
+         * @param type The name of the event.
+         * @param listener The callback to remove.
+         * @param options The options of the listener.
+         */
+        removeEventListener<K extends EventName<this>>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: this, event: EventByName<this, K>) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(
+            type: K,
+            // biome-ignore lint/suspicious/noExplicitAny: Event listeners can return any type.
+            listener: (this: HTMLElement, event: HTMLElementEventMap[K]) => any,
+            options?: boolean | EventListenerOptions
+        ): void;
+        removeEventListener(
+            type: string,
+            listener: EventListenerOrEventListenerObject,
+            options?: boolean | EventListenerOptions
+        ): void;
 
         /**
          * Dispatch a custom Event.

@@ -538,6 +538,38 @@ export type EventType<T extends ComponentInstance, P extends keyof T, Strict ext
         : never;
 
 /**
+ * The names of the events of an element: the native ones, and the ones with an `on…` property.
+ * Any other name is accepted too.
+ */
+export type EventName<T> =
+    keyof HTMLElementEventMap | { [P in keyof T]: P extends `on${infer N}` ? N : never }[keyof T] | (string & {});
+
+/**
+ * The type of a native event, `Event` when the name is not a native one.
+ */
+type NativeEvent<K extends string> = K extends keyof HTMLElementEventMap ? HTMLElementEventMap[K] : Event;
+
+/**
+ * The event of a handler. `Event` is ignored: it is there for the handlers that override a native one.
+ */
+type HandlerEvent<H> = H extends (event: infer E) => unknown
+    ? E extends Event
+        ? Event extends E
+            ? never
+            : E
+        : never
+    : never;
+
+/**
+ * The type of an event of an element, from its `on…` property or from the native events.
+ */
+export type EventByName<T, K extends string> = string extends K
+    ? Event
+    : [HandlerEvent<T[`on${K}` & keyof T]>] extends [never]
+      ? NativeEvent<K>
+      : HandlerEvent<T[`on${K}` & keyof T]>;
+
+/**
  * Extract the event name from a property key.
  * @param propertyKey The property key to extract the event name from.
  * @returns The extracted event name.
