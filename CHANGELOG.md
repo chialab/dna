@@ -1,5 +1,17 @@
 ## [3.17.1](https://github.com/chialab/dna/compare/v3.17.0...v3.17.1) (2022-05-24)
 
+## 4.19.0
+
+### Minor Changes
+
+- 4a06e3b: `addEventListener` and `removeEventListener` of the components know the types of their events, from the `on…` properties: with `onnext?: EventHandler<CustomEvent<number>>`, the listener of `next` receives a `CustomEvent<number>`. Before, it received a plain `Event` and had to convert it. The native events keep their types, and any other name still gives an `Event`.
+  
+  Only the types change. When a component declares a native event with its own type, such as `onclose?: EventHandler<CustomEvent<boolean>, true>`, the listener of `close` receives that type. In the methods of the component, where the element is `this`, a custom event is `Event | CustomEvent<number>`.
+
+### Patch Changes
+
+- a2603ba: The typings of the `HTML` namespace declare the members of the components only once, instead of repeating them for every builtin element.
+
 ## 4.18.0
 
 ### Minor Changes
